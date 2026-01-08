@@ -1,19 +1,15 @@
 import { Router } from 'express';
-import { ProjectController } from '../controllers/projectController';
+import { projectController } from '../controllers/projectController';
 import { authMiddleware } from '../middleware/auth';
+                                     const router = Router();
 
-const router = Router();
-
-router.use(authMiddleware);
-
-router.get('/', ProjectController.getProjects);
-router.post('/', ProjectController.createProject);
-router.get('/:id', ProjectController.getProject);
-router.put('/:id', ProjectController.updateProject);
-router.delete('/:id', ProjectController.deleteProject);
-router.post('/:id/members', ProjectController.addMember);
-router.delete('/:id/members/:userId', ProjectController.removeMember);
-router.post('/:id/tags', ProjectController.addTag);
-router.delete('/:id/tags/:tagId', ProjectController.removeTag);
+router.use(authMiddleware);          
+router.get('/', projectController.getProjects);                           router.post('/', projectController.createProject);
+router.get('/:id', projectController.getProject);
+router.put('/:id', projectController.updateProject);
+router.delete('/:id', projectController.deleteProject);                   router.post('/:id/members', projectController.addMember);
+router.delete('/:id/members/:userId', projectController.removeMember);
+router.post('/:id/tags', projectController.addTag);
+router.delete('/:id/tags/:tagId', projectController.removeTag);
 
 export default router;
