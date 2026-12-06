@@ -20,6 +20,57 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ---
 
+## [2.8.0] — 2026-12-06
+
+### Ajouté
+
+#### P1 Accessibilité WCAG 2.2 AA (Phase 1+2+3)
+- **12 aria-labels critiques** sur boutons d'icônes (modales, exports, zoom, menu)
+- **`IconButton.tsx`** : composant réutilisable avec `aria-label` obligatoire
+  - 4 variants (ghost, primary, danger, outline)
+  - 3 tailles (sm, md, lg)
+  - `focus-visible` ring + `forwardRef`
+- **`useFocusTrap.ts`** : focus trap pour modales
+  - Tab reste dans la modale
+  - Échap ferme la modale
+  - Focus restauré au déclencheur
+  - Body scroll lock
+- **`ConfirmModal`** : intégration `useFocusTrap` + `role="dialog"` + `aria-modal`
+- **`App.tsx`** : `<a href="#">` → `<button>` (lien "S'inscrire")
+- **`Dropdown.tsx`** : `<div onClick>` → `<button>` + `aria-haspopup` + `aria-expanded` + `onKeyDown`
+- **`ACCESSIBILITY.md`** : guide complet (180 lignes, 6 sections)
+  - État actuel, règles, tests manuels, tests auto, roadmap
+
+### Corrigé
+- Audit statique : 0 images sans alt, 0 boutons vides, 0 divs cliquables sans role
+- `href="#"` orphelins : 0 (après fix `App.tsx`)
+
+---
+
+## [2.7.0] — 2026-12-06
+
+### Ajouté
+
+#### P1 IA Vérifiable
+- **`AIProvenance.tsx`** : badges Suggéré/Validé/Rejeté + provider (Ollama/DeepSeek/OpenAI/Heuristic)
+- Intégration dans 4 composants : `SummaryButton`, `ThematicAnalysisPanel`, `SuggestedCodes`, `EntityList`
+- Boutons inline [✓ Valider] [✕ Rejeter] [↺ Réinitialiser]
+
+#### P1 Mobile / Offline
+- **`useOnlineStatus.ts`** : hook centralisé (isOnline + wasOffline)
+- **Brouillons automatiques** dans `MemoEditor` (debounce 1s, restauration, effacement après save)
+- **`MOBILE_GUIDE.md`** : guide terrain (156 lignes, 8 sections)
+
+#### P2 Documentation Gouvernance
+- **`DATA_GOVERNANCE.md`** : politique RGPD (11 sections, 180 lignes)
+  - Architecture, localisation, sauvegardes, rétention, export, chiffrement, rôles, sous-traitants, conformité, bonnes pratiques, contact
+
+### Corrigé
+- Structure markdown `ACCESSIBILITY.md` (blocs code non fermés, doublons, middots)
+- Structure markdown `DATA_GOVERNANCE.md` (tableaux sans pipes, titres perdus)
+
+---
+
 ## [2.6.0] — 2026-12-06
 
 ### Ajouté
