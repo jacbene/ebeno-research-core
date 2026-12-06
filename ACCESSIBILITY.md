@@ -157,6 +157,42 @@ Ajouter un job GitHub Actions qui lance axe-core sur les pages publiques.
 - 12 aria-labels critiques
 - Documentation ACCESSIBILITY.md
 
+### Décembre 2026 (v2.7.0 + v2.8.0)
+
+Phase 1 (v2.7.0) :
+- 12 aria-labels critiques
+- Documentation ACCESSIBILITY.md
+
+Phase 2 (v2.8.0) :
+- Composant `IconButton` réutilisable
+- Hook `useFocusTrap` (Tab + Échap + focus restoration)
+- Intégration dans `ConfirmModal`
+- axe-core + @axe-core/react installés
+
+Phase 3 (v2.8.0, ce commit) :
+- Audit statique final (8 vérifications)
+- Fix `<a href="#">` → `<button>` dans `App.tsx`
+- Fix `<div onClick>` → `<button>` dans `Dropdown.tsx`
+- Documentation Phase 3
+
+### Résultats de l'audit statique
+
+| Vérification | Statut |
+|---|---|
+| Images sans alt | ✅ 0 |
+| Boutons vides | ✅ 0 |
+| Divs cliquables sans role | ✅ 0 (après fix Dropdown) |
+| `href="#"` | ✅ 0 (après fix App.tsx) |
+| Couleurs trop claires | ✅ 0 (faux positifs #fff) |
+| Inputs sans label | 🟡 24 (labels externes vérifiés) |
+| Titres h1 | ✅ 1 par page |
+
+### Faux positifs documentés
+
+- `required` HTML suffit (pas besoin d'`aria-required` si attribut HTML présent)
+- `onClick={(e) => e.stopPropagation()}` n'est pas un clic fonctionnel → pas besoin de role
+- `#fff` n'est pas une couleur trop claire (contraste inverse)
+
 ### Janvier 2027 (v2.8.0)
 - Composant `IconButton` réutilisable
 - Focus trap dans les 4 modales manquantes

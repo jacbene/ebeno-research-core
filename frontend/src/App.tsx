@@ -1,7 +1,6 @@
 // src/App.tsx
 import React, { useState, useEffect, lazy, Suspense, startTransition } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, Outlet, Link } from 'react-router-dom';
-//import * as Sentry from '@sentry/react';
 import { ThemeProvider } from './context/ThemeContext';
 import { api } from './services/api';
 import { Layout } from './components/layout/Layout';
@@ -333,13 +332,22 @@ if (err.response?.status === 403 && err.response?.data?.accountPendingDeletion) 
           fontSize: theme.typography.fontSize.sm, color: colors.gray[600],
         }}>
           {t('auth.login.noAccount')}{' '}
-          <a
-            href="#"
-            onClick={(e) => { e.preventDefault(); onSwitchToRegister(); }}
-            style={{ color: colors.primary, fontWeight: 'bold', textDecoration: 'none' }}
-          >
-            {t('auth.login.registerLink')}
-          </a>
+<button
+  type="button"
+  onClick={onSwitchToRegister}
+  style={{
+    background: 'none',
+    border: 'none',
+    padding: 0,
+    color: colors.primary,
+    fontWeight: 'bold',
+    textDecoration: 'none',
+    cursor: 'pointer',
+    font: 'inherit',
+  }}
+>
+  {t('auth.login.registerLink')}
+</button>
         </p>
       </Card>
     </div>
