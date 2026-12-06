@@ -25,9 +25,29 @@ const Dropdown: React.FC<DropdownProps> = ({ trigger, children }) => {
 
   return (
     <div className="dropdown" ref={dropdownRef}>
-      <div className="dropdown-trigger" onClick={toggleDropdown}>
-        {trigger}
-      </div>
+<button
+  type="button"
+  className="dropdown-trigger"
+  onClick={toggleDropdown}
+  onKeyDown={(e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggleDropdown();
+    }
+  }}
+  aria-haspopup="true"
+  aria-expanded={isOpen}
+  style={{
+    background: 'none',
+    border: 'none',
+    padding: 0,
+    cursor: 'pointer',
+    font: 'inherit',
+    color: 'inherit',
+  }}
+>
+  {trigger}
+</button>
       {isOpen && (
         <div className="dropdown-menu">
           {children}
