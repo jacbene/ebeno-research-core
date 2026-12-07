@@ -2,15 +2,25 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { PaymentModal } from '../components/PaymentModal';
+import { StartbuttonPaymentModal } from '../components/StartbuttonPaymentModal';
 
 interface SelectedPlan {
   id: string;
   name: string;
-  priceEUR: number;
-  priceXAF: number;
-  paddlePriceId: string;
-  paddleLabel: string;
+  priceUSD: number;
+}
+
+// Fonction pour estimer le prix local (indicatif)
+function getLocalEstimate(amountUSD: number) {
+  const lang = navigator.language.toLowerCase();
+  
+  if (lang.includes('fr') && !lang.includes('cm')) {
+    return `≈ ${(amountUSD * 0.92).toFixed(0)} €`; // Taux approx EUR
+  }
+  if (lang.includes('cm') || lang.includes('fr-cm')) {
+    return `≈ ${(amountUSD * 600).toFixed(0)} XAF`; // Taux approx XAF
+  }
+  return `≈ ${amountUSD.toFixed(0)} $`; // Fallback
 }
 
 export default function PricingPage() {
@@ -63,13 +73,15 @@ export default function PricingPage() {
             </div>
             <h3 className="text-2xl font-bold text-gray-900 dark:text-white">{t('Pricing.pro.name', 'Chercheur / Doctorant')}</h3>
             <p className="mt-2 text-gray-500 dark:text-gray-400">{t('Pricing.pro.desc', 'Pour vos travaux de recherche personnels.')}</p>
-            <div className="mt-6 flex flex-col">
-              <div className="flex items-baseline">
-                <span className="text-4xl font-extrabold text-gray-900 dark:text-white">12</span>
-                <span className="ml-1 text-xl text-gray-500 dark:text-gray-400">€ / mois</span>
-              </div>
-              <span className="text-sm text-gray-500 dark:text-gray-400 mt-1">(≈ 8 000 XAF)</span>
-            </div>
+<div className="mt-6 flex flex-col">
+  <div className="flex items-baseline">
+    <span className="text-4xl font-extrabold text-gray-900 dark:text-white">13</span>
+    <span className="ml-1 text-xl text-gray-500 dark:text-gray-400">$ / mois</span>
+  </div>
+  <span className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+    {getLocalEstimate(13)} (facturé en USD)
+  </span>
+</div>
             <ul className="mt-8 space-y-4 flex-1 text-gray-600 dark:text-gray-300">
               <li className="flex items-center font-medium">⭐ Projets illimités</li>
               <li className="flex items-center font-medium">⭐ 10 h de transcription / mois annoncées*</li>
@@ -79,27 +91,23 @@ export default function PricingPage() {
             </ul>
             <div className="mt-8 space-y-3">
               <button
-                onClick={() => setSelectedPlan({
-                  id: 'pro_monthly',
-                  name: `${t('Pricing.pro.name', 'Chercheur')} (Mensuel)`,
-                  priceEUR: 12,
-                  priceXAF: 8000,
-                  paddlePriceId: import.meta.env.VITE_PADDLE_PRICE_PRO_MONTHLY,
-                  paddleLabel: t('Pricing.pro.ctaMonthly', 'S\'abonner')
-                })}
+onClick={() => setSelectedPlan({
+  id: 'pro_monthly',
+  name: `${t('Pricing.pro.name', 'Chercheur')} (Mensuel)`,
+  priceUSD: 13,
+})}
+
                 className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-colors"
               >
                 {t('Pricing.pro.ctaMonthly', 'S\'abonner')}
               </button>
               <button
-                onClick={() => setSelectedPlan({
-                  id: 'pro_yearly',
-                  name: `${t('Pricing.pro.name', 'Chercheur')} (Annuel)`,
-                  priceEUR: 120,
-                  priceXAF: 80000,
-                  paddlePriceId: import.meta.env.VITE_PADDLE_PRICE_PRO_YEARLY,
-                  paddleLabel: t('Pricing.pro.ctaYearly', 'Payer annuellement (-2 mois)')
-                })}
+onClick={() => setSelectedPlan({
+  id: 'pro_yearly',
+  name: `${t('Pricing.pro.name', 'Chercheur')} (Annuel)`,
+  priceUSD: 130,
+})}
+
                 className="w-full bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-blue-700 dark:text-blue-300 font-bold py-3 px-6 rounded-lg transition-colors"
               >
                 {t('Pricing.pro.ctaYearly', 'Payer annuellement (-2 mois)')}
@@ -272,19 +280,19 @@ export default function PricingPage() {
             </p>
           </div>
           <div className="flex flex-col items-center gap-3 w-full md:w-auto">
-            <div className="text-center">
-              <span className="text-3xl font-extrabold text-orange-900 dark:text-orange-200 block">5 €</span>
-              <span className="text-sm text-orange-700 dark:text-orange-300">(≈ 3 300 XAF)</span>
-            </div>
+<div className="text-center">
+  <span className="text-3xl font-extrabold text-orange-900 dark:text-orange-200 block">5 $</span>
+  <span className="text-sm text-orange-700 dark:text-orange-300">
+    {getLocalEstimate(5)} (facturé en USD)
+  </span>
+</div>
             <button
-              onClick={() => setSelectedPlan({
-                id: 'payg',
-                name: t('Pricing.payg.title', 'Pack de crédits'),
-                priceEUR: 5,
-                priceXAF: 3300,
-                paddlePriceId: import.meta.env.VITE_PADDLE_PRICE_PAYG,
-                paddleLabel: t('Pricing.payg.cta', 'Acheter')
-              })}
+onClick={() => setSelectedPlan({
+  id: 'payg',
+  name: t('Pricing.payg.title', 'Pack de crédits'),
+  priceUSD: 5,
+})}
+
               className="w-full md:w-auto bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-8 rounded-lg transition-colors shadow-sm whitespace-nowrap"
             >
               {t('Pricing.payg.cta', 'Acheter')}
@@ -394,18 +402,16 @@ export default function PricingPage() {
 </section>
 
       {/* Modale de paiement (uniquement pour Pro et PAYG) */}
-      {selectedPlan && (
-        <PaymentModal
-          isOpen={!!selectedPlan}
-          onClose={() => setSelectedPlan(null)}
-          planId={selectedPlan.id}
-          planName={selectedPlan.name}
-          priceEUR={selectedPlan.priceEUR}
-          priceXAF={selectedPlan.priceXAF}
-          paddlePriceId={selectedPlan.paddlePriceId}
-          paddleLabel={selectedPlan.paddleLabel}
-        />
-      )}
+{selectedPlan && (
+  <StartbuttonPaymentModal
+    isOpen={!!selectedPlan}
+    onClose={() => setSelectedPlan(null)}
+    planId={selectedPlan.id}
+    planName={selectedPlan.name}
+    priceUSD={selectedPlan.priceUSD}
+    localEstimate={getLocalEstimate(selectedPlan.priceUSD)}
+  />
+)}
     </div>
   );
 }

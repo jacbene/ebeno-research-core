@@ -12,13 +12,15 @@ import {
 } from '../controllers/webhookController';
 
 import { handleCamPayWebhook } from '../controllers/paymentWebhookController';
+import { startbuttonWebhook } from '../controllers/startbuttonWebhookController';
 
 const router = Router();
 
 // ✅ Webhook CamPay
 // Les données x-www-form-urlencoded sont déjà parsées par le middleware global dans server.ts
 router.post('/payments/campay', handleCamPayWebhook);
-
+// ✅ Webhook Startbutton
+router.post('/startbutton', startbuttonWebhook);
 // ============================================================================
 // ROUTES EXISTANTES (WEBHOOKS UTILISATEURS)
 // ============================================================================
