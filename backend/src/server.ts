@@ -70,6 +70,7 @@ import writingAssistantRoutes from './routes/writingAssistantRoutes';
 import oauthRoutes from './routes/oauthRoutes';
 import integrationRoutes from './routes/integrationRoutes';
 import codingRoutes from './routes/codingRoutes';
+import startbuttonRoutes from './routes/startbuttonRoutes';
 
 // Socket + DB + Services
 import { CollaborationSocketHandler } from './sockets/collaborationSocket';
@@ -223,6 +224,10 @@ app.post(
   handleDodoWebhook
 );
 
+app.use('/api/webhooks/startbutton', express.raw({ type: 'application/json' }));
+app.use('/api/startbutton', startbuttonRoutes);
+app.use('/api/webhooks', webhookRoutes);
+
 app.use(express.json({
   verify: (req: any, res, buf) => { req.rawBody = buf.toString(); }
 }));
@@ -262,8 +267,6 @@ app.use('/api/entities', aiLimiter);
 app.use('/api/codes', aiLimiter);
 app.use('/api/translations', aiLimiter);
 app.use('/api/analytics', aiLimiter);
-
-// app.use('/api/webhooks', aiLimiter);
 
 app.use('/api/chat', aiLimiter);
 app.use('/api/organizations', organizationRoutes);
