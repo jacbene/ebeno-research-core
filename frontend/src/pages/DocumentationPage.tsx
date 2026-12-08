@@ -11,8 +11,8 @@ import cloudServiceInformation from '../docs/CLOUD_SERVICE_INFORMATION.md?raw';
 const docsMap: Record<string, { title: string; content: string }> = {
   'deployment': { title: 'Guide de Déploiement (DSI)', content: guideDeploiement },
   'self-hosted': { title: 'Installation Technique', content: installSelfHosted },
-  'cloud-service-information': { title: 'Informations sur Ebeno Cloud', content: cloudServiceInformation },
-  'CLOUD_SERVICE_INFORMATION.md': { title: 'Informations sur Ebeno Cloud', content: cloudServiceInformation },
+  'cloud-service-information': { title: 'Informations sur Ebeno Research Platform Cloud', content: cloudServiceInformation },
+  'CLOUD_SERVICE_INFORMATION.md': { title: 'Informations sur Ebeno Research Platform Cloud', content: cloudServiceInformation },
 };
 
 export default function DocumentationPage() {
@@ -39,7 +39,7 @@ export default function DocumentationPage() {
             Installation Technique
           </Link>
           <Link to="/docs/cloud-service-information" className={`px-4 py-2 rounded-lg whitespace-nowrap ${slug === 'cloud-service-information' || slug === 'CLOUD_SERVICE_INFORMATION.md' ? 'bg-blue-600 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300'}`}>
-            Informations Ebeno Cloud
+            Informations Ebeno Research Platform Cloud
           </Link>
         </div>
 

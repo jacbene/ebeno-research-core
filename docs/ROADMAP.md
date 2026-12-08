@@ -40,7 +40,7 @@ Ce document présente les modules et fonctionnalités de la plateforme, mis à j
 
 ## Phase 1 : Consolidation de l'Analyse Qualitative (CAQDAS) — 🚧 EN COURS
 
-L'objectif est de transformer Ebeno en un logiciel d'aide à l'analyse qualitative complet.
+L'objectif est de transformer Ebeno Research Platform en un logiciel d'aide à l'analyse qualitative complet.
 
 ### 1.1. Module de Codage (Coding)
 - [x] *Partiel* : Banque de codes suggérés par l'IA (`suggested_codes`).

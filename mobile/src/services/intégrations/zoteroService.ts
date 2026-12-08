@@ -86,7 +86,7 @@ export class ZoteroService {
       // Récupérer les items Zotero
       const zoteroItems = await this.getZoteroItems(config);
       
-      // Convertir au format Ebeno
+      // Convertir au format Ebeno Research Platform
       const references = zoteroItems.map(item => 
         this.convertFromZoteroItem(item, userId, projectId)
       );

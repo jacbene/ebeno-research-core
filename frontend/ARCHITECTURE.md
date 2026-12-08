@@ -81,7 +81,7 @@ Ce document centralise toute la documentation technique, les accès, l'architect
 
 ### 🛡️ Administration
 - Dashboard Admin : Stats globales, Utilisateurs, Abonnements, Usage IA, Modération.
-- Envoi d'emails collectifs/individuels avec template Ebeno.
+- Envoi d'emails collectifs/individuels avec template Ebeno Research Platform.
 - Suspension de compte, attribution de crédits manuels.
 
 ### 💳 Paiements & Quotas

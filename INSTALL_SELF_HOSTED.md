@@ -3,7 +3,7 @@
 **Guide pour institutions académiques**  
 Version documentée : 2.8.0 — Dernière mise à jour : 6 décembre 2026
 
-> 🎯 **Objectif** : déployer la plateforme Ebeno Research sur vos propres serveurs, avec une **souveraineté totale sur les données de recherche**. Aucune donnée n'est envoyée à des services cloud tiers pour l'IA (sauf fallback optionnel explicitement activé).
+> 🎯 **Objectif** : déployer la plateforme Ebeno Research Platform Research Platform sur vos propres serveurs, avec une **souveraineté totale sur les données de recherche**. Aucune donnée n'est envoyée à des services cloud tiers pour l'IA (sauf fallback optionnel explicitement activé).
 
 ---
 
@@ -77,8 +77,8 @@ docker compose version    # → Docker Compose version v2.x.x
 
 ```bash
 # 1. Cloner le dépôt
-git clone https://github.com/<votre-org>/Ebeno-Research-Platform.git
-cd Ebeno-Research-Platform
+git clone https://github.com/<votre-org>/Ebeno Research Platform-Research-Platform.git
+cd Ebeno Research Platform-Research-Platform
 
 # 2. Préparer l'environnement backend
 cp backend/.env.example backend/.env
@@ -227,7 +227,7 @@ curl -s http://localhost:11434/api/tags | jq '.models[].name'
 
 | Service | URL | Identifiants |
 |---|---|---|
-| Frontend Ebeno | http://localhost | Compte créé en section 7 |
+| Frontend Ebeno Research Platform | http://localhost | Compte créé en section 7 |
 | API Backend | http://localhost:5001/api | — |
 | Console MinIO | http://localhost:9001 | MINIO_ACCESS_KEY / MINIO_SECRET_KEY |
 
@@ -311,7 +311,7 @@ docker compose exec <service> sh   # pour explorer
 
 ## 13. Stockage local (MinIO)
 
-Par défaut, Ebeno stocke les fichiers (PDF, DOCX, audio, exports) chez Cloudinary (service cloud US). Pour une souveraineté totale, activez MinIO (S3-compatible, open source, auto-hébergé).
+Par défaut, Ebeno Research Platform stocke les fichiers (PDF, DOCX, audio, exports) chez Cloudinary (service cloud US). Pour une souveraineté totale, activez MinIO (S3-compatible, open source, auto-hébergé).
 
 ### 13.1 Pourquoi MinIO ?
 

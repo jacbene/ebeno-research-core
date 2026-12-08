@@ -266,7 +266,7 @@ export class GoogleScholarService {
     return null;
   }
   
-  // Convertir un résultat Google Scholar en référence Ebeno
+  // Convertir un résultat Google Scholar en référence Ebeno Research Platform
   async convertToReference(scholarResult: any, userId: string, projectId?: string) {
     const reference = {
       title: scholarResult.title,

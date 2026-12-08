@@ -131,8 +131,8 @@ y | Opérationnel |
 ### Option A — Test end-to-end Docker (recommandé)
 Dès que tu as accès à un serveur Linux (VPS, WSL2, machine perso) :
 ```bash
-git clone https://github.com/<org>/Ebeno-Research-Platform.git
-cd Ebeno-Research-Platform
+git clone https://github.com/<org>/Ebeno Research Platform-Research-Platform.git
+cd Ebeno Research Platform-Research-Platform
 cp backend/.env.example backend/.env
 # Éditer JWT_SECRET + STORAGE_PROVIDER=minio
 docker compose up -d
@@ -145,7 +145,7 @@ Option B — Release GitHub v2.5.0
 
 Créer une release officielle sur GitHub pour marquer le jalon self-hosted :
 
-· https://github.com/<org>/Ebeno-Research-Platform/releases/new
+· https://github.com/<org>/Ebeno Research Platform-Research-Platform/releases/new
 · Tag : v2.5.0-minio-storage
 · Titre : "v2.5.0 — Self-Hosted Complete"
 
@@ -366,7 +366,7 @@ large ~16 Go × 10 Excellent
 
 📊 Découvertes techniques
 
-1. Pattern isXxxConfigured() + cascade — déjà validé avec Ollama (chat) et maintenant Whisper (audio). C'est le pattern standard Ebeno pour toute intégration IA : détection d'env var → cascade propre → zero-impact SaaS.
+1. Pattern isXxxConfigured() + cascade — déjà validé avec Ollama (chat) et maintenant Whisper (audio). C'est le pattern standard Ebeno Research Platform pour toute intégration IA : détection d'env var → cascade propre → zero-impact SaaS.
 
 2. Deepgram peut halluciner des langues sur audio silencieux :
 
@@ -410,7 +410,7 @@ Objectif V3 finale : 5/5 = 100%
 ## 🚀 Application
 
 ```bash
-cd ~/Ebeno-Research-Platform
+cd ~/Ebeno Research Platform-Research-Platform
 nano RAPPORT_DE_REPRISE_v2.5.0.md
 
 ---
@@ -650,7 +650,7 @@ Chaque template crée automatiquement :
 
 ### 🏆 Release officielle
 
-**v2.6.0** publiée sur GitHub : [https://github.com/jacbene/Ebeno-Research-Platform/releases/tag/v2.6.0](https://github.com/jacbene/Ebeno-Research-Platform/releases/tag/v2.6.0)
+**v2.6.0** publiée sur GitHub : [https://github.com/jacbene/Ebeno Research Platform-Research-Platform/releases/tag/v2.6.0](https://github.com/jacbene/Ebeno Research Platform-Research-Platform/releases/tag/v2.6.0)
 
 Tag : `v2.6.0` — **Onboarding + AI Verifiable**
 

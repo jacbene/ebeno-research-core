@@ -130,8 +130,8 @@ Version courante : **v2.5.0-minio-storage**
 ### Option A — Test end-to-end Docker (recommandé)
 Dès que tu as accès à un serveur Linux (VPS, WSL2, machine perso) :
 ```bash
-git clone https://github.com/<org>/Ebeno-Research-Platform.git
-cd Ebeno-Research-Platform
+git clone https://github.com/<org>/Ebeno Research Platform-Research-Platform.git
+cd Ebeno Research Platform-Research-Platform
 cp backend/.env.example backend/.env
 # Éditer JWT_SECRET + STORAGE_PROVIDER=minio
 docker compose up -d

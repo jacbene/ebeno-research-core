@@ -21,8 +21,8 @@ Ebeno Research Platform est une plateforme CAQDAS (Computer-Assisted Qualitative
 ## 🚀 Installation rapide
 
 ```bash
-git clone https://github.com/jacbene/Ebeno-Research-Platform.git
-cd Ebeno-Research-Platform
+git clone https://github.com/jacbene/Ebeno Research Platform-Research-Platform.git
+cd Ebeno Research Platform-Research-Platform
 cp backend/.env.example backend/.env
 # Configurer les secrets, PostgreSQL, MinIO, SMTP et les fournisseurs IA
 docker compose up -d

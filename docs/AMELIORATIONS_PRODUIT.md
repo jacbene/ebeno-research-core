@@ -38,7 +38,7 @@ un audit d’accessibilité, de sécurité ou de performance en production. Les
 
 ### P0 — Rendre le parcours de recherche évident
 
-**Objectif :** une personne qui découvre Ebeno comprend quoi faire sans devoir
+**Objectif :** une personne qui découvre Ebeno Research Platform comprend quoi faire sans devoir
 connaître les noms des modules.
 
 - Proposer un démarrage guidé facultatif : projet vierge ou projet d’exemple,

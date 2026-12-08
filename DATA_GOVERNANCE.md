@@ -45,7 +45,7 @@ Toutes les données de recherche restent **sur votre infrastructure**. Aucun app
 
 ### 2.1 Mode Self-Hosted
 - **Localisation** : sur le serveur physique ou VPS de l'institution
-- **Résidence** : choisie par l'institution (aucune contrainte Ebeno)
+- **Résidence** : choisie par l'institution (aucune contrainte Ebeno Research Platform)
 - **Transferts hors UE** : aucun (si fallbacks cloud désactivés)
 
 ### 2.2 Mode SaaS
@@ -72,7 +72,7 @@ docker compose exec db pg_dump -U ebeno -Fc ebeno > /backup/postgres/ebeno-$(dat
 
 **Test de restauration** : obligatoire tous les 3 mois (une sauvegarde non testée n'existe pas).
 
-### 3.2 Mode SaaS — Géré par Ebeno
+### 3.2 Mode SaaS — Géré par Ebeno Research Platform
 
 - **Neon PostgreSQL** : snapshots automatiques toutes les 24h, rétention 7 jours (plan Launch)
 - **Cloudinary** : réplication multi-région automatique
@@ -184,7 +184,7 @@ Champs enregistrés : userId, action, targetType, targetId, ipAddress, userAgent
 
 ## 9. Conformité RGPD
 
-| Droit (RGPD) | Implémentation Ebeno |
+| Droit (RGPD) | Implémentation Ebeno Research Platform |
 |---|---|
 | **Art. 15 — Droit d'accès** | Export JSON depuis Paramètres |
 | **Art. 16 — Rectification** | Modification du profil depuis Paramètres |

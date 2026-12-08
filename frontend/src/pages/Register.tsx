@@ -173,7 +173,7 @@ const Register: React.FC<RegisterProps> = ({ onRegister, onSwitchToLogin }) => {
             fontWeight: theme.typography.fontWeight.bold,
             color: colors.dark, margin: 0,
           }}>
-            🎓 Ebeno Research
+            🎓 Ebeno Research Platform
           </h1>
           <p style={{ color: colors.gray[600], marginTop: '8px' }}>
             Créez votre compte de chercheur

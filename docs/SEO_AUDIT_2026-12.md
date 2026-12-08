@@ -4,11 +4,11 @@ Date : 1er décembre 2026
 
 ## Objectif
 
-Augmenter la visibilité organique d’Ebeno auprès des chercheurs, laboratoires et universités qui recherchent un logiciel d’analyse qualitative, de transcription d’entretiens ou de déploiement contrôlé.
+Augmenter la visibilité organique d’Ebeno Research Platform auprès des chercheurs, laboratoires et universités qui recherchent un logiciel d’analyse qualitative, de transcription d’entretiens ou de déploiement contrôlé.
 
 ## État après les premières corrections
 
-- Le sitemap et le fichier robots doivent utiliser le domaine public Ebeno, et non l’ancien domaine technique.
+- Le sitemap et le fichier robots doivent utiliser le domaine public Ebeno Research Platform, et non l’ancien domaine technique.
 - Les métadonnées de la page d’accueil ont été mises à jour dans `frontend/index.html`.
 - Quatre pages publiques orientées recherche ont été ajoutées dans `frontend/public/`.
 - Le sitemap du dépôt a été enrichi avec ces quatre pages.
@@ -23,8 +23,8 @@ Augmenter la visibilité organique d’Ebeno auprès des chercheurs, laboratoire
 
 Fichier : `frontend/index.html`
 
-- Titre : `Ebeno, logiciel d’analyse qualitative avec IA pour chercheurs`
-- Description : `Transcrivez, analysez et collaborez sur vos entretiens et documents de recherche avec Ebeno, une plateforme d’analyse qualitative sécurisée.`
+- Titre : `Ebeno Research Platform, logiciel d’analyse qualitative avec IA pour chercheurs`
+- Description : `Transcrivez, analysez et collaborez sur vos entretiens et documents de recherche avec Ebeno Research Platform, une plateforme d’analyse qualitative sécurisée.`
 - Ajouter une URL canonique vers la page d’accueil.
 - Conserver une seule langue principale par version de page.
 
@@ -48,14 +48,14 @@ Fichiers : `frontend/public/robots.txt` et `frontend/public/sitemap.xml`
 Pages à traiter :
 
 - `/pricing`
-  - Titre : `Tarifs Ebeno, logiciel d’analyse qualitative et transcription IA`
-  - Description : `Comparez les offres Ebeno pour chercheurs, laboratoires et universités : formule gratuite, Pro, Institution et déploiement self-hosted.`
+  - Titre : `Tarifs Ebeno Research Platform, logiciel d’analyse qualitative et transcription IA`
+  - Description : `Comparez les offres Ebeno Research Platform pour chercheurs, laboratoires et universités : formule gratuite, Pro, Institution et déploiement self-hosted.`
 - `/docs`
-  - Titre : `Documentation Ebeno, guide de la plateforme d’analyse qualitative`
-  - Description : `Découvrez comment utiliser Ebeno pour transcrire, analyser et organiser vos données de recherche qualitative.`
+  - Titre : `Documentation Ebeno Research Platform, guide de la plateforme d’analyse qualitative`
+  - Description : `Découvrez comment utiliser Ebeno Research Platform pour transcrire, analyser et organiser vos données de recherche qualitative.`
 - `/docs/deployment`
-  - Titre : `Déployer Ebeno en self-hosted pour une université ou un laboratoire`
-  - Description : `Guide de déploiement self-hosted d’Ebeno : souveraineté des données, conformité RGPD, architecture et prérequis techniques.`
+  - Titre : `Déployer Ebeno Research Platform en self-hosted pour une université ou un laboratoire`
+  - Description : `Guide de déploiement self-hosted d’Ebeno Research Platform : souveraineté des données, conformité RGPD, architecture et prérequis techniques.`
 
 Ces valeurs doivent être générées par le code de chaque page ou par un composant SEO partagé. Éviter de créer des fichiers statiques qui remplaceraient les pages applicatives existantes.
 
@@ -63,7 +63,7 @@ Ces valeurs doivent être générées par le code de chaque page ou par un compo
 
 Ajouter des liens descriptifs et réciproques :
 
-- Documentation vers les tarifs : `Voir les tarifs Ebeno`.
+- Documentation vers les tarifs : `Voir les tarifs Ebeno Research Platform`.
 - Tarifs vers le déploiement : `Voir le guide de déploiement self-hosted`.
 - Pages thématiques vers l’inscription : `Commencer gratuitement`.
 - Pages thématiques vers les tarifs : `Comparer les offres`.

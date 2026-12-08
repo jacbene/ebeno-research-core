@@ -44,7 +44,7 @@ class IntegrationController {
       });
       const response = await fetch(`https://scholar.google.com/scholar?${params.toString()}`, {
         headers: {
-          'User-Agent': 'Mozilla/5.0 (compatible; EbenoResearch/2.5)',
+          'User-Agent': 'Mozilla/5.0 (compatible; Ebeno Research Platform-Research-Platform/2.5)',
           Accept: 'text/html',
         },
       });

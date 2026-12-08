@@ -51,7 +51,7 @@ Ebeno Research Platform est une **Progressive Web App (PWA)** qui s'installe sur
 
 1. Ouvre https://ebenoresearch.com dans Chrome
 2. Menu (⋮) → **Installer l'application** (ou "Ajouter à l'écran d'accueil")
-3. Confirme → l'icône Ebeno apparaît sur l'écran d'accueil
+3. Confirme → l'icône Ebeno Research Platform apparaît sur l'écran d'accueil
 4. L'app s'ouvre en plein écran (pas de barre d'adresse)
 
 ### 3.2 iOS (Safari)
@@ -59,7 +59,7 @@ Ebeno Research Platform est une **Progressive Web App (PWA)** qui s'installe sur
 1. Ouvre https://ebenoresearch.com dans **Safari** (pas Chrome, Safari est requis sur iOS)
 2. Bouton **Partager** (carré avec flèche vers le haut)
 3. **Sur l'écran d'accueil**
-4. Confirme → l'icône Ebeno apparaît
+4. Confirme → l'icône Ebeno Research Platform apparaît
 
 > ⚠️ **iOS** : les notifications push ne sont pas supportées par la PWA (limitation Apple). Utiliser un navigateur Android pour les push.
 
@@ -67,7 +67,7 @@ Ebeno Research Platform est une **Progressive Web App (PWA)** qui s'installe sur
 
 ## 4. Mode hors ligne
 
-Ebeno fonctionne partiellement **hors ligne** grâce au Service Worker.
+Ebeno Research Platform fonctionne partiellement **hors ligne** grâce au Service Worker.
 
 ### 4.1 Ce qui fonctionne hors ligne
 

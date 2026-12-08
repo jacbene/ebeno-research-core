@@ -154,7 +154,7 @@ export async function generateRefiQda(projectId: string): Promise<Buffer> {
     `<Project xmlns="urn:QDA-XML:project:1.0" ` +
     `xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ` +
     `xsi:schemaLocation="urn:QDA-XML:project:1.0 http://schema.qdasoftware.org/versions/Project/v1.0/Project.xsd" ` +
-    `name="${escapeXml(project.title || 'Projet Ebeno')}" ` +
+    `name="${escapeXml(project.title || 'Projet Ebeno Research Platform')}" ` +
     `origin="Ebeno Research Platform">`,
   );
 

@@ -175,7 +175,7 @@ function AppContent() {
         <View style={styles.loadingContainer}>
           <Icon name="analytics" size={60} color={colors.primary} />
           <Text style={[styles.loadingText, { color: colors.text }]}>
-            Chargement d'Ebeno...
+            Chargement d'Ebeno Research Platform...
           </Text>
         </View>
       </SafeAreaView>

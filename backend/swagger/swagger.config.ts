@@ -12,7 +12,7 @@ const options: swaggerJsdoc.Options = {
       description: `
 # Ebeno Research Platform - API Documentation
 
-Bienvenue sur la documentation de l'API publique d'Ebeno, une plateforme complète de recherche qualitative assistée par IA.
+Bienvenue sur la documentation de l'API publique d'Ebeno Research Platform, une plateforme complète de recherche qualitative assistée par IA.
 
 ## 🚀 Accès rapide
 - **URL de production**: https://api.ebeno-research.com
@@ -54,7 +54,7 @@ Toutes les réponses sont au format JSON avec la structure suivante:
 \`\`\`
       `,
       contact: {
-        name: 'Support Ebeno',
+        name: 'Support Ebeno Research Platform',
         email: 'support@ebeno-research.com',
         url: 'https://ebeno-research.com/contact'
       },
@@ -374,7 +374,7 @@ const swaggerSpec = swaggerJsdoc(options);
 const swaggerUiOptions = {
   explorer: true,
   customCss: '.swagger-ui .topbar { display: none }',
-  customSiteTitle: 'Ebeno API Documentation',
+  customSiteTitle: 'Ebeno Research Platform API Documentation',
   swaggerOptions: {
     persistAuthorization: true,
     docExpansion: 'list',

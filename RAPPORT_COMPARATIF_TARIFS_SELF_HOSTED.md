@@ -1,17 +1,17 @@
 # Rapport comparatif — Tarifs de l'offre Self-Hosted
 
 **Date de vérification :** 3 décembre 2026
-**Objet :** évaluer le prix publié de la licence Ebeno Self-Hosted et sa compétitivité par rapport aux références tarifaires CAQDAS consultables.
+**Objet :** évaluer le prix publié de la licence Ebeno Research Platform Self-Hosted et sa compétitivité par rapport aux références tarifaires CAQDAS consultables.
 
 ## Synthèse
 
-La page Tarifs du projet affiche une licence Ebeno Self-Hosted annuelle « à partir de **1 500 € / an** », sur devis. Ce prix peut être intéressant pour une institution de taille moyenne ou grande, à condition qu'il couvre suffisamment d'utilisateurs et que la maintenance ne fasse pas l'objet de frais importants supplémentaires.
+La page Tarifs du projet affiche une licence Ebeno Research Platform Self-Hosted annuelle « à partir de **1 500 € / an** », sur devis. Ce prix peut être intéressant pour une institution de taille moyenne ou grande, à condition qu'il couvre suffisamment d'utilisateurs et que la maintenance ne fasse pas l'objet de frais importants supplémentaires.
 
 En l'état, il n'est pas possible de conclure à une compétitivité générale : le nombre d'utilisateurs inclus, les mises à jour, l'assistance, l'installation, le renouvellement et les engagements de service ne sont pas publiés. Le prix « à partir de » ne constitue pas un coût total comparable.
 
 **Conclusion courte :**
 
-- **Petite équipe (environ 5 à 10 personnes) :** le prix de départ paraît élevé face à des licences CAQDAS par siège ou à l'offre SaaS Ebeno, avant même les frais d'infrastructure.
+- **Petite équipe (environ 5 à 10 personnes) :** le prix de départ paraît élevé face à des licences CAQDAS par siège ou à l'offre SaaS Ebeno Research Platform, avant même les frais d'infrastructure.
 - **Équipe plus large :** le tarif peut devenir avantageux s'il s'agit bien d'un prix institutionnel forfaitaire couvrant un nombre élevé d'utilisateurs. Cette condition n'est pas confirmée publiquement.
 - **Achat institutionnel :** la licence propriétaire du dépôt exige une autorisation écrite préalable. Un devis et un contrat doivent préciser les droits d'utilisation et les prestations avant tout déploiement.
 
@@ -19,22 +19,22 @@ En l'état, il n'est pas possible de conclure à une compétitivité générale 
 
 | Offre | Prix affiché | Périmètre et remarques |
 |---|---:|---|
-| **Ebeno Self-Hosted** | À partir de 1 500 € / an | Licence annuelle forfaitaire sur devis, hébergement sur l'infrastructure de l'institution. Aucun plafond d'utilisateurs ou d'instances n'est indiqué. |
-| **Ebeno Institution SaaS** | 99 € / mois pour 10 utilisateurs, puis 8 € / mois par utilisateur supplémentaire | Prix affichés dans le code de la page Tarifs. Le forfait indique également un support prioritaire. |
+| **Ebeno Research Platform Self-Hosted** | À partir de 1 500 € / an | Licence annuelle forfaitaire sur devis, hébergement sur l'infrastructure de l'institution. Aucun plafond d'utilisateurs ou d'instances n'est indiqué. |
+| **Ebeno Research Platform Institution SaaS** | 99 € / mois pour 10 utilisateurs, puis 8 € / mois par utilisateur supplémentaire | Prix affichés dans le code de la page Tarifs. Le forfait indique également un support prioritaire. |
 | **MAXQDA Analytics Pro — licence réseau académique** | 660 € par siège pour 3 ans ; minimum de 5 sièges | Licence réseau installable sur le serveur local de l'établissement ; mises à niveau incluses sur la période. Le fournisseur précise que plusieurs utilisateurs ne peuvent pas travailler simultanément sur un même projet. Le prix professionnel est hors taxes. |
 | **MAXQDA Analytics Pro — licence réseau académique** | 963 € par siège pour 5 ans ; minimum de 5 sièges | Option longue durée publiée sur la même page officielle ; environ 192,60 € par siège et par an avant taxes. |
 
 ### Sources des prix
 
-- Ebeno : [page Tarifs — source du dépôt](./frontend/src/pages/PricingPage.tsx)
+- Ebeno Research Platform : [page Tarifs — source du dépôt](./frontend/src/pages/PricingPage.tsx)
 - MAXQDA : [page tarifaire officielle](https://www.maxqda.com/pricing)
-- Droits d'utilisation Ebeno : [licence du dépôt](./LICENSE) et [README principal](./README.md)
+- Droits d'utilisation Ebeno Research Platform : [licence du dépôt](./LICENSE) et [README principal](./README.md)
 
 Les prix MAXQDA sont des licences par siège et pour une durée donnée ; ils ne sont pas strictement équivalents à une plateforme web auto-hébergée. Les prix peuvent aussi varier selon le pays, la fiscalité et le canal d'achat.
 
 ## 2. Comparaison financière indicative
 
-### Ebeno SaaS contre le prix plancher Self-Hosted
+### Ebeno Research Platform SaaS contre le prix plancher Self-Hosted
 
 Selon les prix actuellement présents dans la page Tarifs :
 
@@ -46,15 +46,15 @@ Selon les prix actuellement présents dans la page Tarifs :
 
 Calcul du forfait SaaS : 99 € / mois pour les dix premiers utilisateurs, puis 8 € / mois par siège supplémentaire. Ces comparaisons supposent que le tarif Self-Hosted couvre le même nombre de personnes et des fonctions comparables — ce qui doit être confirmé dans le devis. Le tarif SaaS mentionne un support prioritaire ; le périmètre de support Self-Hosted n'est pas établi.
 
-### Ebeno Self-Hosted contre une licence réseau CAQDAS
+### Ebeno Research Platform Self-Hosted contre une licence réseau CAQDAS
 
-Pour MAXQDA, le minimum académique de cinq sièges à 660 € chacun représente 3 300 € pour trois ans, soit **1 100 € par an** en moyenne, avant taxes. Le tarif plancher Ebeno de 1 500 € par an est donc supérieur à ce coût logiciel annualisé pour une équipe de cinq personnes.
+Pour MAXQDA, le minimum académique de cinq sièges à 660 € chacun représente 3 300 € pour trois ans, soit **1 100 € par an** en moyenne, avant taxes. Le tarif plancher Ebeno Research Platform de 1 500 € par an est donc supérieur à ce coût logiciel annualisé pour une équipe de cinq personnes.
 
-À titre de simple équivalence de prix, 1 500 € par an correspond à environ 6,8 sièges MAXQDA au tarif académique de trois ans (660 € / 3). Cette comparaison ne tient pas compte des différences de fonctionnalités : MAXQDA est une application CAQDAS sous licence réseau, tandis qu'Ebeno est présenté comme une plateforme web intégrant notamment collaboration, API, stockage et services IA locaux.
+À titre de simple équivalence de prix, 1 500 € par an correspond à environ 6,8 sièges MAXQDA au tarif académique de trois ans (660 € / 3). Cette comparaison ne tient pas compte des différences de fonctionnalités : MAXQDA est une application CAQDAS sous licence réseau, tandis qu'Ebeno Research Platform est présenté comme une plateforme web intégrant notamment collaboration, API, stockage et services IA locaux.
 
 ## 3. Coût total de possession (TCO)
 
-Le TCO annuel réel d'un déploiement Ebeno doit être calculé ainsi :
+Le TCO annuel réel d'un déploiement Ebeno Research Platform doit être calculé ainsi :
 
 > **Licence annuelle + serveur ou hébergement + sauvegardes + électricité + administration système + support/maintenance éventuels + taxes**
 
@@ -85,7 +85,7 @@ Ces éléments doivent être détaillés dans le devis et le contrat. En particu
 
 Le prix plancher de **1 500 € / an** est **plausible et potentiellement compétitif** pour une institution qui déploie la plateforme pour plusieurs équipes et valorise la résidence des données, à condition que la licence ne soit pas limitée à quelques sièges et que le support nécessaire soit compris ou proposé à un coût raisonnable.
 
-Il paraît en revanche **peu attractif pour une petite équipe** si le devis ajoute des frais d'installation ou de maintenance, ou si le nombre d'utilisateurs inclus est limité. Pour dix utilisateurs, le SaaS Ebeno affiché coûte actuellement 1 188 € / an et inclut le support prioritaire.
+Il paraît en revanche **peu attractif pour une petite équipe** si le devis ajoute des frais d'installation ou de maintenance, ou si le nombre d'utilisateurs inclus est limité. Pour dix utilisateurs, le SaaS Ebeno Research Platform affiché coûte actuellement 1 188 € / an et inclut le support prioritaire.
 
 ### Informations à rendre publiques
 
@@ -100,4 +100,4 @@ Pour que les acheteurs puissent juger l'offre et comparer des devis, publier ou 
 
 ## Méthode et limites
 
-Cette analyse compare les prix affichés dans le dépôt Ebeno à la page de prix publique de MAXQDA consultée le 3 décembre 2026. Elle ne constitue ni une offre commerciale ni un avis juridique. Les prix de concurrents dont les pages officielles ne permettaient pas de vérifier les conditions et le tarif à cette date ne sont pas chiffrés ici.
+Cette analyse compare les prix affichés dans le dépôt Ebeno Research Platform à la page de prix publique de MAXQDA consultée le 3 décembre 2026. Elle ne constitue ni une offre commerciale ni un avis juridique. Les prix de concurrents dont les pages officielles ne permettaient pas de vérifier les conditions et le tarif à cette date ne sont pas chiffrés ici.

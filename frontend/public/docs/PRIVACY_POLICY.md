@@ -1,10 +1,10 @@
-# Politique de Confidentialité d'Ebeno
+# Politique de Confidentialité d'Ebeno Research Platform
 
 **Mise à jour :** 3 décembre 2026
 
 ## 1. Introduction
 
-Cette Politique de Confidentialité décrit la manière dont Ebeno collecte, utilise, et protège vos données personnelles lorsque vous utilisez notre plateforme. La protection de vos données, en particulier de vos données de recherche, est notre priorité absolue.
+Cette Politique de Confidentialité décrit la manière dont Ebeno Research Platform collecte, utilise, et protège vos données personnelles lorsque vous utilisez notre plateforme. La protection de vos données, en particulier de vos données de recherche, est notre priorité absolue.
 
 ## 2. Données que Nous Collectons
 
@@ -30,7 +30,7 @@ Nous collectons des informations techniques (adresse IP, type de navigateur, pag
 -   **Communication :** Pour vous informer des mises à jour importantes du service, des nouveautés ou des interruptions de service.
 -   **Sécurité :** Pour surveiller et prévenir les activités frauduleuses ou les violations de nos conditions de service.
 
-Nous ne vendons pas le Contenu Utilisateur. Certaines fonctions Cloud font appel à des prestataires externes d'hébergement, de stockage, d'IA, de transcription, d'email ou de paiement. Les données nécessaires au traitement demandé peuvent leur être transmises. Ebeno ne documente pas ici de réutilisation du Contenu Utilisateur pour entraîner ses propres modèles. Les conditions de rétention et d'utilisation des fournisseurs externes dépendent de leurs engagements et de la configuration active ; elles doivent être vérifiées avant le traitement de données sensibles.
+Nous ne vendons pas le Contenu Utilisateur. Certaines fonctions Cloud font appel à des prestataires externes d'hébergement, de stockage, d'IA, de transcription, d'email ou de paiement. Les données nécessaires au traitement demandé peuvent leur être transmises. Ebeno Research Platform ne documente pas ici de réutilisation du Contenu Utilisateur pour entraîner ses propres modèles. Les conditions de rétention et d'utilisation des fournisseurs externes dépendent de leurs engagements et de la configuration active ; elles doivent être vérifiées avant le traitement de données sensibles.
 
 ## 4. Sécurité des Données
 
@@ -55,4 +55,4 @@ Nous pouvons mettre à jour cette politique. En cas de changement majeur, nous v
 
 Pour toute question sur cette Politique de Confidentialité, contactez-nous à [contact@ebenoresearch.com](mailto:contact@ebenoresearch.com).
 
-Pour les fournisseurs indiqués, les transferts de données, les limites d'offre et les garanties non publiées, consultez la [fiche d'information Ebeno Cloud](/docs/cloud-service-information). Les régions exactes, durées de conservation chez les prestataires et clauses contractuelles doivent être confirmées avant le traitement de données sensibles.
+Pour les fournisseurs indiqués, les transferts de données, les limites d'offre et les garanties non publiées, consultez la [fiche d'information Ebeno Research Platform Cloud](/docs/cloud-service-information). Les régions exactes, durées de conservation chez les prestataires et clauses contractuelles doivent être confirmées avant le traitement de données sensibles.

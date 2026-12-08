@@ -728,8 +728,8 @@ export const WebhooksSettings: React.FC = () => {
           }}
         >{`POST /votre-endpoint
 Content-Type: application/json
-X-Ebeno-Event: file.uploaded
-X-Ebeno-Signature: sha256=<hmac>
+X-Ebeno Research Platform-Research-Platform-Event: file.uploaded
+X-Ebeno Research Platform-Research-Platform-Signature: sha256=<hmac>
 
 {
   "event": "file.uploaded",

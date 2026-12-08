@@ -25,7 +25,7 @@ const MIN_TEXT_LENGTH_FOR_DETECTION = 30;
  * 1. Si le texte est trop court (< 30 caractères), on retourne "indéterminé"
  *    (tinyld a besoin d'un minimum de contenu pour être fiable).
  * 2. Sinon, on utilise tinyld qui retourne un code ISO 639-1.
- * 3. On vérifie si la langue est supportée par Ebeno.
+ * 3. On vérifie si la langue est supportée par Ebeno Research Platform.
  *
  * Exemples :
  *   detectLanguage('Bonjour, ceci est un texte en français.') → { language: 'fr', ... }

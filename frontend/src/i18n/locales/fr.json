@@ -37,7 +37,7 @@
   "feature2Desc": "Posez des questions à vos documents. L'IA répond en citant ses sources.",
   "feature3Title": "Collaboration temps réel",
   "feature3Desc": "Invitez vos collègues à co-éditer vos analyses et documents.",
-  "benefitsTitle": "Pourquoi les chercheurs choisissent Ebeno ?",
+  "benefitsTitle": "Pourquoi les chercheurs choisissent Ebeno Research Platform ?",
   "benefit1Title": "Conforme RGPD",
   "benefit1Desc": "Export, suppression de compte, chiffrement : la confidentialité au cœur.",
   "benefit2Title": "Multilingue",
@@ -48,7 +48,7 @@
   "finalCtaSubtitle": "Rejoignez les chercheurs qui gagnent des heures sur leur analyse qualitative.",
   "finalCta": "Créer mon compte gratuit",
   "institutionsTitle": "Pour les Universités & Laboratoires",
-  "institutionsDesc": "Besoin de maîtriser l'hébergement de vos données ? Déployez Ebeno sur votre infrastructure avec Docker. La localisation effective dépend de la configuration des services IA, stockage, email et supervision ; vérifiez les appels externes.",
+  "institutionsDesc": "Besoin de maîtriser l'hébergement de vos données ? Déployez Ebeno Research Platform sur votre infrastructure avec Docker. La localisation effective dépend de la configuration des services IA, stockage, email et supervision ; vérifiez les appels externes.",
   "institutionsFeature1": "Composants auto-hébergeables (Ollama, Whisper local, MinIO)",
   "institutionsFeature2": "11 services conteneurisés prêts à l'emploi",
   "institutionsFeature3": "Guide de déploiement DSI inclus",
@@ -112,7 +112,7 @@
   },
   "dashboard": {
     "greeting": "Bonjour {{name}} !",
-    "welcome": "Bienvenue sur la plateforme Ebeno Research Platform.",
+    "welcome": "Bienvenue sur la plateforme Ebeno Research Platform Research Platform.",
     "summary": "Vous avez {{projects}} projet(s), {{documents}} document(s) et {{entities}} entité(s).",
     "viewProject": "Vue du projet : {{title}}",
     "newProject": "Nouveau projet",
@@ -1084,7 +1084,7 @@
     }
   },
   "install": {
-    "title": "Installer Ebeno sur votre appareil",
+    "title": "Installer Ebeno Research Platform sur votre appareil",
     "subtitle": "Accès plus rapide, mode plein écran, notifications.",
     "install": "Installer",
     "howTo": "Comment faire ?",

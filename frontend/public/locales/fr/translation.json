@@ -12,7 +12,7 @@
   "settings": {
     "title": "Paramètres",
     "exportTitle": "Exporter vos données",
-    "exportDescription": "Téléchargez une archive JSON de toutes les données de votre compte Ebeno Research.",
+    "exportDescription": "Téléchargez une archive JSON de toutes les données de votre compte Ebeno Research Platform Research Platform.",
     "exportButton": "Exporter les données",
     "exportError": "Une erreur est survenue lors de l'exportation de vos données.",
     "deleteTitle": "Supprimer le compte",

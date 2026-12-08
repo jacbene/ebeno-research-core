@@ -10,7 +10,7 @@
       "test": "jest",
       "lint": "eslint .",
       "build:android": "cd android && ./gradlew assembleRelease",
-      "build:ios": "cd ios && xcodebuild -workspace Ebeno.xcworkspace -scheme Ebeno -configuration Release",
+      "build:ios": "cd ios && xcodebuild -workspace Ebeno Research Platform.xcworkspace -scheme Ebeno Research Platform -configuration Release",
       "postinstall": "patch-package"
     },
     "dependencies": {
