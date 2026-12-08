@@ -1,11 +1,11 @@
-# Ebeno : priorités produit pour une plateforme de recherche simple et accessible
+# Ebeno Research Platform : priorités produit pour une plateforme de recherche simple et accessible
 
 **Public visé :** étudiants, doctorants, chercheurs, équipes et laboratoires  
 **Mise à jour :** décembre 2026
 
 ## Ambition
 
-Faire d’Ebeno un espace de travail fiable pour passer des données de recherche à
+Faire d’Ebeno Research Platform un espace de travail fiable pour passer des données de recherche à
 une analyse qualitative compréhensible, vérifiable et partageable. La qualité
 ne se mesurera pas au nombre de modules, mais à la facilité avec laquelle une
 personne peut accomplir son travail, quel que soit son niveau d’expérience ou
