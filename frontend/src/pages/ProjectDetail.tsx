@@ -230,6 +230,37 @@ const ProjectDetail: React.FC = () => {
   const [creatingMemo, setCreatingMemo] = useState(false);
   const [searchResults, setSearchResults] = useState<any[]>([]);
   const [exporting, setExporting] = useState(false);
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleImportRefiQda = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+  setExporting(true); // On réutilise le state "exporting" pour le loader
+  const formData = new FormData();
+  formData.append('file', file);
+
+  try {
+    const response = await api.post(
+      `/codes/project/${encodedId}/import/qdpx`,
+      formData,
+      { headers: { 'Content-Type': 'multipart/form-data' } }
+    );
+    
+    const { importedCodes, importedSources, importedSegments } = response.data;
+    alert(`✅ Import terminé !\n\n${importedCodes} codes ajoutés\n${importedSources} sources ajoutées\n${importedSegments} segments codés ajoutés`);
+    
+    // Recharger la page pour voir les nouvelles données
+    window.location.reload();
+  } catch (err: any) {
+    console.error('Erreur import REFI-QDA:', err);
+    alert(`❌ Erreur d'import : ${err.response?.data?.error || err.message}`);
+  } finally {
+    setExporting(false);
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  }
+};
   const [previewFile, setPreviewFile] = useState<any>(null);
   const [selectedDocument, setSelectedDocument] = useState<any>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -843,6 +874,24 @@ const handleExportRefiQda = async () => {
             <Button variant="outline" onClick={handleExport} disabled={exporting} style={{ width: isMobile ? '100%' : 'auto' }}>
               {exporting ? t('projectDetail.actions.exporting') : t('projectDetail.actions.exportProject')}
             </Button>
+<Button variant="outline" onClick={handleExportRefiQda} disabled={exporting} style={{ width: isMobile ? '100%' : 'auto' }}>
+  📦 Exporter REFI-QDA (.qdpx)
+</Button>
+<input
+  type="file"
+  ref={fileInputRef}
+  onChange={handleImportRefiQda}
+  accept=".qdpx,.zip"
+  style={{ display: 'none' }}
+/>
+<Button
+  variant="outline"
+  onClick={() => fileInputRef.current?.click()}
+  disabled={exporting}
+  style={{ width: isMobile ? '100%' : 'auto' }}
+>
+  📥 Importer REFI-QDA
+</Button>
           </div>
         </div>
       </Card>
@@ -871,13 +920,6 @@ const handleExportRefiQda = async () => {
             <Button variant="outline" onClick={handleExport} disabled={exporting}>
               4. Exporter pour vérification
             </Button>
-<Button variant="outline" onClick={handleExport} disabled={exporting} style={{ width: isMobile ? '100%' : 'auto' }}>
-  {exporting ? t('projectDetail.actions.exporting') : t('projectDetail.actions.exportProject')}
-</Button>
-{/* ✅ AJOUT : Bouton REFI-QDA */}
-<Button variant="outline" onClick={handleExportRefiQda} disabled={exporting} style={{ width: isMobile ? '100%' : 'auto' }}>
-  📦 Exporter REFI-QDA (.qdpx)
-</Button>
           </div>
         </Card>
       </section>

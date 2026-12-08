@@ -13,6 +13,7 @@ import { getCodeMemos, addCodeMemo, deleteCodeMemo } from '../controllers/codeCo
 import { generateProjectThematicAnalysis } from '../controllers/codeController';
 import { updateCodeMemo } from '../controllers/codeController';
 import { exportRefiQda } from '../controllers/refiQdaController';
+import { importQdpx } from '../controllers/refiQdaImportController';
 
 const router = Router();
 
@@ -35,6 +36,8 @@ router.delete('/segments/:id', authenticate, deleteCodedSegment);
 router.get('/project/:projectId', authenticate, getProjectCodes);
 router.get('/project/:projectId/export/caqdas', authenticate, exportCaqdasSegments);
 router.get('/project/:projectId/export/qdpx', authenticate, exportRefiQda);
+// Import REFI-QDA
+router.post('/project/:projectId/import/qdpx', authenticate, importQdpx);
 
 router.get('/cooccurrence/:projectId', authenticate, getCooccurrenceMatrix);
 
