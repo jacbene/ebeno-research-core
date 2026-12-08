@@ -35,9 +35,9 @@ const MentionsLegales: React.FC = () => {
           <section>
             <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">3. Paiement</h2>
             <p>
-              Les paiements sont traités par <strong className="text-gray-900 dark:text-white">Paddle.com Market Ltd</strong>, 
+              Les paiements sont traités par <strong className="text-gray-900 dark:text-white">Startbutton</strong>, 
               agissant en qualité de revendeur officiel (Merchant of Record).<br />
-              Paddle.com Market Ltd, Judd House, 18-29 Mora Street, London, EC1V 8BT, UK.
+              Startbutton (Merchant of Record), [Adresse à compléter dans le contrat].
             </p>
           </section>
 
@@ -62,7 +62,7 @@ const MentionsLegales: React.FC = () => {
             <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">6. Droit applicable</h2>
             <p>
               Le présent site est édité depuis le Cameroun. Les conditions de vente et 
-              de paiement sont régies par les CGU de Paddle.com Market Ltd, notre 
+              de paiement sont régies par les CGU de Startbutton, notre
               revendeur officiel.
             </p>
           </section>

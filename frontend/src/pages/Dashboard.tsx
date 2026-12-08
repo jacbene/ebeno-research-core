@@ -12,7 +12,6 @@ import { api } from '../services/api';
 import './Dashboard.css';
 import { LanguageBadge } from '../components/LanguageBadge';
 import { useTranslation } from 'react-i18next';
-import { PaddleCheckoutButton } from '../components/PaddleCheckoutButton';
 import { SubscriptionCard } from '../components/SubscriptionCard';
 
 interface Project {

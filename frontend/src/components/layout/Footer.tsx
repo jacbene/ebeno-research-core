@@ -42,7 +42,7 @@ export const Footer: React.FC = () => {
           <Link to="/refunds" style={{ color: colors.gray?.[400] || '#9CA3AF', textDecoration: 'none' }}>
             Remboursement
           </Link>
-          {/* ⚠️ Lien Contact mis en évidence pour Paddle */}
+          {/* ⚠️ Lien Contact mis en évidence pour les exigences du processeur de paiement */}
           <Link
             to="/contact"
             style={{
