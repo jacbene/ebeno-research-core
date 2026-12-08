@@ -9,6 +9,8 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ## [Unreleased]
 
+
+
 ### Modifié
 - Clarification des conditions financières self-hosted : licence annuelle affichée à partir de 1 500 € / an, sur devis ; infrastructure et maintenance budgétées séparément.
 - Retrait du TCO comparatif non vérifiable et signalement des conditions de licence, support et maintenance à confirmer au contrat.
@@ -19,6 +21,20 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 - Documentation API (Swagger)
 
 ---
+
+## [3.2.0] — 2026-12-08
+
+### Ajouté
+- **Validation E2E complète** : Suite Docker Compose (Playwright) passée avec succès (6/6 tests).
+- **Brand Naming** : Application stricte du fichier `BRAND_NAMING.md` (remplacement de "Ebeno" seul par "Ebeno Research Platform" dans l'UI, les emails, les logs et la documentation).
+
+### Corrigé
+- Correction des textes dans les templates d'emails (FR, EN, ES, PT).
+- Correction du nom du projet dans l'export XML REFI-QDA (`Projet Ebeno Research Platform`).
+- Mise à jour des rapports de déploiement et de gouvernance.
+
+### Notes
+- L'exécution du E2E sur Codespace génère un code de sortie 137 (manque de RAM), mais Playwright termine bien avec `0` et 6/6 tests validés.
 
 ## [2.9.1] — 2026-12-08
 

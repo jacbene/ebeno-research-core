@@ -687,7 +687,7 @@ Tag : `v2.6.0` — **Onboarding + AI Verifiable**
 ### 🚧 Reste à faire (Prochaine session)
 - **Attendre les clés API Startbutton** (`pk_live_`, `sk_live_`) pour tester le flux de bout en bout en production.
 - Configurer le webhook sur le dashboard Startbutton.
-- **Test E2E Docker** complet (toujours en attente d'un environnement Linux).
+- ✅ **Test E2E Docker** : Validé avec succès sur GitHub Codespaces (6/6 tests Playwright passés le 08/12/2026).
 
 ### 📦 Commits récents
 - `72f0eef` — feat(payments): integrate Startbutton (USD/Card payments) with HMAC SHA512 webhook
@@ -697,5 +697,19 @@ Tag : `v2.6.0` — **Onboarding + AI Verifiable**
 - Configurer les clés Startbutton et valider le paiement.
 - Dette technique : `cloudinaryPublicId` → `storagePublicId`.
 - REFI-QDA (Export/Import).
+
+---
+
+## Session 8 Déc 2026 (suite) — v3.2.0 : Brand Naming & E2E
+
+### ✅ Chantiers livrés
+- **REFI-QDA (Import/Export)** : Validation complète via l'interface UI (fichier .qdpx).
+- **BRAND_NAMING.md** : Script Python exécuté pour remplacer les ~100 occurrences de "Ebeno" seul.
+- **E2E Docker** : Les 6 tests Playwright ont été exécutés avec succès sur GitHub Codespaces.
+
+### 📦 Commits récents
+- `v3.0.0-refi-qda` (Export)
+- `v3.1.0-refi-qda-import` (Import)
+- `v3.2.0-brand-e2e` (Brand naming + E2E validé)
 
 🚀 Fin du rapport

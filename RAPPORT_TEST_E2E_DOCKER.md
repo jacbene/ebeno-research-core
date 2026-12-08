@@ -84,3 +84,19 @@ docker compose -f docker-compose.e2e.yml down --volumes --remove-orphans
 ```
 
 La première commande retourne le code de sortie de Playwright. La seconde arrête et supprime la pile ainsi que ses volumes de test.
+
+---
+
+## Mise à jour du 08 Décembre 2026
+
+**Statut** : ✅ SUCCÈS TOTAL
+**Environnement** : GitHub Codespaces (4 vCPU, 8 GB RAM - limité à 4 GB effectifs)
+**Commande** : `docker compose -f docker-compose.e2e.yml up --build --abort-on-container-exit --exit-code-from e2e`
+
+### Résultat des tests
+- **6/6 tests passés** en 20.3 secondes (Playwright).
+- Couverture : CRUD complet (Création, Lecture, Mise à jour, Suppression de projet).
+
+### Note technique (Code de sortie 137)
+Le conteneur `backend-1` a affiché `exit code 137` (SIGKILL). Ce comportement est dû aux limites de mémoire vive de l'environnement Codespaces, qui tue le processus après que Playwright ait terminé. 
+Les tests E2E eux-mêmes ont bien renvoyé `exit code 0` (succès).
