@@ -12,6 +12,7 @@ import { getProjectCodes, getCooccurrenceMatrix, getInterCaseComparison, exportI
 import { getCodeMemos, addCodeMemo, deleteCodeMemo } from '../controllers/codeController';
 import { generateProjectThematicAnalysis } from '../controllers/codeController';
 import { updateCodeMemo } from '../controllers/codeController';
+import { exportRefiQda } from '../controllers/refiQdaController';
 
 const router = Router();
 
@@ -33,7 +34,10 @@ router.delete('/segments/:id', authenticate, deleteCodedSegment);
 // --- Projet et co-occurrence ---
 router.get('/project/:projectId', authenticate, getProjectCodes);
 router.get('/project/:projectId/export/caqdas', authenticate, exportCaqdasSegments);
+router.get('/project/:projectId/export/qdpx', authenticate, exportRefiQda);
+
 router.get('/cooccurrence/:projectId', authenticate, getCooccurrenceMatrix);
+
 router.get('/cases/:projectId', authenticate, getInterCaseComparison);
 router.get('/cases/:projectId/export', authenticate, exportInterCaseComparison);
 
