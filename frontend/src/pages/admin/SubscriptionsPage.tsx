@@ -4,8 +4,10 @@ import { useTranslation } from 'react-i18next';
 
 interface Subscription {
   id: number;
-  paddle_subscription_id: string;
-  paddle_customer_id: string;
+  provider_subscription_id?: string;
+  provider_customer_id?: string;
+  paddle_subscription_id?: string; // fallback legacy
+  paddle_customer_id?: string;     // fallback legacy
   plan: string;
   status: string;
   current_period_end: string;
@@ -51,7 +53,7 @@ export default function SubscriptionsPage() {
                   <th className="px-6 py-4">{t('AdminPanel.plan')}</th>
                   <th className="px-6 py-4">{t('AdminPanel.status')}</th>
                   <th className="px-6 py-4">{t('AdminPanel.periodEnd')}</th>
-                  <th className="px-6 py-4">{t('AdminPanel.paddleId')}</th>
+                  <th className="px-6 py-4">{t('AdminPanel.providerId', 'ID Transaction')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -79,7 +81,7 @@ export default function SubscriptionsPage() {
                       {formatDate(sub.current_period_end)}
                     </td>
                     <td className="px-6 py-4 text-xs font-mono text-gray-500">
-                      {sub.paddle_subscription_id}
+                      {sub.provider_subscription_id || sub.paddle_subscription_id || '—'}
                     </td>
                   </tr>
                 ))}

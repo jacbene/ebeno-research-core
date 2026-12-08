@@ -7,11 +7,6 @@ import * as Sentry from '@sentry/node';
 import { validateAllSecrets } from './config/secrets';
 validateAllSecrets();
 
-//Validation des abonnements
-import { handlePaddleWebhook } from './controllers/paddleController';
-import { handleLemonSqueezyWebhook } from './controllers/paymentWebhookController';
-import { handleDodoWebhook } from './controllers/dodoController';
-
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
@@ -212,17 +207,6 @@ app.use(cors({
   exposedHeaders: ['Content-Disposition'],
   maxAge: 86400,
 }));
-
-// ⚠️ Route Webhook Paddle DOIT être déclarée AVANT express.json() pour conserver le corps brut (raw)
-// ⚠️ Capture brute de tout Content-Type pour Paddle
-app.post('/api/webhooks/paddle', express.raw({ type: '*/*', limit: '10mb' }), handlePaddleWebhook);
-// ✅ NOUVEAU : Route Webhook Lemon Squeezy DOIT aussi être AVANT express.json()
-app.post('/api/webhooks/payments/lemonsqueezy', express.raw({ type: 'application/json' }), handleLemonSqueezyWebhook);
-app.post(
-  '/api/webhooks/dodo', 
-  express.raw({ type: 'application/json' }), 
-  handleDodoWebhook
-);
 
 app.use('/api/webhooks/startbutton', express.raw({ type: 'application/json' }));
 app.use('/api/startbutton', startbuttonRoutes);

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from '../services/api';
 import { useTranslation } from 'react-i18next';
-import { PaddleCheckoutButton } from './PaddleCheckoutButton';
 
 interface Member {
   id: number;
@@ -167,20 +166,6 @@ export const OrganizationSettings = () => {
     onChange={(e) => setExtraSeatQuantity(Math.min(50, Math.max(1, Number(e.target.value) || 1)))}
     className="w-28 mb-3 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700"
   />
-  <div className="flex flex-col sm:flex-row gap-3">
-    <PaddleCheckoutButton
-      priceId={import.meta.env.VITE_PADDLE_PRICE_EXTRA_SEAT_MONTHLY}
-      quantity={extraSeatQuantity}
-      label={`+ ${extraSeatQuantity} siège(s) (10€ / siège / mois)`}
-      className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-6 rounded-lg transition-colors"
-    />
-    <PaddleCheckoutButton
-      priceId={import.meta.env.VITE_PADDLE_PRICE_EXTRA_SEAT_YEARLY}
-      quantity={extraSeatQuantity}
-      label={`+ ${extraSeatQuantity} siège(s) (100€ / siège / an)`}
-      className="flex-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold py-2 px-6 rounded-lg transition-colors"
-    />
-  </div>
 </div>
 
       {/* Messages d'erreur / succès */}
