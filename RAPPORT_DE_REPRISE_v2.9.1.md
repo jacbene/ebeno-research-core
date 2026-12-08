@@ -667,4 +667,35 @@ Tag : `v2.6.0` — **Onboarding + AI Verifiable**
 **Version courante** : v2.6.0
 **État global** : 🟢 P0 + P1 IA livrés, 83 tests verts, 0 erreur TS, audit sécurité validé.
 
+---
+
+## Session 8 Déc 2026 — v2.9.1 : Startbutton & Cleanup Paiements
+
+### ✅ Chantiers livrés
+1. **Intégration Startbutton (v2.9.0)**
+   - Migration `payments` (status, reference, plan, amount, provider).
+   - `startbuttonService.ts`, `startbuttonController.ts` (forcé USD), `startbuttonWebhookController.ts` (HMAC SHA512, transaction SQL pour abonnement).
+   - Frontend : `StartbuttonPaymentModal.tsx`, `PricingPage.tsx` mis à jour (base USD, estimation locale EUR/XAF).
+   - Décision : Abandon du Mobile Money/XAF pour se concentrer sur la carte en USD.
+
+2. **Nettoyage des processeurs de paiement (v2.9.1)**
+   - Suppression de Paddle, Dodo, CamPay, LemonSqueezy (Backend + Frontend).
+   - Suppression de `paymentController.ts` et `paymentWebhookController.ts`.
+   - Nettoyage des routes, `server.ts`, `userRoutes.ts`, et composants React.
+   - Résultat : -1019 lignes de code mort, +20 lignes.
+
+### 🚧 Reste à faire (Prochaine session)
+- **Attendre les clés API Startbutton** (`pk_live_`, `sk_live_`) pour tester le flux de bout en bout en production.
+- Configurer le webhook sur le dashboard Startbutton.
+- **Test E2E Docker** complet (toujours en attente d'un environnement Linux).
+
+### 📦 Commits récents
+- `72f0eef` — feat(payments): integrate Startbutton (USD/Card payments) with HMAC SHA512 webhook
+- `18907be` — chore(cleanup): remove dead payment providers (Paddle, Dodo, CamPay, LemonSqueezy)
+
+### 🎯 Prochaines priorités
+- Configurer les clés Startbutton et valider le paiement.
+- Dette technique : `cloudinaryPublicId` → `storagePublicId`.
+- REFI-QDA (Export/Import).
+
 🚀 Fin du rapport
