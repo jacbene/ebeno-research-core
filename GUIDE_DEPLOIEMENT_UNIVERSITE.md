@@ -107,7 +107,7 @@ L'ancienne comparaison chiffrée « 36 000 € contre 3 000 € » est retirée 
 ### Phase 1 — Installation de l'infrastructure (Semaine 1)
 - [ ] Installer Ubuntu Server 24.04 LTS.
 - [ ] Installer Docker et Docker Compose.
-- [ ] Cloner le dépôt Ebeno.
+- [ ] Cloner le dépôt Ebeno Research Platform.
 - [ ] Configurer le fichier `backend/.env` (secrets, SMTP, MinIO).
 - [ ] Lancer `docker compose up -d` (attendre la fin des services one-shot).
 - [ ] Vérifier le bon fonctionnement via `docker compose ps` et les tests de santé (`/api/health`).
