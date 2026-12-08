@@ -1,4 +1,4 @@
-# Guide d’implémentation SEO Ebeno
+# Guide d’implémentation SEO Ebeno Research Platform
 
 Ce document sert de checklist pour terminer les corrections SEO dans le code de la plateforme.
 
@@ -16,7 +16,7 @@ Valeurs recommandées :
 
 | Route | Titre | Description |
 |---|---|---|
-| Accueil | Ebeno, logiciel d’analyse qualitative avec IA pour chercheurs | Transcrivez, analysez et collaborez sur vos entretiens et documents de recherche avec Ebeno, une plateforme d’analyse qualitative sécurisée. |
+| Accueil | Ebeno Research Platform, logiciel d’analyse qualitative avec IA pour chercheurs | Transcrivez, analysez et collaborez sur vos entretiens et documents de recherche avec Ebeno, une plateforme d’analyse qualitative sécurisée. |
 | Tarifs | Tarifs Ebeno, logiciel d’analyse qualitative et transcription IA | Comparez les offres Ebeno pour chercheurs, laboratoires et universités : formule gratuite, Pro, Institution et déploiement self-hosted. |
 | Documentation | Documentation Ebeno, guide de la plateforme d’analyse qualitative | Découvrez comment utiliser Ebeno pour transcrire, analyser et organiser vos données de recherche qualitative. |
 | Déploiement | Déployer Ebeno en self-hosted pour une université ou un laboratoire | Guide de déploiement self-hosted d’Ebeno : souveraineté des données, conformité RGPD, architecture et prérequis techniques. |
