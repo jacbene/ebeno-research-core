@@ -2,7 +2,7 @@
 
 > 🔒 **Souveraineté totale sur vos données de recherche**
 
-Ebeno Research est une plateforme CAQDAS (Computer-Assisted Qualitative Data Analysis) conçue pour les universités et centres de recherche. Cette édition **Self-Hosted** vous permet de déployer l'intégralité de la plateforme **sur vos propres serveurs**, sans dépendance à un service cloud tiers.
+Ebeno Research Platform est une plateforme CAQDAS (Computer-Assisted Qualitative Data Analysis) conçue pour les universités et centres de recherche. Cette édition **Self-Hosted** vous permet de déployer l'intégralité de la plateforme **sur vos propres serveurs**, sans dépendance à un service cloud tiers.
 
 **Version documentée : 2.8.0**
 **Dernière mise à jour : 6 décembre 2026**
