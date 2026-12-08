@@ -206,8 +206,8 @@ Question : par lequel commencer ? Peux-tu me guider étape par étape, fichier p
    Tables manquantes : `project_members`, `ai_usage`, `webhooks`
    → Aligner `tests/setup.ts` avec le schéma prod (~1-2h)
 
-2. **`project_files.cloudinaryPublicId`** — Renommer en `storagePublicId` (v2.6)
-   Nom hérité utilisé aussi en mode MinIO. Fonctionnel, mais trompeur.
+2. ~~**`project_files.cloudinaryPublicId`** → renommer en `storagePublicId` (v2.6)~~
+   ✅ **Fait** (migration `20261121000000`). Le code et la DB utilisent `storagePublicId`.
 
 3. **Test E2E Docker** — Bloqué sur environnement (Windows 10 1809 trop ancien)
    Options : Codespaces / VPS Oracle Free / WSL2 après upgrade
