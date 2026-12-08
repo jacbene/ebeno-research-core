@@ -37,7 +37,7 @@
   "feature2Desc": "اطرح أسئلة على مستنداتك. يجيب الذكاء الاصطناعي مع الاستشهاد بالمصادر.",
   "feature3Title": "التعاون في الوقت الفعلي",
   "feature3Desc": "ادعُ زملاءك للتعاون في تحرير تحليلاتك ومستنداتك.",
-  "benefitsTitle": "لماذا يختار الباحثون Ebeno؟",
+  "benefitsTitle": "لماذا يختار الباحثون Ebeno Research Platform؟",
   "benefit1Title": "متوافق مع GDPR",
   "benefit1Desc": "التصدير وحذف الحساب والتشفير: السرية في الصميم.",
   "benefit2Title": "متعدد اللغات",
@@ -1069,7 +1069,7 @@
     }
   },
   "install": {
-    "title": "ثبّت Ebeno على جهازك",
+    "title": "ثبّت Ebeno Research Platform على جهازك",
     "subtitle": "وصول أسرع، وضع ملء الشاشة، الإشعارات.",
     "install": "تثبيت",
     "howTo": "كيف؟",

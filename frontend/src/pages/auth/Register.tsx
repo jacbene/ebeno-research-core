@@ -63,7 +63,7 @@ const Register: React.FC = () => {
       }}>
         <div style={{ textAlign: 'center', marginBottom: '24px' }}>
           <h2 style={{ fontSize: '28px', fontWeight: 'bold', color: '#1a1a2e' }}>
-            Créer un compte Ebeno
+            Créer un compte Ebeno Research Platform
           </h2>
           <p style={{ marginTop: '8px', fontSize: '14px', color: '#666' }}>
             Ou{' '}

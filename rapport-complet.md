@@ -130,8 +130,8 @@ Version courante : **v2.5.0-minio-storage**
 ### Option A — Test end-to-end Docker (recommandé)
 Dès que tu as accès à un serveur Linux (VPS, WSL2, machine perso) :
 ```bash
-git clone https://github.com/<org>/Ebeno-Research-Platform.git
-cd Ebeno-Research-Platform
+git clone https://github.com/<org>/Ebeno Research Platform-Research-Platform.git
+cd Ebeno Research Platform-Research-Platform
 cp backend/.env.example backend/.env
 # Éditer JWT_SECRET + STORAGE_PROVIDER=minio
 docker compose up -d
@@ -144,7 +144,7 @@ Option B — Release GitHub v2.5.0
 
 Créer une release officielle sur GitHub pour marquer le jalon self-hosted :
 
-· https://github.com/<org>/Ebeno-Research-Platform/releases/new
+· https://github.com/<org>/Ebeno Research Platform-Research-Platform/releases/new
 · Tag : v2.5.0-minio-storage
 · Titre : "v2.5.0 — Self-Hosted Complete"
 

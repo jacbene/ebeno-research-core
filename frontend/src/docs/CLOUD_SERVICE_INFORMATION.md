@@ -1,4 +1,4 @@
-# Informations sur le service Ebeno Cloud
+# Informations sur le service Ebeno Research Platform Research Platform Cloud
 
 **Mise à jour : 3 décembre 2026**
 
@@ -43,7 +43,7 @@ Les dépôts et documents d'architecture indiquent les composants suivants pour 
 
 Les fournisseurs et chemins de traitement peuvent varier selon la fonctionnalité, la configuration et l'environnement. Les régions exactes, durées de conservation chez les prestataires, transferts internationaux, sous-traitants ultérieurs et clauses contractuelles n'ont pas été vérifiés dans ce dépôt. Demandez la liste à jour des sous-traitants, les lieux de traitement et le DPA applicable avant d'importer des données sensibles.
 
-Les données de recherche sont traitées par les fournisseurs externes nécessaires à une fonction Cloud lorsqu'elle les sollicite. Ebeno ne vend pas les contenus des utilisateurs. Le dépôt ne suffit pas à vérifier les conditions de réutilisation, de rétention ou d'entraînement appliquées par chacun des fournisseurs ; ne supposez pas qu'un fournisseur tiers exclut ces usages sans confirmation contractuelle et configuration vérifiée.
+Les données de recherche sont traitées par les fournisseurs externes nécessaires à une fonction Cloud lorsqu'elle les sollicite. Ebeno Research Platform ne vend pas les contenus des utilisateurs. Le dépôt ne suffit pas à vérifier les conditions de réutilisation, de rétention ou d'entraînement appliquées par chacun des fournisseurs ; ne supposez pas qu'un fournisseur tiers exclut ces usages sans confirmation contractuelle et configuration vérifiée.
 
 Le déploiement auto-hébergé permet de choisir des composants locaux (par exemple MinIO et Ollama). Le maintien des données dans l'infrastructure de l'institution dépend de la configuration effective de toutes les intégrations, notamment l'IA, l'email, le stockage, la supervision et les sauvegardes.
 

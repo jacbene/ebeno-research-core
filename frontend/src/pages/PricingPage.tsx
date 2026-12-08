@@ -169,7 +169,7 @@ onClick={() => setSelectedPlan({
             Le support Institution est prioritaire, sans délai de réponse public. SSO/SCIM, SLA, régions d'hébergement et conditions de conservation doivent être confirmés au devis ; ils ne sont pas garantis par la seule page tarifaire.
           </p>
           <Link to="/docs/cloud-service-information" className="inline-block mt-3 underline font-semibold">
-            Consulter les informations détaillées sur Ebeno Cloud
+            Consulter les informations détaillées sur Ebeno Research Platform Cloud
           </Link>
         </section>
 
@@ -181,7 +181,7 @@ onClick={() => setSelectedPlan({
               <h3 className="text-xl font-bold">Déploiement Self-Hosted (Souveraineté)</h3>
             </div>
             <p className="text-blue-100 text-sm md:text-base">
-              Pour les institutions qui souhaitent héberger Ebeno sur leur propre infrastructure Docker. La localisation effective des données dépend de la configuration de l'IA, du stockage, de l'email et de la supervision. Licence annuelle à partir de 1 500 € / an, sur devis ; la conformité dépend de votre configuration et des contrats applicables.
+              Pour les institutions qui souhaitent héberger Ebeno Research Platform sur leur propre infrastructure Docker. La localisation effective des données dépend de la configuration de l'IA, du stockage, de l'email et de la supervision. Licence annuelle à partir de 1 500 € / an, sur devis ; la conformité dépend de votre configuration et des contrats applicables.
             </p>
           </div>
           <div className="flex flex-col items-center gap-3 w-full md:w-auto">

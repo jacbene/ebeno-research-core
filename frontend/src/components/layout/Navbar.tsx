@@ -195,7 +195,7 @@ export const Navbar: React.FC<NavbarProps> = ({ user, onLogout }) => {
       {/* Logo */}
       <Link to="/" style={logoStyle}>
         <span style={{ fontSize: '1.4rem' }}>🎓</span>
-        <span style={{ fontWeight: 700 }}>Ebeno</span>
+        <span style={{ fontWeight: 700 }}>Ebeno Research Platform</span>
       </Link>
 
       {/* ✅ Recherche globale - Desktop */}

@@ -16,10 +16,10 @@ Valeurs recommandées :
 
 | Route | Titre | Description |
 |---|---|---|
-| Accueil | Ebeno Research Platform, logiciel d’analyse qualitative avec IA pour chercheurs | Transcrivez, analysez et collaborez sur vos entretiens et documents de recherche avec Ebeno, une plateforme d’analyse qualitative sécurisée. |
-| Tarifs | Tarifs Ebeno, logiciel d’analyse qualitative et transcription IA | Comparez les offres Ebeno pour chercheurs, laboratoires et universités : formule gratuite, Pro, Institution et déploiement self-hosted. |
-| Documentation | Documentation Ebeno, guide de la plateforme d’analyse qualitative | Découvrez comment utiliser Ebeno pour transcrire, analyser et organiser vos données de recherche qualitative. |
-| Déploiement | Déployer Ebeno en self-hosted pour une université ou un laboratoire | Guide de déploiement self-hosted d’Ebeno : souveraineté des données, conformité RGPD, architecture et prérequis techniques. |
+| Accueil | Ebeno Research Platform, logiciel d’analyse qualitative avec IA pour chercheurs | Transcrivez, analysez et collaborez sur vos entretiens et documents de recherche avec Ebeno Research Platform, une plateforme d’analyse qualitative sécurisée. |
+| Tarifs | Tarifs Ebeno Research Platform, logiciel d’analyse qualitative et transcription IA | Comparez les offres Ebeno Research Platform pour chercheurs, laboratoires et universités : formule gratuite, Pro, Institution et déploiement self-hosted. |
+| Documentation | Documentation Ebeno Research Platform, guide de la plateforme d’analyse qualitative | Découvrez comment utiliser Ebeno Research Platform pour transcrire, analyser et organiser vos données de recherche qualitative. |
+| Déploiement | Déployer Ebeno Research Platform en self-hosted pour une université ou un laboratoire | Guide de déploiement self-hosted d’Ebeno Research Platform : souveraineté des données, conformité RGPD, architecture et prérequis techniques. |
 
 ## 2. Structure des pages
 
@@ -34,10 +34,10 @@ Chaque page publique doit avoir :
 
 ## 3. Maillage interne à ajouter
 
-- Accueil → tarifs : `Comparer les offres Ebeno`.
-- Accueil → documentation : `Lire la documentation Ebeno`.
+- Accueil → tarifs : `Comparer les offres Ebeno Research Platform`.
+- Accueil → documentation : `Lire la documentation Ebeno Research Platform`.
 - Accueil → déploiement : `Lire le guide de déploiement self-hosted`.
-- Documentation → tarifs : `Voir les tarifs Ebeno`.
+- Documentation → tarifs : `Voir les tarifs Ebeno Research Platform`.
 - Tarifs → déploiement : `Voir le guide de déploiement self-hosted`.
 - Chaque page thématique → inscription : `Commencer gratuitement`.
 - Chaque page thématique → tarifs : `Comparer les offres`.

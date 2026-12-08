@@ -37,7 +37,7 @@
   "feature2Desc": "Ask questions to your documents. AI answers with source citations.",
   "feature3Title": "Real-time collaboration",
   "feature3Desc": "Invite colleagues to co-edit your analyses and documents.",
-  "benefitsTitle": "Why researchers choose Ebeno?",
+  "benefitsTitle": "Why researchers choose Ebeno Research Platform?",
   "benefit1Title": "GDPR compliant",
   "benefit1Desc": "Export, account deletion, encryption: confidentiality at the core.",
   "benefit2Title": "Multilingual",
@@ -48,7 +48,7 @@
   "finalCtaSubtitle": "Join researchers who save hours on their qualitative analysis.",
   "finalCta": "Create my free account",
   "institutionsTitle": "For Universities & Research Labs",
-  "institutionsDesc": "Need control over data hosting? Deploy Ebeno on your infrastructure with Docker. Actual data location depends on AI, storage, email and monitoring configuration; verify external calls.",
+  "institutionsDesc": "Need control over data hosting? Deploy Ebeno Research Platform on your infrastructure with Docker. Actual data location depends on AI, storage, email and monitoring configuration; verify external calls.",
   "institutionsFeature1": "Self-hostable components (Ollama, local Whisper, MinIO)",
   "institutionsFeature2": "11 pre-configured Docker services",
   "institutionsFeature3": "DSI deployment guide included",
@@ -1140,7 +1140,7 @@
     }
   },
   "install": {
-    "title": "Install Ebeno on your device",
+    "title": "Install Ebeno Research Platform on your device",
     "subtitle": "Faster access, full screen mode, notifications.",
     "install": "Install",
     "howTo": "How to?",

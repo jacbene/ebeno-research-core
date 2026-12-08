@@ -4,7 +4,7 @@
 # 🎯 Séquence commit
 
 ```bash
-cd ~/Ebeno-Research-Platform
+cd ~/Ebeno Research Platform-Research-Platform
 
 # ─── 1. Créer les 2 fichiers (copier-coller ci-dessus) ───
 nano INSTALL_SELF_HOSTED.md

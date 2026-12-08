@@ -1,33 +1,33 @@
-# Rapport comparatif — Ebeno Cloud face au marché CAQDAS
+# Rapport comparatif — Ebeno Research Platform Cloud face au marché CAQDAS
 
 **Date de vérification :** 3 décembre 2026
-**Périmètre :** prix SaaS affichés dans le dépôt Ebeno et informations publiques des éditeurs Dedoose, ATLAS.ti et MAXQDA.
+**Périmètre :** prix SaaS affichés dans le dépôt Ebeno Research Platform et informations publiques des éditeurs Dedoose, ATLAS.ti et MAXQDA.
 **Nature de l'analyse :** comparaison documentaire, pas un audit de sécurité, un test de charge, ni une validation des prix par devis.
 
 ## Synthèse exécutive
 
 ### Tarifs
 
-Les prix Ebeno Cloud sont **agressifs sur le segment individuel et petites équipes** :
+Les prix Ebeno Research Platform Cloud sont **agressifs sur le segment individuel et petites équipes** :
 
 - **Pro :** 12 € / mois ou 120 € / an.
 - **Institution :** 99 € / mois pour 10 utilisateurs, puis 8 € / mois par utilisateur supplémentaire.
 
-À titre de comparaison, Dedoose affiche 17,95 USD par mois actif pour un compte individuel, 15,95 USD par utilisateur et par mois pour 2 à 5 utilisateurs, et 13,95 USD par utilisateur et par mois à partir de 6 utilisateurs. Ebeno affiche donc un prix nominal plus bas pour son forfait Institution, mais les monnaies, les prestations, le traitement des taxes et les limites ne sont pas identiques. Il ne faut pas en déduire une économie nette sans devis comparable.
+À titre de comparaison, Dedoose affiche 17,95 USD par mois actif pour un compte individuel, 15,95 USD par utilisateur et par mois pour 2 à 5 utilisateurs, et 13,95 USD par utilisateur et par mois à partir de 6 utilisateurs. Ebeno Research Platform affiche donc un prix nominal plus bas pour son forfait Institution, mais les monnaies, les prestations, le traitement des taxes et les limites ne sont pas identiques. Il ne faut pas en déduire une économie nette sans devis comparable.
 
 ### Niveau technique
 
-Ebeno présente une **largeur fonctionnelle compétitive** pour une plateforme web : gestion de projets, codage, collaboration temps réel, transcription, fonctions IA, exports et API/webhooks. Son socle documenté est une architecture web moderne et conventionnelle.
+Ebeno Research Platform présente une **largeur fonctionnelle compétitive** pour une plateforme web : gestion de projets, codage, collaboration temps réel, transcription, fonctions IA, exports et API/webhooks. Son socle documenté est une architecture web moderne et conventionnelle.
 
 Cependant, le dépôt et les pages examinés ne suffisent pas à démontrer une maturité technique équivalente à celle d'éditeurs établis pour un achat institutionnel à grande échelle. Les éléments qui restent à prouver ou documenter comprennent notamment les essais de charge, les engagements de disponibilité, la résidence des données, SSO/SCIM, les certifications, l'interopérabilité CAQDAS complète et les engagements de support. Le test E2E Docker disponible est un smoke test de six parcours, pas un test de charge ou une validation de la production cloud.
 
 **Verdict :** bon positionnement prix/fonctionnalités pour chercheurs et laboratoires sensibles au budget ; positionnement institutionnel prometteur, mais la page tarifaire doit mieux expliciter les limites d'usage et le niveau de service, et la maturité opérationnelle doit être étayée par des éléments vérifiables.
 
-## 1. Tarifs Ebeno Cloud
+## 1. Tarifs Ebeno Research Platform Cloud
 
 Les montants ci-dessous proviennent de la [page Tarifs du dépôt](./frontend/src/pages/PricingPage.tsx), et non d'une vérification de factures ou du parcours de paiement en production.
 
-| Offre Ebeno | Prix affiché | Contenu annoncé |
+| Offre Ebeno Research Platform | Prix affiché | Contenu annoncé |
 |---|---:|---|
 | Gratuit / Étudiant | 0 € / mois | 1 projet actif, 50 actions IA / mois, 1 h de transcription annoncée |
 | Pro mensuel | 12 € / mois | Projets illimités, 2 000 actions IA / mois, 10 h de transcription / mois annoncées, IA avancée, export PDF et Word |
@@ -51,8 +51,8 @@ Les calculs supposent douze mois facturés, sans réduction, taxes ou frais supp
 
 | Éditeur / formule | Prix public consulté | Éléments de comparaison |
 |---|---:|---|
-| **Ebeno Pro** | 120 € / an | Prix annuel individuel et quota de 2 000 actions IA / mois affichés. Les heures de transcription sont annoncées, mais le compteur de durée n'est pas documenté ; aucun quota de stockage n'est publié. |
-| **Ebeno Institution** | 99 € / mois pour 10 utilisateurs, puis 8 € / utilisateur / mois | Tarif en euros, 10 000 actions IA mensuelles partagées et support prioritaire annoncés. Aucun délai de support ni quota de stockage publié ; durée de transcription et conditions complètes à confirmer. |
+| **Ebeno Research Platform Pro** | 120 € / an | Prix annuel individuel et quota de 2 000 actions IA / mois affichés. Les heures de transcription sont annoncées, mais le compteur de durée n'est pas documenté ; aucun quota de stockage n'est publié. |
+| **Ebeno Research Platform Institution** | 99 € / mois pour 10 utilisateurs, puis 8 € / utilisateur / mois | Tarif en euros, 10 000 actions IA mensuelles partagées et support prioritaire annoncés. Aucun délai de support ni quota de stockage publié ; durée de transcription et conditions complètes à confirmer. |
 | **Dedoose — Individual** | 17,95 USD par mois actif | L'éditeur précise qu'une formule annuelle est aussi disponible, sans que son prix soit établi ici. |
 | **Dedoose — Small Group** | 15,95 USD par utilisateur / mois (2–5 utilisateurs) | Collaboration temps réel, rôles et toutes les fonctions annoncées. |
 | **Dedoose — Large Group** | 13,95 USD par utilisateur / mois (6+ utilisateurs) | Tarif par siège ; plans organisationnels annuels Premier (jusqu'à 20 utilisateurs) et Enterprise (utilisateurs illimités) sur devis. Ces plans annoncent SSO, administration centralisée, formation, ateliers, heures de permanence, responsable de compte et reporting personnalisé. |
@@ -63,16 +63,16 @@ Les prix Dedoose sont affichés en USD et ne sont pas convertis en euros ici. Le
 
 ### Lecture du positionnement prix
 
-- **Individuel :** le prix annuel Ebeno Pro de 120 € est attractif en valeur affichée. Dedoose est tarifé en dollars et par mois actif ; on ne peut pas conclure précisément sans prix annuel effectif et taux de change.
-- **10 utilisateurs :** Ebeno Institution coûte 1 188 € par an. Dedoose Large Group, à 13,95 USD × 10 × 12, représente 1 674 USD pour douze mois facturés, avant tout ajustement de taxes. Ce rapprochement nominal n'est pas une comparaison monétaire normalisée ; Dedoose propose également un plan organisationnel annuel avec des prestations de formation/support et un prix sur devis.
-- **50 utilisateurs :** Ebeno Institution représente 5 028 € par an selon la grille actuelle ; Dedoose Large Group représente 8 370 USD par an pour douze mois. Le forfait Dedoose Enterprise, lui, est sur devis. L'écart ne prouve pas à lui seul un avantage commercial : il faut vérifier le nombre de sièges, le stockage, l'usage IA, le support, les taxes et les conditions du devis Ebeno.
-- **Positionnement :** Ebeno paraît orienté vers des chercheurs et petits/moyens laboratoires qui veulent une suite intégrée à prix contrôlé. Dedoose présente un niveau de service organisationnel plus explicitement décrit sur sa page publique. ATLAS.ti et MAXQDA mettent en avant des capacités et des modalités de licence différentes.
+- **Individuel :** le prix annuel Ebeno Research Platform Pro de 120 € est attractif en valeur affichée. Dedoose est tarifé en dollars et par mois actif ; on ne peut pas conclure précisément sans prix annuel effectif et taux de change.
+- **10 utilisateurs :** Ebeno Research Platform Institution coûte 1 188 € par an. Dedoose Large Group, à 13,95 USD × 10 × 12, représente 1 674 USD pour douze mois facturés, avant tout ajustement de taxes. Ce rapprochement nominal n'est pas une comparaison monétaire normalisée ; Dedoose propose également un plan organisationnel annuel avec des prestations de formation/support et un prix sur devis.
+- **50 utilisateurs :** Ebeno Research Platform Institution représente 5 028 € par an selon la grille actuelle ; Dedoose Large Group représente 8 370 USD par an pour douze mois. Le forfait Dedoose Enterprise, lui, est sur devis. L'écart ne prouve pas à lui seul un avantage commercial : il faut vérifier le nombre de sièges, le stockage, l'usage IA, le support, les taxes et les conditions du devis Ebeno Research Platform.
+- **Positionnement :** Ebeno Research Platform paraît orienté vers des chercheurs et petits/moyens laboratoires qui veulent une suite intégrée à prix contrôlé. Dedoose présente un niveau de service organisationnel plus explicitement décrit sur sa page publique. ATLAS.ti et MAXQDA mettent en avant des capacités et des modalités de licence différentes.
 
 ## 3. Comparaison technique
 
-Les éléments Ebeno sont ceux annoncés dans le [README](./README.md), les sources du dépôt et le [rapport E2E Docker](./RAPPORT_TEST_E2E_DOCKER.md). Les fonctionnalités des concurrents sont tirées de leurs pages officielles citées en fin de rapport. Ce tableau compare les capacités documentées, pas la qualité, la vitesse ou la sécurité mesurées en conditions réelles.
+Les éléments Ebeno Research Platform sont ceux annoncés dans le [README](./README.md), les sources du dépôt et le [rapport E2E Docker](./RAPPORT_TEST_E2E_DOCKER.md). Les fonctionnalités des concurrents sont tirées de leurs pages officielles citées en fin de rapport. Ce tableau compare les capacités documentées, pas la qualité, la vitesse ou la sécurité mesurées en conditions réelles.
 
-| Domaine | Ebeno Cloud | Dedoose | ATLAS.ti | MAXQDA |
+| Domaine | Ebeno Research Platform Cloud | Dedoose | ATLAS.ti | MAXQDA |
 |---|---|---|---|---|
 | **Accès** | SPA web React/Vite, API Node.js/Express | Plateforme cloud accessible sur le web | Applications Windows/Mac et Web ; applications mobiles annoncées | Application desktop Windows/Mac ; cloud complémentaire TeamCloud |
 | **Collaboration** | Socket.IO, espaces d'organisation, chat et édition collaborative annoncés | Collaboration temps réel sur toutes les formules ; rôles par projet | Collaboration Web temps réel ; licences multi-utilisateurs à sièges simultanés | Échange d'un projet via TeamCloud ; travail hors ligne et import/merge par le responsable |
@@ -84,7 +84,7 @@ Les éléments Ebeno sont ceux annoncés dans le [README](./README.md), les sour
 
 ### Appréciation technique
 
-**Atouts Ebeno**
+**Atouts Ebeno Research Platform**
 
 - Le produit couvre plusieurs étapes du travail de recherche dans une seule interface : projets, documents, transcription, codage, IA et collaboration.
 - Le prix public est simple à comprendre par rapport aux offres individuelles et au forfait de dix utilisateurs.
@@ -94,7 +94,7 @@ Les éléments Ebeno sont ceux annoncés dans le [README](./README.md), les sour
 **Écarts à combler face aux offres institutionnelles établies**
 
 - **Interoperabilité :** l'export vers NVivo/ATLAS.ti apparaît encore en roadmap ; MAXQDA documente déjà REFI-QDA. Les organismes qui migrent des corpus doivent tester l'échange de projet avant l'achat.
-- **Services institutionnels :** SSO/SCIM, support avec délais garantis, formation, gestionnaire de compte et rapports d'audit destinés au client ne sont pas clairement annoncés dans le forfait Ebeno.
+- **Services institutionnels :** SSO/SCIM, support avec délais garantis, formation, gestionnaire de compte et rapports d'audit destinés au client ne sont pas clairement annoncés dans le forfait Ebeno Research Platform.
 - **Gouvernance des données :** le mode cloud documenté dépend de fournisseurs externes (base Neon, stockage Cloudinary, IA externe selon configuration, email/monitoring). Les régions d'hébergement, la conservation, les sous-traitants, les clauses de traitement et les options de résidence doivent être communiqués clairement aux clients.
 - **Maturité opérationnelle :** le smoke test Docker ne démontre ni disponibilité du SaaS, ni capacité, ni reprise après sinistre, ni temps de réponse sous charge. Aucun SLA, RTO/RPO ou résultats de test de charge n'est présenté dans les sources examinées.
 - **Niveau de preuve sécurité :** les contrôles présents dans le code ne valent pas certification. Aucune attestation SOC 2, ISO 27001 ou rapport d'audit indépendant n'a été vérifié dans ce périmètre.
@@ -112,20 +112,20 @@ Ces constats indiquent des éléments **non documentés ou non vérifiés**, pas
 
 ## 5. Conclusion
 
-Sur le **prix affiché**, Ebeno Cloud semble compétitif, particulièrement pour les petits/moyens laboratoires ; les montants calculés pour dix et cinquante sièges sont plus bas en valeur nominale que les tarifs standard Dedoose relevés, mais Dedoose propose des services organisationnels additionnels et les monnaies ne sont pas normalisées.
+Sur le **prix affiché**, Ebeno Research Platform Cloud semble compétitif, particulièrement pour les petits/moyens laboratoires ; les montants calculés pour dix et cinquante sièges sont plus bas en valeur nominale que les tarifs standard Dedoose relevés, mais Dedoose propose des services organisationnels additionnels et les monnaies ne sont pas normalisées.
 
-Sur le **niveau fonctionnel**, Ebeno a une largeur comparable à une suite CAQDAS web moderne. Sur la **maturité institutionnelle démontrable**, les éléments publics disponibles sont moins complets que ceux des offres établies : support/SSO, interopérabilité, gouvernance cloud et preuves opérationnelles sont les principaux points à travailler.
+Sur le **niveau fonctionnel**, Ebeno Research Platform a une largeur comparable à une suite CAQDAS web moderne. Sur la **maturité institutionnelle démontrable**, les éléments publics disponibles sont moins complets que ceux des offres établies : support/SSO, interopérabilité, gouvernance cloud et preuves opérationnelles sont les principaux points à travailler.
 
-La recommandation est de positionner Ebeno comme une offre **accessible et intégrée, particulièrement adaptée aux équipes ayant des contraintes budgétaires ou des besoins de déploiement souverain**, tout en évitant les promesses de parité complète avec NVivo, MAXQDA, ATLAS.ti ou Dedoose tant que ces capacités ne sont pas vérifiées et documentées.
+La recommandation est de positionner Ebeno Research Platform comme une offre **accessible et intégrée, particulièrement adaptée aux équipes ayant des contraintes budgétaires ou des besoins de déploiement souverain**, tout en évitant les promesses de parité complète avec NVivo, MAXQDA, ATLAS.ti ou Dedoose tant que ces capacités ne sont pas vérifiées et documentées.
 
 ## Sources
 
-### Ebeno (dépôt)
+### Ebeno Research Platform (dépôt)
 
 - [Page Tarifs](./frontend/src/pages/PricingPage.tsx)
 - [README et architecture déclarée](./README.md)
 - [Tests E2E Docker](./RAPPORT_TEST_E2E_DOCKER.md)
-- [Informations sur le service Ebeno Cloud](./frontend/src/docs/CLOUD_SERVICE_INFORMATION.md)
+- [Informations sur le service Ebeno Research Platform Research Platform Cloud](./frontend/src/docs/CLOUD_SERVICE_INFORMATION.md)
 
 ### Pages officielles des éditeurs consultées le 3 décembre 2026
 

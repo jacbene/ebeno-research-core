@@ -5,13 +5,13 @@
 ## Contexte & Enjeu
 De nombreux chercheurs (santé, droit, sciences politiques) font face à des exigences strictes de confidentialité (RGPD, comités d'éthique, données sensibles). Les solutions SaaS classiques (Cloud US) sont souvent bloquées par les institutions. 
 
-L'objectif de ce chantier est de proposer une version **entièrement autonome** d'Ebeno, déployable sur les serveurs de l'institution, garantissant que **les données ne quittent jamais le réseau local**.
+L'objectif de ce chantier est de proposer une version **entièrement autonome** d'Ebeno Research Platform, déployable sur les serveurs de l'institution, garantissant que **les données ne quittent jamais le réseau local**.
 
 ## Les 3 Niveaux d'Autonomie
 
 ### Niveau 1 — Self-Hosted pour les Institutions (Docker) — disponible
 **Cible :** Clients plan "Institution".
-**Principe :** L'université déploie Ebeno sur son propre serveur via Docker Compose.
+**Principe :** L'université déploie Ebeno Research Platform sur son propre serveur via Docker Compose.
 **Stack actuellement disponible :**
 - Base de données : PostgreSQL local.
 - IA : Ollama (modèles Llama 3.1 / Mistral) + Whisper.cpp pour l'audio.

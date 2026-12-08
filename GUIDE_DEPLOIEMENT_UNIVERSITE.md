@@ -3,13 +3,13 @@
 
 > **Document destiné aux** : Directions des Systèmes d'Information (DSI), Vice-Présidences Recherche, Responsables de laboratoires SHS.
 >
-> **Objectif** : Permettre à votre institution de déployer la plateforme de recherche Ebeno **sur ses propres serveurs**, garantissant la **souveraineté totale** sur les données de recherche, avec un coût maîtrisé et une conformité RGPD stricte.
+> **Objectif** : Permettre à votre institution de déployer la plateforme de recherche Ebeno Research Platform **sur ses propres serveurs**, garantissant la **souveraineté totale** sur les données de recherche, avec un coût maîtrisé et une conformité RGPD stricte.
 
 ---
 
 ## 1. Résumé Exécutif
 
-Ebeno est une plateforme collaborative d'analyse qualitative et de gestion de projets pour les **Sciences Humaines et Sociales (SHS)**.
+Ebeno Research Platform est une plateforme collaborative d'analyse qualitative et de gestion de projets pour les **Sciences Humaines et Sociales (SHS)**.
 
 En choisissant le déploiement **Self-Hosted (sur vos serveurs)**, votre institution bénéficie de :
 
@@ -107,7 +107,7 @@ L'ancienne comparaison chiffrée « 36 000 € contre 3 000 € » est retirée 
 ### Phase 1 — Installation de l'infrastructure (Semaine 1)
 - [ ] Installer Ubuntu Server 24.04 LTS.
 - [ ] Installer Docker et Docker Compose.
-- [ ] Cloner le dépôt Ebeno Research Platform.
+- [ ] Cloner le dépôt Ebeno Research Platform Research Platform.
 - [ ] Configurer le fichier `backend/.env` (secrets, SMTP, MinIO).
 - [ ] Lancer `docker compose up -d` (attendre la fin des services one-shot).
 - [ ] Vérifier le bon fonctionnement via `docker compose ps` et les tests de santé (`/api/health`).
@@ -173,7 +173,7 @@ Avant d'ouvrir la plateforme aux chercheurs, validez ces points :
 
 8. Conclusion
 
-En déployant Ebeno en self-hosted, votre université ne fait pas qu'économiser sur les coûts d'abonnement : elle reprend le contrôle total de ses données de recherche, un enjeu stratégique et éthique majeur pour les Sciences Humaines et Sociales.
+En déployant Ebeno Research Platform en self-hosted, votre université ne fait pas qu'économiser sur les coûts d'abonnement : elle reprend le contrôle total de ses données de recherche, un enjeu stratégique et éthique majeur pour les Sciences Humaines et Sociales.
 
 Pour toute question technique, se référer à INSTALL_SELF_HOSTED.md.
 Pour toute question commerciale ou de partenariat : contact@ebenoresearch.com.

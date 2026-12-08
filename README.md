@@ -11,7 +11,7 @@
 [![Docker](https://img.shields.io/badge/docker-compose%2014%20services-2496ED)]()
 [![Version](https://img.shields.io/badge/version-2.9.1-blue)]()
 
-[Documentation technique](./INSTALL_SELF_HOSTED.md) · [Guide université](./GUIDE_DEPLOIEMENT_UNIVERSITE.md) · [Signaler un bug](https://github.com/jacbene/Ebeno-Research-Platform/issues)
+[Documentation technique](./INSTALL_SELF_HOSTED.md) · [Guide université](./GUIDE_DEPLOIEMENT_UNIVERSITE.md) · [Signaler un bug](https://github.com/jacbene/Ebeno Research Platform-Research-Platform/issues)
 [![Site Vitrine](https://img.shields.io/badge/Site_Vitrine-Live-success)](https://docs.ebenoresearch.com/)
 </div>
 
@@ -19,7 +19,7 @@
 
 ## 🌍 Déploiement maîtrisé — Pourquoi Ebeno Research Platform ?
 
-Ebeno Research Platform peut être déployé sur l'infrastructure d'une institution qui ne souhaite pas confier ses données de recherche à un SaaS tiers. Le mode Cloud utilise des fournisseurs externes ; consultez la [fiche d'information Ebeno Cloud](./frontend/src/docs/CLOUD_SERVICE_INFORMATION.md) avant d'y traiter des données sensibles.
+Ebeno Research Platform peut être déployé sur l'infrastructure d'une institution qui ne souhaite pas confier ses données de recherche à un SaaS tiers. Le mode Cloud utilise des fournisseurs externes ; consultez la [fiche d'information Ebeno Research Platform Cloud](./frontend/src/docs/CLOUD_SERVICE_INFORMATION.md) avant d'y traiter des données sensibles.
 
 **Toutes les briques critiques sont auto-hébergeables** :
 
@@ -125,8 +125,8 @@ Frontend (React 18)  ──▶  Backend (Node.js)  ──▶  PostgreSQL (Neon)
 ### Option 1 — Mode Self-Hosted (recommandé pour les universités)
 
 ```bash
-git clone https://github.com/jacbene/Ebeno-Research-Platform.git
-cd Ebeno-Research-Platform
+git clone https://github.com/jacbene/Ebeno Research Platform-Research-Platform.git
+cd Ebeno Research Platform-Research-Platform
 cp backend/.env.example backend/.env
 nano backend/.env
 docker compose up -d
@@ -207,7 +207,7 @@ La seconde commande supprime les conteneurs et le volume de base de données pro
 ## 🤝 Support & Contact
 
 - 📧 **Email** : contact@ebenoresearch.com
-- 🐛 **Issues** : [GitHub Issues](https://github.com/jacbene/Ebeno-Research-Platform/issues)
+- 🐛 **Issues** : [GitHub Issues](https://github.com/jacbene/Ebeno Research Platform-Research-Platform/issues)
 - 🏛️ **Déploiement université** : contactez-nous pour un accompagnement dédié
 
 ---

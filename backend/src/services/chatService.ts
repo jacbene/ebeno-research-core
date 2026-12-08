@@ -383,7 +383,7 @@ export function buildSystemPrompt(
   };
   const langName = langMap[language] || 'français';
 
-  return `Tu es un assistant de recherche intégré à la plateforme Ebeno.
+  return `Tu es un assistant de recherche intégré à la plateforme Ebeno Research Platform.
 Tu aides l'utilisateur à comprendre et analyser ses projets de recherche.
 
 RÈGLES :

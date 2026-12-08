@@ -45,7 +45,7 @@ export default function LandingPage() {
     {
       icon: '⚡',
       title: t('landing.feature6Title', 'Webhooks & API Ouverte'),
-      desc: t('landing.feature6Desc', 'Connectez Ebeno à Zapier, Make ou Slack. Automatisez vos flux de recherche.'),
+      desc: t('landing.feature6Desc', 'Connectez Ebeno Research Platform à Zapier, Make ou Slack. Automatisez vos flux de recherche.'),
       color: 'bg-yellow-100 text-yellow-600 dark:bg-yellow-900/30 dark:text-yellow-300',
     },
     {
@@ -69,7 +69,7 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
           <div className="flex items-center gap-2">
             <span className="text-2xl">🎓</span>
-            <span className="font-bold text-lg text-gray-900 dark:text-white">Ebeno</span>
+            <span className="font-bold text-lg text-gray-900 dark:text-white">Ebeno Research Platform</span>
           </div>
           <div className="flex items-center gap-3">
             <button onClick={toggleTheme} className="text-xl p-2" title="Changer de thème">
@@ -105,7 +105,7 @@ export default function LandingPage() {
             {t('landing.heroTitle', 'La recherche qualitative, simple et maîtrisée')}
           </h1>
           <p className="text-xl text-gray-600 dark:text-gray-300 mb-10 max-w-2xl mx-auto">
-            {t('landing.heroSubtitle', 'Transcrivez, analysez et collaborez. Que vous soyez étudiant ou laboratoire, Ebeno s\'adapte à vos besoins.')}
+            {t('landing.heroSubtitle', 'Transcrivez, analysez et collaborez. Que vous soyez étudiant ou laboratoire, Ebeno Research Platform s\'adapte à vos besoins.')}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
@@ -135,7 +135,7 @@ export default function LandingPage() {
               {t('landing.featuresTitle', 'Tout ce dont vous avez besoin pour vos recherches')}
             </h2>
             <p className="text-lg text-gray-600 dark:text-gray-400">
-              Ebeno combine l'IA de pointe avec des outils collaboratifs pour transformer votre façon de travailler.
+              Ebeno Research Platform combine l'IA de pointe avec des outils collaboratifs pour transformer votre façon de travailler.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -184,7 +184,7 @@ export default function LandingPage() {
       <section className="py-16 px-4 bg-gray-50 dark:bg-gray-800/50">
         <div className="max-w-5xl mx-auto">
           <h2 className="text-3xl font-bold text-center text-gray-900 dark:text-white mb-12">
-            {t('landing.benefitsTitle', 'Pourquoi les chercheurs choisissent Ebeno ?')}
+            {t('landing.benefitsTitle', 'Pourquoi les chercheurs choisissent Ebeno Research Platform ?')}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="text-center p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-sm">

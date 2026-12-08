@@ -6,7 +6,7 @@ import crypto from 'crypto';
 import { encrypt, decrypt } from './encryptionService';
 import { logger } from '../utils/logger';
 
-const APP_NAME = 'Ebeno Research';
+const APP_NAME = 'Ebeno Research Platform';
 const BACKUP_CODES_COUNT = 10;
 
 // Configuration : 30s de validité, tolérance ±1 fenêtre (60s)

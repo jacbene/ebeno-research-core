@@ -1,14 +1,14 @@
-# Conditions Générales d'Utilisation de la Plateforme Ebeno
+# Conditions Générales d'Utilisation de la Plateforme Ebeno Research Platform
 
 **Date d'entrée en vigueur :** 14 décembre 2025
 
 ## 1. Introduction
 
-Bienvenue sur Ebeno, une plateforme SaaS dédiée à l'analyse qualitative de données pour les chercheurs en sciences sociales et humaines. En accédant ou en utilisant notre service, vous acceptez d'être lié par les présentes Conditions Générales d'Utilisation (CGU).
+Bienvenue sur Ebeno Research Platform, une plateforme SaaS dédiée à l'analyse qualitative de données pour les chercheurs en sciences sociales et humaines. En accédant ou en utilisant notre service, vous acceptez d'être lié par les présentes Conditions Générales d'Utilisation (CGU).
 
 ## 2. Définitions
 
--   **"Plateforme" :** Désigne le service Ebeno, accessible via notre site web.
+-   **"Plateforme" :** Désigne le service Ebeno Research Platform, accessible via notre site web.
 -   **"Utilisateur" :** Toute personne créant un compte et utilisant la Plateforme.
 -   **"Contenu Utilisateur" :** Données, textes, transcriptions, et autres informations importées ou créées par l'Utilisateur sur la Plateforme.
 
@@ -23,14 +23,14 @@ Vous vous engagez à utiliser la Plateforme uniquement à des fins de recherche 
 ## 4. Propriété Intellectuelle
 
 ### a. Notre Propriété
-La Plateforme, son infrastructure, son design, et son contenu (à l'exclusion du Contenu Utilisateur) sont la propriété exclusive d'Ebeno et de son créateur, Jacques Béné.
+La Plateforme, son infrastructure, son design, et son contenu (à l'exclusion du Contenu Utilisateur) sont la propriété exclusive d'Ebeno Research Platform et de son créateur, Jacques Béné.
 
 ### b. Votre Propriété
 Vous conservez l'entière propriété intellectuelle de votre Contenu Utilisateur. Nous n'accédons à votre contenu que lorsque cela est nécessaire pour la maintenance technique ou le support, avec votre autorisation.
 
 ## 5. Données Personnelles
 
-Notre [Politique de Confidentialité](/privacy) décrit en détail comment nous collectons, utilisons et protégeons vos données personnelles. En utilisant Ebeno, vous acceptez les termes de cette politique.
+Notre [Politique de Confidentialité](/privacy) décrit en détail comment nous collectons, utilisons et protégeons vos données personnelles. En utilisant Ebeno Research Platform, vous acceptez les termes de cette politique.
 
 ## 6. Responsabilité
 

@@ -1,6 +1,6 @@
-# 🎨 Ebeno Research — Frontend
+# 🎨 Ebeno Research Platform — Frontend
 
-> Interface utilisateur de la Plateforme de Recherche Ebeno.
+> Interface utilisateur de la Plateforme de Recherche Ebeno Research Platform.
 > **React 18 + TypeScript + Vite**.
 
 ---

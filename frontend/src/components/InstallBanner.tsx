@@ -172,7 +172,7 @@ if (isIOS) {
         <img src="/vite.svg" alt="Ebeno Research Platform" width="48" height="48" style={iconStyle} />
         <div style={textStyle}>
           <div style={titleStyle}>
-            {t('install.title', { defaultValue: 'Installer Ebeno sur votre appareil' })}
+            {t('install.title', { defaultValue: 'Installer Ebeno Research Platform sur votre appareil' })}
           </div>
           <div style={subtitleStyle}>
             {t('install.subtitle', {

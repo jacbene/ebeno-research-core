@@ -148,7 +148,7 @@ export const TwoFactorSetup: React.FC = () => {
   };
 
   const downloadBackupCodes = () => {
-    const content = `Codes de secours 2FA — Ebeno Research\n\n` +
+    const content = `Codes de secours 2FA — Ebeno Research Platform\n\n` +
       backupCodes.map((c, i) => `${i + 1}. ${c}`).join('\n') +
       `\n\n⚠️ Conservez ces codes dans un endroit sûr.\n` +
       `Chaque code ne peut être utilisé qu'une seule fois.\n` +

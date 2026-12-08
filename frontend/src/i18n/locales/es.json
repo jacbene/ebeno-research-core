@@ -37,7 +37,7 @@
   "feature2Desc": "Haz preguntas a tus documentos. La IA responde citando sus fuentes.",
   "feature3Title": "Colaboración en tiempo real",
   "feature3Desc": "Invita a colegas a coeditar tus análisis y documentos.",
-  "benefitsTitle": "¿Por qué los investigadores eligen Ebeno?",
+  "benefitsTitle": "¿Por qué los investigadores eligen Ebeno Research Platform?",
   "benefit1Title": "Cumple con RGPD",
   "benefit1Desc": "Exportación, eliminación de cuenta, cifrado: la confidencialidad en el centro.",
   "benefit2Title": "Multilingüe",
@@ -1069,7 +1069,7 @@
     }
   },
   "install": {
-    "title": "Instala Ebeno en tu dispositivo",
+    "title": "Instala Ebeno Research Platform en tu dispositivo",
     "subtitle": "Acceso más rápido, modo pantalla completa, notificaciones.",
     "install": "Instalar",
     "howTo": "¿Cómo hacerlo?",

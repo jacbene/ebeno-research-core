@@ -7,7 +7,7 @@ i18n
     resources: {
       fr: {
         translation: {
-          "welcome": "Bienvenue sur la plateforme Ebeno",
+          "welcome": "Bienvenue sur la plateforme Ebeno Research Platform",
           "login": "Connexion",
           "logout": "Déconnexion"
         }

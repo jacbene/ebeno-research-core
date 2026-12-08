@@ -79,7 +79,7 @@
   },
   "dashboard": {
     "greeting": "Bonjour {{name}} !",
-    "welcome": "Bienvenue sur la plateforme Ebeno Research Platform.",
+    "welcome": "Bienvenue sur la plateforme Ebeno Research Platform Research Platform.",
     "summary": "Vous avez {{projects}} projet(s), {{documents}} document(s) et {{entities}} entité(s).",
     "viewProject": "Vue du projet : {{title}}",
     "newProject": "Nouveau projet",
@@ -547,7 +547,7 @@
   },
   "chat": {
     "title": "🤖 Assistant IA",
-    "welcome": "Bonjour ! Je suis l'assistant IA de la plateforme Ebeno Research Platform. Comment puis-je vous aider ?",
+    "welcome": "Bonjour ! Je suis l'assistant IA de la plateforme Ebeno Research Platform Research Platform. Comment puis-je vous aider ?",
     "loading": "⏳ L'assistant réfléchit...",
     "placeholder": "Posez votre question...",
     "fallbackResponse": "Réponse reçue avec succès.",

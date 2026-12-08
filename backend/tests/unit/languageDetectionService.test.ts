@@ -59,8 +59,8 @@ describe('languageDetectionService', () => {
       expect(result.confidence).toBe('none');
     });
 
-    it('marque comme non supporté une langue inconnue d\'Ebeno', () => {
-      // Russe (supporté par tinyld mais pas par Ebeno)
+    it('marque comme non supporté une langue inconnue d\'Ebeno Research Platform', () => {
+      // Russe (supporté par tinyld mais pas par Ebeno Research Platform)
       const result = detectLanguage(
         'Привет, это текст на русском языке, который должен быть определён правильно. ' +
         'Мы тестируем автоматическое определение языка.'

@@ -101,7 +101,7 @@ const swaggerSpec = swaggerJsdoc(options);
 const swaggerUiOptions = {
   explorer: true,
   customCss: '.swagger-ui .topbar { display: none }',
-  customSiteTitle: 'Ebeno API Documentation',
+  customSiteTitle: 'Ebeno Research Platform API Documentation',
   swaggerOptions: {
     persistAuthorization: true,
     docExpansion: 'list',

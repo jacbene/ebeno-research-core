@@ -92,11 +92,11 @@ export const attemptDelivery = async (deliveryId: string, hook: any, event: stri
     const response = await axios.post(hook.url, payload, {
       headers: {
         'Content-Type': 'application/json',
-        'User-Agent': 'Ebeno-Research-Webhook/1.0',
-        'X-Ebeno-Event': event,
-        'X-Ebeno-Signature': `sha256=${signature}`,
-        'X-Ebeno-Delivery': deliveryId,
-        'X-Ebeno-Attempt': String(attempt),
+        'User-Agent': 'Ebeno Research Platform-Research-Webhook/1.0',
+        'X-Ebeno Research Platform-Research-Platform-Event': event,
+        'X-Ebeno Research Platform-Research-Platform-Signature': `sha256=${signature}`,
+        'X-Ebeno Research Platform-Delivery': deliveryId,
+        'X-Ebeno Research Platform-Attempt': String(attempt),
       },
       httpAgent: ssrfAgentGuard(hook.url),
       httpsAgent: ssrfAgentGuard(hook.url),
@@ -136,9 +136,9 @@ export const testWebhook = async (hook: any) => {
     const response = await axios.post(hook.url, body, {
       headers: {
         'Content-Type': 'application/json',
-        'User-Agent': 'Ebeno-Research-Webhook/1.0',
-        'X-Ebeno-Event': 'webhook.test',
-        'X-Ebeno-Signature': `sha256=${signature}`,
+        'User-Agent': 'Ebeno Research Platform-Research-Webhook/1.0',
+        'X-Ebeno Research Platform-Research-Platform-Event': 'webhook.test',
+        'X-Ebeno Research Platform-Research-Platform-Signature': `sha256=${signature}`,
       },
       httpAgent: ssrfAgentGuard(hook.url),
       httpsAgent: ssrfAgentGuard(hook.url),

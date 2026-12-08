@@ -8,7 +8,7 @@ export default function ContactPage() {
         </h1>
 
         <p className="text-gray-700 dark:text-gray-300 mb-4">
-          Pour toute question concernant la plateforme Ebeno Research Platform, la facturation
+          Pour toute question concernant la plateforme Ebeno Research Platform Research Platform, la facturation
           ou le support technique, veuillez nous contacter par email. Nous répondons sous 24 à 48h.
         </p>
         <p className="text-gray-700 dark:text-gray-300 mb-8">

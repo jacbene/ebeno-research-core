@@ -20,7 +20,7 @@ export default defineConfig(({ mode }) => {
   },
   manifest: {
     name: 'Ebeno Research Platform',
-    short_name: 'Ebeno',
+    short_name: 'Ebeno Research Platform',
     description: 'Plateforme de recherche collaborative augmentée par l\'IA',
     theme_color: '#4A6CF7',
     background_color: '#ffffff',

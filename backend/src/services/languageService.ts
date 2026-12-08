@@ -1,7 +1,7 @@
 // backend/src/services/languageService.ts
 
 /**
- * Langues officiellement supportées par Ebeno.
+ * Langues officiellement supportées par Ebeno Research Platform.
  * Étendre cette liste au fur et à mesure (voir ROADMAP Phase 6).
  */
 export const SUPPORTED_LANGUAGES = [
