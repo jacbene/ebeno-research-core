@@ -17,9 +17,9 @@
 
 ---
 
-## 🌍 Déploiement maîtrisé — Pourquoi Ebeno ?
+## 🌍 Déploiement maîtrisé — Pourquoi Ebeno Research Platform ?
 
-Ebeno peut être déployé sur l'infrastructure d'une institution qui ne souhaite pas confier ses données de recherche à un SaaS tiers. Le mode Cloud utilise des fournisseurs externes ; consultez la [fiche d'information Ebeno Cloud](./frontend/src/docs/CLOUD_SERVICE_INFORMATION.md) avant d'y traiter des données sensibles.
+Ebeno Research Platform peut être déployé sur l'infrastructure d'une institution qui ne souhaite pas confier ses données de recherche à un SaaS tiers. Le mode Cloud utilise des fournisseurs externes ; consultez la [fiche d'information Ebeno Cloud](./frontend/src/docs/CLOUD_SERVICE_INFORMATION.md) avant d'y traiter des données sensibles.
 
 **Toutes les briques critiques sont auto-hébergeables** :
 
