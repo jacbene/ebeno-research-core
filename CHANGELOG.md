@@ -20,6 +20,33 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ---
 
+## [2.9.1] — 2026-12-08
+
+### Modifié
+- **Nettoyage complet des processeurs de paiement** : Suppression de Paddle, Dodo, CamPay et LemonSqueezy (Backend + Frontend).
+- Suppression de `paymentController.ts` et `paymentWebhookController.ts` (code mort).
+- Centralisation du paiement sur **Startbutton** (paiement par carte en USD).
+
+### Corrigé
+- Erreurs de compilation TS liées aux imports orphelins des anciens processeurs de paiement.
+- Suppression de ~1000 lignes de code mort.
+
+---
+
+## [2.9.0] — 2026-12-08
+
+### Ajouté
+- **Intégration Startbutton** pour les paiements par carte (USD).
+- Migration `payments` table (status, reference, plan, amount, provider).
+- `startbuttonService.ts`, `startbuttonController.ts` (checkout), `startbuttonWebhookController.ts` (vérification HMAC SHA512).
+- Composant `StartbuttonPaymentModal.tsx` (remplace Paddle).
+- Activation d'abonnement avec cumul des mois (ne perd pas les jours restants).
+
+### Modifié
+- **Devise de base** : Passage en USD pour les paiements Startbutton.
+- **Affichage** : Le frontend affiche une estimation locale (EUR/XAF) mais facture en USD.
+- **Mobile Money (XAF)** : Abandonné pour le moment. Focus sur les cartes bancaires.
+
 ## [2.8.0] — 2026-12-06
 
 ### Ajouté

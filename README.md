@@ -9,10 +9,10 @@
 [![Déploiement](https://img.shields.io/badge/d%C3%A9ploiement-self--hosted-success)]()
 [![License](https://img.shields.io/badge/license-Proprietary-red)]()
 [![Docker](https://img.shields.io/badge/docker-compose%2014%20services-2496ED)]()
-[![Version](https://img.shields.io/badge/version-2.8.0-blue)]()
+[![Version](https://img.shields.io/badge/version-2.9.1-blue)]()
 
 [Documentation technique](./INSTALL_SELF_HOSTED.md) · [Guide université](./GUIDE_DEPLOIEMENT_UNIVERSITE.md) · [Signaler un bug](https://github.com/jacbene/Ebeno-Research-Platform/issues)
-[![Site Vitrine](https://img.shields.io/badge/Site_Vitrine-Live-success)](https://showcase.ebenoresearch.com/)
+[![Site Vitrine](https://img.shields.io/badge/Site_Vitrine-Live-success)](https://docs.ebenoresearch.com/)
 </div>
 
 ---
