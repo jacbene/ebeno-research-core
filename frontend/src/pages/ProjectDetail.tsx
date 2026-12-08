@@ -560,6 +560,28 @@ const [codeRefresh, setCodeRefresh] = useState(0);
     }
   };
 
+const handleExportRefiQda = async () => {
+  setExporting(true);
+  try {
+    const response = await api.get(
+      `/codes/project/${encodedId}/export/qdpx`,
+      { responseType: 'blob' }
+    );
+    const blob = response.data;
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `projet-ebeno-${Date.now()}.qdpx`;
+    a.click();
+    window.URL.revokeObjectURL(url);
+  } catch (err: any) {
+    console.error('Erreur export REFI-QDA:', err);
+    alert('Erreur lors de l\'export REFI-QDA. Vérifiez que le projet contient des codes et des sources.');
+  } finally {
+    setExporting(false);
+  }
+};
+
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'COMPLETED': return '#28a745';
@@ -849,6 +871,13 @@ const [codeRefresh, setCodeRefresh] = useState(0);
             <Button variant="outline" onClick={handleExport} disabled={exporting}>
               4. Exporter pour vérification
             </Button>
+<Button variant="outline" onClick={handleExport} disabled={exporting} style={{ width: isMobile ? '100%' : 'auto' }}>
+  {exporting ? t('projectDetail.actions.exporting') : t('projectDetail.actions.exportProject')}
+</Button>
+{/* ✅ AJOUT : Bouton REFI-QDA */}
+<Button variant="outline" onClick={handleExportRefiQda} disabled={exporting} style={{ width: isMobile ? '100%' : 'auto' }}>
+  📦 Exporter REFI-QDA (.qdpx)
+</Button>
           </div>
         </Card>
       </section>
