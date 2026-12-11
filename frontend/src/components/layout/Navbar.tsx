@@ -90,16 +90,17 @@ export const Navbar: React.FC<NavbarProps> = ({ user, onLogout }) => {
     transition: 'background-color 0.3s ease',
   };
 
-  const logoStyle: React.CSSProperties = {
-    margin: 0,
-    fontSize: '1.1rem',
-    color: effectiveMode === 'dark' ? '#F5F5F4' : colors.light,
-    display: 'flex',
-    alignItems: 'center',
-    gap: '8px',
-    textDecoration: 'none',
-    flexShrink: 0,
-  };
+const logoStyle: React.CSSProperties = {
+  margin: 0,
+  fontSize: isMobile ? '0.85rem' : '1.1rem', // Plus petit sur mobile
+  color: effectiveMode === 'dark' ? '#F5F5F4' : colors.light,
+  display: 'flex',
+  alignItems: 'center',
+  gap: isMobile ? '6px' : '8px',
+  textDecoration: 'none',
+  flexShrink: 1, // ✅ Laisse le logo rétrécir au lieu de pousser les icônes
+  lineHeight: 1.2,
+};
 
   const linkStyle = (active: boolean): React.CSSProperties => ({
     color: active 
@@ -192,11 +193,20 @@ export const Navbar: React.FC<NavbarProps> = ({ user, onLogout }) => {
 
   return (
     <header style={headerStyle}>
-      {/* Logo */}
-      <Link to="/" style={logoStyle}>
-        <span style={{ fontSize: '1.4rem' }}>🎓</span>
-        <span style={{ fontWeight: 700 }}>Ebeno Research Platform</span>
-      </Link>
+{/* Logo */}
+<Link to="/" style={logoStyle}>
+  <span style={{ fontSize: isMobile ? '1.2rem' : '1.4rem' }}>🎓</span>
+  <span style={{ fontWeight: 700, textAlign: 'left' }}>
+    {isMobile ? (
+      <span style={{ display: 'flex', flexDirection: 'column' }}>
+        <span>Ebeno Research</span>
+        <span>Platform</span>
+      </span>
+    ) : (
+      'Ebeno Research Platform'
+    )}
+  </span>
+</Link>
 
       {/* ✅ Recherche globale - Desktop */}
       {!isMobile && (
