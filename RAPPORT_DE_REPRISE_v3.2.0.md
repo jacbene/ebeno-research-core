@@ -254,8 +254,6 @@ Tests:       3 skipped, 59 passed, 0 failed
 npm run build : ✅ clean
 npx tsc --noEmit : ✅ clean
 
-```
-
 ### 🧠 Découvertes techniques à capitaliser
 
 1. **pg-mem quirk** : `defaultTo(false)` retourne `"false"` (string, truthy).
@@ -352,6 +350,7 @@ Une fois le serveur Linux en place :
 WHISPER_LOCAL_URL=http://whisper:9000
 WHISPER_LOCAL_MODEL=base       # tiny/base/small/medium/large
 WHISPER_LOCAL_LANG=fr
+```
 
 Redémarrer le backend → la cascade audio passe en mode 100% souverain.
 
@@ -412,7 +411,7 @@ Objectif V3 finale : 5/5 = 100%
 ```bash
 cd ~/Ebeno Research Platform-Research-Platform
 nano RAPPORT_DE_REPRISE_v2.5.0.md
-
+```
 ---
 
 ## Session 21 Nov 2026 (suite) — V3 Souveraineté 100% : SMTP + GlitchTip
@@ -521,7 +520,7 @@ curl -X POST ".../api/webhooks/dodo" \
 # Test 4 : Socket sans token → Bad handshake
 curl -X POST ".../socket.io/?EIO=4&transport=polling"
 # → Bad handshake ✅
-
+```
 ---
 
 ## Session 25 Nov 2026 (suite) — Réévaluation de sécurité
