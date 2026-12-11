@@ -484,8 +484,6 @@ return (
 const App: React.FC = () => {
   useRTL();
 
-  console.log("🚀 VERSION APP : TEST ADMIN 2.0");
-
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [user, setUser] = useState<any>(null);
   const [bootstrapped, setBootstrapped] = useState(false);
