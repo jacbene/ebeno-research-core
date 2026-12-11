@@ -1,7 +1,8 @@
-# 📋 RAPPORT DE REPRISE — EBENO RESEARCH PLATFORM (v2.6.0)
+# 📋 RAPPORT DE REPRISE — EBENO RESEARCH PLATFORM (v3.3.0)
 
-Date de reprise : 16 Novembre 2026
-Version courante : **v2.6.0**
+Date de reprise : 11 Décembre 2026
+Version courante : **v3.3.0**
+
 État global : 🟢 Self-Hosted Phase 2 terminé (95% souveraineté) | 🟡 Test end-to-end à faire | 🔴 Paiement en attente
 
 ---
