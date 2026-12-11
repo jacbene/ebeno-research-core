@@ -131,6 +131,8 @@ y | Opérationnel |
 
 ### Option A — Test end-to-end Docker (recommandé)
 Dès que tu as accès à un serveur Linux (VPS, WSL2, machine perso) :
+
+
 ```bash
 git clone https://github.com/<org>/Ebeno Research Platform-Research-Platform.git
 cd Ebeno Research Platform-Research-Platform
@@ -138,7 +140,8 @@ cp backend/.env.example backend/.env
 # Éditer JWT_SECRET + STORAGE_PROVIDER=minio
 docker compose up -d
 docker compose logs -f ollama-init   # attendre "success"
-```
+
+
 
 → Ça validera 90% des risques restants.
 
@@ -255,7 +258,6 @@ Tests:       3 skipped, 59 passed, 0 failed
 npm run build : ✅ clean
 npx tsc --noEmit : ✅ clean
 
-```
 
 ### 🧠 Découvertes techniques à capitaliser
 
@@ -297,6 +299,7 @@ npx tsc --noEmit : ✅ clean
 - **Court (30 min)** : dette #5 (`cloudinaryPublicId` → `storagePublicId`)
 - **Moyen (1-2h)** : Whisper local (V3 souveraineté)
 - **Long (session dédiée)** : test E2E Docker via Codespaces
+
 
 ---
 
@@ -400,15 +403,10 @@ Monitoring (GlitchTip) 🔴 à venir
 Souveraineté actuelle : 3/5 = 60%
 Objectif V3 finale : 5/5 = 100%
 
-
 ---
 
 ## 🚀 Application
-
-
----
-
-## 🚀 Application
+ ```  
 
 ```bash
 cd ~/Ebeno Research Platform-Research-Platform
@@ -501,6 +499,7 @@ Un audit statique externe a identifié 8 vulnérabilités (1 critique, 6 élevé
 
 ### 🧪 Tests de validation (en production)
 
+```  
 ```bash
 # Test 1 : Chat vers projet inexistant → 404
 curl -X POST ".../api/chat/conversations" \
@@ -733,3 +732,4 @@ Tag : `v2.6.0` — **Onboarding + AI Verifiable**
 2. Tester le déploiement Self-Hosted sur un serveur Linux (Ubuntu).
 
 🚀 Fin du rapport
+ ```  
