@@ -42,6 +42,9 @@ export const Footer: React.FC = () => {
           <Link to="/refunds" style={{ color: colors.gray?.[400] || '#9CA3AF', textDecoration: 'none' }}>
             Remboursement
           </Link>
+          <a href="https://docs.ebenoresearch.com" style={{ color: colors.gray?.[400] || '#9CA3AF',textDecoration: 'none' }} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+            Documentation
+          </a>
           {/* ⚠️ Lien Contact mis en évidence pour les exigences du processeur de paiement */}
           <Link
             to="/contact"
