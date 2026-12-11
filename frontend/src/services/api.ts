@@ -29,18 +29,22 @@ api.interceptors.request.use(
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    // ✅ Envoyer uniquement les erreurs 5xx à Sentry
     const status = error.response?.status;
+
+    if (status === 401) {
+      const isAuthPage = window.location.pathname.includes('/login') || window.location.pathname.includes('/register');
+      if (!isAuthPage) {
+        console.warn('Session expirée. Redirection...');
+        localStorage.removeItem('authToken');
+        localStorage.removeItem('user');
+        window.location.href = '/login';
+      }
+    }
+
     if (status && status >= 500) {
       Sentry.captureException(error, {
         tags: { type: 'api-error', status: String(status) },
-        contexts: {
-          response: {
-            url: error.config?.url,
-            method: error.config?.method,
-            status,
-          },
-        },
+        context: { response: { url: error.config?.url, status } }
       });
     }
     return Promise.reject(error);
