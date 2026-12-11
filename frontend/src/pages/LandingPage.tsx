@@ -79,9 +79,9 @@ export default function LandingPage() {
               {t('nav.pricing', 'Tarifs')}
             </Link>
             {/* Lien Documentation interne */}
-            <Link to="/docs" className="text-sm text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hidden sm:block">
+            <a href="https://docs.ebenoresearch.com" target="_blank" rel="noopener noreferrer" className="text-sm text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hidden sm:block">
               Documentation
-            </Link>
+            </a>
             <Link to="/login" className="text-sm text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">
               {t('auth.login.submit', 'Se connecter')}
             </Link>
@@ -229,7 +229,7 @@ export default function LandingPage() {
             <Link to="/cookies" className="hover:text-white">Cookies</Link>
             <Link to="/privacy" className="hover:text-white">Confidentialité</Link>
             <Link to="/terms" className="hover:text-white">CGU</Link>
-            <Link to="/docs" className="hover:text-white">Documentation</Link>
+            <a href="https://docs.ebenoresearch.com" target="_blank" rel="noopener noreferrer" className="hover:text-white">Documentation</a>
             <Link to="/contact" className="hover:text-white font-bold text-white">📧 Contact</Link>
           </div>
           <p>© {new Date().getFullYear()} Ebeno Research Platform. All rights reserved.</p>
