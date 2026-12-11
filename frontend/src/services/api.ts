@@ -44,7 +44,7 @@ api.interceptors.response.use(
     if (status && status >= 500) {
       Sentry.captureException(error, {
         tags: { type: 'api-error', status: String(status) },
-        context: { response: { url: error.config?.url, status } }
+        contexts: { response: { url: error.config?.url, status } }
       });
     }
     return Promise.reject(error);

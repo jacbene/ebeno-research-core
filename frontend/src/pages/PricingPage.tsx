@@ -2,7 +2,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { StartbuttonPaymentModal } from '../components/StartbuttonPaymentModal';
 
 interface SelectedPlan {
   id: string;
@@ -403,14 +402,13 @@ onClick={() => setSelectedPlan({
 
       {/* Modale de paiement (uniquement pour Pro et PAYG) */}
 {selectedPlan && (
-  <StartbuttonPaymentModal
-    isOpen={!!selectedPlan}
-    onClose={() => setSelectedPlan(null)}
-    planId={selectedPlan.id}
-    planName={selectedPlan.name}
-    priceUSD={selectedPlan.priceUSD}
-    localEstimate={getLocalEstimate(selectedPlan.priceUSD)}
-  />
+  <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+    <div className="bg-white dark:bg-gray-800 p-6 rounded-lg max-w-md text-center shadow-xl">
+      <h3 className="text-xl font-bold mb-4 text-gray-900 dark:text-white">Bientôt disponible</h3>
+      <p className="text-gray-600 dark:text-gray-300">Le paiement en ligne sera activé prochainement. Veuillez contacter contact@ebenoresearch.com pour souscrire.</p>
+      <button onClick={() => setSelectedPlan(null)} className="mt-6 bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-2 rounded-lg">Fermer</button>
+    </div>
+  </div>
 )}
     </div>
   );

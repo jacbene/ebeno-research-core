@@ -65,7 +65,6 @@ import writingAssistantRoutes from './routes/writingAssistantRoutes';
 import oauthRoutes from './routes/oauthRoutes';
 import integrationRoutes from './routes/integrationRoutes';
 import codingRoutes from './routes/codingRoutes';
-import startbuttonRoutes from './routes/startbuttonRoutes';
 
 // Socket + DB + Services
 import { CollaborationSocketHandler } from './sockets/collaborationSocket';
@@ -208,8 +207,6 @@ app.use(cors({
   maxAge: 86400,
 }));
 
-app.use('/api/webhooks/startbutton', express.raw({ type: 'application/json' }));
-app.use('/api/startbutton', startbuttonRoutes);
 app.use('/api/webhooks', webhookRoutes);
 
 app.use(express.json({
@@ -420,7 +417,7 @@ try {
 logger.info('⏳ Exécution des migrations...');
 await db.migrate.latest();
 logger.info('✅ Migrations appliquées avec succès');
-    
+   
     logger.info(`⏳ Démarrage du serveur sur le port ${port}...`);
     httpServer.listen(port, '0.0.0.0', () => {
       logger.info(`🚀 Serveur démarré sur le port ${port}`);

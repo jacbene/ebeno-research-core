@@ -11,12 +11,9 @@ import {
   listEvents,
 } from '../controllers/webhookController';
 
-import { startbuttonWebhook } from '../controllers/startbuttonWebhookController';
-
 const router = Router();
 
 // ✅ Webhook Startbutton
-router.post('/startbutton', startbuttonWebhook);
 
 // ============================================================================
 // ROUTES EXISTANTES (WEBHOOKS UTILISATEURS)
