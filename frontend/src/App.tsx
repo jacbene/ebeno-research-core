@@ -17,7 +17,6 @@ import { useTranslation } from 'react-i18next';
 import { useRTL } from './i18n/useRTL';
 import { AdminGuard } from './pages/admin/AdminGuard';
 import { AdminLayout } from './pages/admin/AdminLayout';
-import SubscriptionsPage from './pages/admin/SubscriptionsPage';
 import UsersPage from './pages/admin/UsersPage';
 import AdminDashboard from './pages/admin/index';
 import TwoFactorLogin from './components/TwoFactorLogin';
@@ -450,7 +449,6 @@ return (
 }>
   <Route index element={<AdminDashboard />} />
   <Route path="users" element={<UsersPage />} />
-  <Route path="subscriptions" element={<SubscriptionsPage />} />
   <Route path="usage" element={<AiUsagePage />} />
   <Route path="moderation" element={<ModerationPage />} /> {/* <-- AJOUTER CECI */}
   <Route path="emails" element={<AdminEmailPage />} />
