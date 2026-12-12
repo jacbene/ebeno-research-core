@@ -140,8 +140,7 @@ cp backend/.env.example backend/.env
 # Éditer JWT_SECRET + STORAGE_PROVIDER=minio
 docker compose up -d
 docker compose logs -f ollama-init   # attendre "success"
-
-
+```
 
 → Ça validera 90% des risques restants.
 
@@ -356,7 +355,7 @@ Une fois le serveur Linux en place :
 WHISPER_LOCAL_URL=http://whisper:9000
 WHISPER_LOCAL_MODEL=base       # tiny/base/small/medium/large
 WHISPER_LOCAL_LANG=fr
-
+```
 Redémarrer le backend → la cascade audio passe en mode 100% souverain.
 
 Choix du modèle selon le matériel :
@@ -406,12 +405,11 @@ Objectif V3 finale : 5/5 = 100%
 ---
 
 ## 🚀 Application
- ```  
-
+ 
 ```bash
 cd ~/Ebeno Research Platform-Research-Platform
 nano RAPPORT_DE_REPRISE_v2.5.0.md
-
+```
 ---
 
 ## Session 21 Nov 2026 (suite) — V3 Souveraineté 100% : SMTP + GlitchTip
@@ -499,7 +497,6 @@ Un audit statique externe a identifié 8 vulnérabilités (1 critique, 6 élevé
 
 ### 🧪 Tests de validation (en production)
 
-```  
 ```bash
 # Test 1 : Chat vers projet inexistant → 404
 curl -X POST ".../api/chat/conversations" \
@@ -521,7 +518,7 @@ curl -X POST ".../api/webhooks/dodo" \
 # Test 4 : Socket sans token → Bad handshake
 curl -X POST ".../socket.io/?EIO=4&transport=polling"
 # → Bad handshake ✅
-
+```
 ---
 
 ## Session 25 Nov 2026 (suite) — Réévaluation de sécurité
@@ -732,4 +729,3 @@ Tag : `v2.6.0` — **Onboarding + AI Verifiable**
 2. Tester le déploiement Self-Hosted sur un serveur Linux (Ubuntu).
 
 🚀 Fin du rapport
- ```  
