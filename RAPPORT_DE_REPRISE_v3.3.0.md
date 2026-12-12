@@ -1,7 +1,8 @@
-# 📋 RAPPORT DE REPRISE — EBENO RESEARCH PLATFORM (v2.6.0)
+# 📋 RAPPORT DE REPRISE — EBENO RESEARCH PLATFORM (v3.3.0)
 
-Date de reprise : 16 Novembre 2026
-Version courante : **v2.6.0**
+Date de reprise : 11 Décembre 2026
+Version courante : **v3.3.0**
+
 État global : 🟢 Self-Hosted Phase 2 terminé (95% souveraineté) | 🟡 Test end-to-end à faire | 🔴 Paiement en attente
 
 ---
@@ -138,7 +139,6 @@ cp backend/.env.example backend/.env
 docker compose up -d
 docker compose logs -f ollama-init   # attendre "success"
 ```
-
 → Ça validera 90% des risques restants.
 
 Option B — Release GitHub v2.5.0
@@ -345,11 +345,13 @@ Ordre actuel :
 ### ⚙️ Activation côté université
 
 Une fois le serveur Linux en place :
+
 ```bash
 # backend/.env
 WHISPER_LOCAL_URL=http://whisper:9000
 WHISPER_LOCAL_MODEL=base       # tiny/base/small/medium/large
 WHISPER_LOCAL_LANG=fr
+
 ```
 
 Redémarrer le backend → la cascade audio passe en mode 100% souverain.
@@ -397,12 +399,6 @@ Monitoring (GlitchTip) 🔴 à venir
 
 Souveraineté actuelle : 3/5 = 60%
 Objectif V3 finale : 5/5 = 100%
-
-
----
-
-## 🚀 Application
-
 
 ---
 
@@ -710,5 +706,24 @@ Tag : `v2.6.0` — **Onboarding + AI Verifiable**
 - `v3.0.0-refi-qda` (Export)
 - `v3.1.0-refi-qda-import` (Import)
 - `v3.2.0-brand-e2e` (Brand naming + E2E validé)
+
+---
+
+## Session 11 Déc 2026 — v3.3.0 : Open Core & Stabilisation
+
+### ✅ Chantiers livrés
+- **Open Core réalisé** : Création des dépôts `ebeno-research-core` (public, AGPL-3.0) et `ebeno-research-enterprise` (privé). Le dépôt Render a été passé en privé.
+- **Crise résolue** : Retour à la version stable v3.2.0 suite à un conflit de `manualChunks` (Vite) ayant causé une page blanche. Le découpage manuel des bundles a été retiré pour le moment.
+- **Correctif d'authentification** : Ajout de l'auto-logout sur erreur 401 (token expiré).
+- **UI** : Navbar réparée pour mobile.
+- **Licences** : AGPL-3.0, CLA et Enterprise License en place.
+
+### 🚧 Points d'attention pour la prochaine session
+- La page `docs.ebenoresearch.com` pointe vers les fichiers Markdown sur GitHub.
+- Le Service Worker (PWA) garde parfois d'anciens fichiers en cache : en cas de page blanche, faire un "hard refresh" ou désinstaller la PWA.
+
+### 🎯 Prochaines priorités
+1. Tester les paiements réels avec les clés API Startbutton.
+2. Tester le déploiement Self-Hosted sur un serveur Linux (Ubuntu).
 
 🚀 Fin du rapport
