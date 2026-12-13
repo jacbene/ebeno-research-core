@@ -7,6 +7,7 @@ import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
 import { Badge } from '../components/ui/Badge';
+import { AIProvenance } from '../components/AIProvenance';
 import { useToast } from '../context/ToastContext';
 import { api } from '../services/api';
 import './Dashboard.css';
@@ -789,6 +790,9 @@ const response = await api.post('/projects', {
           {/* ✅ Top Entités */}
           {stats.topEntities && stats.topEntities.length > 0 && (
             <Card title={t('dashboard.topEntities.title')} style={{ marginBottom: theme.spacing.lg }}>
+    <div style={{ marginBottom: theme.spacing.sm }}>
+      <AIProvenance provider="heuristic" mode="local" compact sourceLabel="Extraction automatique par règles NER" />
+    </div>
               <div
                 style={{
                   display: 'flex',
