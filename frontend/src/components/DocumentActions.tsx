@@ -7,6 +7,7 @@ import { Badge } from './ui/Badge';
 import { api } from '../services/api';
 import { useQuotaWarning } from '../hooks/useQuotaWarning';
 import { useToast } from '../context/ToastContext';
+import { AIProvenance } from './AIProvenance';
 // ✅ IMPORTS MARKDOWN
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -582,6 +583,11 @@ export const DocumentActions: React.FC<DocumentActionsProps> = ({
             <ReactMarkdown remarkPlugins={[remarkGfm]}>
               {displayContent}
             </ReactMarkdown>
+          {serviceType === "entities" && (
+            <div style={{ marginTop: "12px" }}>
+              <AIProvenance provider="heuristic" mode="local" compact sourceLabel="Extraction automatique par règles NER" />
+            </div>
+          )}
           </div>
 
           {analysisData && (
