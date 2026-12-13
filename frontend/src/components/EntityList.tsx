@@ -1,11 +1,18 @@
+// frontend/src/components/EntityList.tsx
 import React, { useState, useEffect } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { theme } from '../theme';
 import { Button } from './ui/Button';
 import { api } from '../services/api';
+import { AIProvenance, type AIStatus } from './AIProvenance';
 
 interface EntityListProps {
   projectId: string;
+}
+
+interface EntityStatus {
+  status: AIStatus;
+  provider: 'heuristic';
 }
 
 const entityColors: Record<string, string> = {
@@ -31,6 +38,7 @@ const entityLabels: Record<string, string> = {
 export const EntityList: React.FC<EntityListProps> = ({ projectId }) => {
   const { colors } = useTheme();
   const [entities, setEntities] = useState<Record<string, string[]>>({});
+  const [entityStatuses, setEntityStatuses] = useState<Record<string, EntityStatus>>({});
   const [loading, setLoading] = useState(false);
   const [extracting, setExtracting] = useState(false);
 
@@ -40,6 +48,16 @@ export const EntityList: React.FC<EntityListProps> = ({ projectId }) => {
       const response = await api.get(`/entities/project/${projectId}`);
       if (response.data.success) {
         setEntities(response.data.entities);
+        // Initialiser tous les statuts à 'suggested'
+        const initialStatuses: Record<string, EntityStatus> = {};
+        Object.values(response.data.entities).forEach((values) => {
+          if (Array.isArray(values)) {
+            values.forEach((v) => {
+              initialStatuses[String(v)] = { status: 'suggested', provider: 'heuristic' };
+            });
+          }
+        });
+        setEntityStatuses(initialStatuses);
       }
     } catch (error) {
       console.error('Erreur chargement entités:', error);
@@ -64,34 +82,41 @@ export const EntityList: React.FC<EntityListProps> = ({ projectId }) => {
     fetchEntities();
   }, [projectId]);
 
+  const setStatus = (value: string, status: AIStatus) => {
+    setEntityStatuses((prev) => ({
+      ...prev,
+      [value]: { status, provider: 'heuristic' },
+    }));
+  };
+
   const hasEntities = Object.values(entities).some(arr => arr.length > 0);
 
   return (
     <div style={{ marginTop: theme.spacing.md }}>
-<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: theme.spacing.sm }}>
-  <h3 style={{ margin: 0, fontSize: theme.typography.fontSize.lg, color: colors.dark }}>
-    🏷️ Entités extraites
-  </h3>
-  <Button variant="primary" size="sm" onClick={extractAllEntities} disabled={extracting}>
-    {extracting ? '⏳ Extraction...' : '🔄 Extraire tout'}
-  </Button>
-</div>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: theme.spacing.sm }}>
+        <h3 style={{ margin: 0, fontSize: theme.typography.fontSize.lg, color: colors.dark }}>
+          🏷️ Entités extraites
+        </h3>
+        <Button variant="primary" size="sm" onClick={extractAllEntities} disabled={extracting}>
+          {extracting ? '⏳ Extraction...' : '🔄 Extraire tout'}
+        </Button>
+      </div>
 
-<div
-  role="note"
-  style={{
-    marginBottom: theme.spacing.md,
-    padding: theme.spacing.sm,
-    backgroundColor: colors.gray[100],
-    borderLeft: `4px solid ${colors.info}`,
-    borderRadius: theme.borderRadius.sm,
-    fontSize: '13px',
-    color: colors.gray[700],
-  }}
->
-  🏷️ <strong>Extraction automatique par règles NER</strong> (reconnaissance d'entités nommées) — pas de modèle IA.
-  Vérifiez toujours les entités dans le texte source avant de les utiliser dans une analyse.
-</div>
+      <div
+        role="note"
+        style={{
+          marginBottom: theme.spacing.md,
+          padding: theme.spacing.sm,
+          backgroundColor: colors.gray[100],
+          borderLeft: `4px solid ${colors.info}`,
+          borderRadius: theme.borderRadius.sm,
+          fontSize: '13px',
+          color: colors.gray[700],
+        }}
+      >
+        🏷️ <strong>Extraction automatique par règles NER</strong> (reconnaissance d'entités nommées) — pas de modèle IA.
+        Vérifiez toujours les entités dans le texte source avant de les utiliser dans une analyse.
+      </div>
 
       {loading ? (
         <p>Chargement des entités...</p>
@@ -106,22 +131,40 @@ export const EntityList: React.FC<EntityListProps> = ({ projectId }) => {
                 <div style={{ fontWeight: 'bold', fontSize: theme.typography.fontSize.sm, color: colors.gray[600], marginBottom: theme.spacing.xs }}>
                   {entityLabels[type] || type} ({values.length})
                 </div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: theme.spacing.xs }}>
-                  {values.map((value, idx) => (
-                    <span
-                      key={idx}
-                      style={{
-                        padding: `${theme.spacing.xs} ${theme.spacing.sm}`,
-                        backgroundColor: entityColors[type] || colors.primary,
-                        color: colors.white,
-                        borderRadius: theme.borderRadius.sm,
-                        fontSize: theme.typography.fontSize.xs,
-                        whiteSpace: 'nowrap',
-                      }}
-                    >
-                      {value}
-                    </span>
-                  ))}
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: theme.spacing.md }}>
+                  {values.map((value, idx) => {
+                    const statusData = entityStatuses[value] || { status: 'suggested' as AIStatus, provider: 'heuristic' as const };
+                    return (
+                      <div
+                        key={`${type}-${idx}-${value}`}
+                        style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '4px' }}
+                      >
+                        <span
+                          style={{
+                            padding: `${theme.spacing.xs} ${theme.spacing.sm}`,
+                            backgroundColor: entityColors[type] || colors.primary,
+                            color: colors.white,
+                            borderRadius: theme.borderRadius.sm,
+                            fontSize: theme.typography.fontSize.xs,
+                            whiteSpace: 'nowrap',
+                            opacity: statusData.status === 'rejected' ? 0.4 : 1,
+                            textDecoration: statusData.status === 'rejected' ? 'line-through' : 'none',
+                          }}
+                        >
+                          {value}
+                        </span>
+                        <AIProvenance
+                          provider="heuristic"
+                          mode="local"
+                          status={statusData.status}
+                          onValidate={() => setStatus(value, 'validated')}
+                          onReject={() => setStatus(value, 'rejected')}
+                          onReset={() => setStatus(value, 'suggested')}
+                          compact
+                        />
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             );
@@ -131,3 +174,4 @@ export const EntityList: React.FC<EntityListProps> = ({ projectId }) => {
     </div>
   );
 };
+
