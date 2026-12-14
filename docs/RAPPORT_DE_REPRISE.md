@@ -89,7 +89,8 @@ chmod +x install.sh && ./install.sh
 # Tester le build backend/frontend
 cd backend && npx tsc --noEmit
 cd frontend && npx tsc --noEmit
-6. Dettes Techniques & Roadmap
+```
+## 6. Dettes Techniques & Roadmap
 
 🟠 Priorité Moyenne
 
@@ -104,7 +105,7 @@ cd frontend && npx tsc --noEmit
 
 ---
 
-7. Règles d'Or de Développement
+## 7. Règles d'Or de Développement
 
 1. Environnement : Termux (Android) → Utiliser ~/tmp (pas de /tmp). export NODE_OPTIONS="--max-old-space-size=2048".
 2. Knex : Toujours utiliser hasTable() et hasColumn() avant les migrations. Synchronisation .ts / .js automatisée dans server.ts.
@@ -118,7 +119,7 @@ cd frontend && npx tsc --noEmit
 
 ---
 
-8. Comptes de Test (Neon DB)
+## 8. Comptes de Test (Neon DB)
 Rôle Email Mot de passe
 Admin / Pro contact@ebenoresearch.com Berny752901
 Free test@test.com 123456
