@@ -2,226 +2,185 @@
 
 # 🎓 Ebeno Research Platform
 
-**Plateforme collaborative d'analyse qualitative et de gestion de projets de recherche pour les Sciences Humaines et Sociales (SHS).**
+**L'analyse qualitative augmentée par l'IA — souveraine et interopérable.**
 
-[![Tests](https://img.shields.io/badge/tests-83%20passed-brightgreen)]()
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue)]()
-[![Déploiement](https://img.shields.io/badge/d%C3%A9ploiement-self--hosted-success)]()
-[![License](https://img.shields.io/badge/license-Proprietary-red)]()
-[![Docker](https://img.shields.io/badge/docker-compose%2014%20services-2496ED)]()
-[![Version](https://img.shields.io/badge/version-3.2.0-blue)]()
+[![Version](https://img.shields.io/badge/version-3.7.0-blue)]()
+[![License](https://img.shields.io/badge/license-AGPL--3.0%20%2B%20Enterprise-orange)]()
+[![Self-Hosted](https://img.shields.io/badge/self--hosted-ready-success)]()
+[![PWA](https://img.shields.io/badge/PWA-installable-purple)]()
+[![Docs](https://img.shields.io/badge/docs-online-blue)](https://docs.ebenoresearch.com)
 
-[Documentation technique](./INSTALL_SELF_HOSTED.md) · [Guide université](./GUIDE_DEPLOIEMENT_UNIVERSITE.md) · [Signaler un bug](https://github.com/jacbene/Ebeno Research Platform-Research-Platform/issues)
-[![Site Vitrine](https://img.shields.io/badge/Site_Vitrine-Live-success)](https://docs.ebenoresearch.com/)
+[Site web](https://ebenoresearch.com) · [Documentation](https://docs.ebenoresearch.com) · [Core repo](https://github.com/jacbene/ebeno-research-core) · [Contact](mailto:contact@ebenoresearch.com)
+
 </div>
 
 ---
 
-## 🌍 Déploiement maîtrisé — Pourquoi Ebeno Research Platform ?
+## 🎯 Qu'est-ce que Ebeno ?
 
-Ebeno Research Platform peut être déployé sur l'infrastructure d'une institution qui ne souhaite pas confier ses données de recherche à un SaaS tiers. Le mode Cloud utilise des fournisseurs externes ; consultez la [fiche d'information Ebeno Research Platform Cloud](./frontend/src/docs/CLOUD_SERVICE_INFORMATION.md) avant d'y traiter des données sensibles.
+Ebeno Research Platform est une plateforme **CAQDAS** (Computer-Assisted Qualitative Data Analysis Software) conçue pour les chercheurs en Sciences Humaines et Sociales.
 
-**Toutes les briques critiques sont auto-hébergeables** :
-
-| Brique | Technologie | Mode SaaS (Cloud) | Mode Self-Hosted (Souverain) |
-| :--- | :--- | :--- | :--- |
-| 🧠 **IA Texte** | Ollama / DeepSeek | DeepSeek / OpenAI | **Ollama** (local) |
-| 🎙️ **IA Audio** | Whisper / Deepgram | Deepgram / OpenAI | **Whisper Local** (local) |
-| 💾 **Stockage** | S3-compatible | Cloudinary | **MinIO** (local) |
-| 📧 **Emails** | SMTP | Brevo (API) | **Mailpit / Mailu** (local) |
-| 🚨 **Monitoring** | Sentry SDK | Sentry.io | **GlitchTip** (local) |
-
-> 🔒 En mode self-hosted, les composants peuvent fonctionner localement. Le maintien des données dans votre infrastructure dépend de la configuration effective des fournisseurs IA, email, stockage, supervision et sauvegarde ; vérifiez qu'aucune intégration externe n'est activée si le besoin est une isolation complète.
+Elle combine :
+- **La puissance d'un CAQDAS complet** — codage, mémos, analyse thématique, collaboration
+- **L'intelligence artificielle moderne** — transcription, résumés, suggestions, traduction
+- **La souveraineté de vos données** — déploiement 100 % auto-hébergé possible
+- **L'interopérabilité** — export/import au format standard REFI-QDA (NVivo, ATLAS.ti, MAXQDA)
 
 ---
 
-## ✨ Fonctionnalités Clés
+## 💡 Pourquoi Ebeno ?
 
-### 🔐 Authentification & Sécurité
-- Inscription et connexion sécurisées (JWT)
-- **Double authentification (2FA TOTP)** avec codes de secours
-- Vérification d'email obligatoire
-- Chiffrement AES des données sensibles (bio, institution)
-- Suppression de compte RGPD (art. 17) avec délai de grâce de 30 jours
+| Comparé à… | Ebeno |
+|---|---|
+| **NVivo / ATLAS.ti / MAXQDA** | Moderne, IA-native, 10× moins cher pour les chercheurs |
+| **ChatGPT / Claude** | Conçu pour la recherche qualitative, conforme RGPD, traçabilité totale |
+| **Outils gratuits basiques** | Complet, professionnel, avec IA locale, mémos, exports standards |
 
-### 📁 Gestion de Projets
-- CRUD complet des projets de recherche
-- **Rôles granulaires** (owner, admin, member)
-- Ajout de tags, statuts, visibilité
-- Suivi d'activité en temps réel (WebSocket)
-- **Organisations** (multi-utilisateurs, quota IA partagé)
-
-### 📄 Documents & Sources
-- Upload multi-format (PDF, DOCX, TXT, MD)
-- **Extraction de texte** (PDF, DOCX) pour l'analyse IA
-- Corbeille avec soft-delete / restauration
-- **Édition collaborative** temps réel
-- Téléchargement réécrit (PDF / Word / TXT)
-
-### 🎙️ Audios & Transcriptions
-- Upload audio / vidéo (MP3, WAV, MP4, M4A, WebM)
-- Transcription automatique en **cascade** (Whisper Local → Deepgram → OpenAI)
-- Suivi de statut (4 états : pending, processing, completed, failed)
-- **Retry intelligent** avec remboursement automatique de quota IA en cas d'échec
-
-### 🧠 Intelligence Artificielle Souveraine
-- **Résumé IA** (cascade Ollama → DeepSeek → OpenAI)
-- **Extraction d'entités** (personnes, lieux, organisations, dates)
-- **Analyse thématique** (CAQDAS : codage manuel et suggestif)
-- **Détection de langue** automatique (99 langues)
-- **Traduction** multi-langues
-- **Chat collaboratif** avec contexte projet
-
-### 📊 CAQDAS
-- Codage de segments (manuel et suggestions IA)
-- Analyse thématique de corpus
-- Export vers NVivo / Atlas.ti *(roadmap v2.6)*
-
-### 📈 Statistiques & Monitoring
-- Dashboard temps réel (projets, fichiers, entités)
-- Suivi d'activité par projet
-- **Monitoring auto-hébergé** (GlitchTip)
+**Pour qui ?**
+- 🎓 **Étudiants et doctorants** en SHS — un plan gratuit pour commencer
+- 🔬 **Chercheurs** — des outils pro pour toute la durée d'un projet
+- 🏛️ **Laboratoires et universités** — self-hosting, multi-utilisateurs, conformité RGPD
 
 ---
 
-## 🏗️ Architecture
+## ✨ Fonctionnalités clés
 
-### Mode SaaS (Cloud) — Production actuelle
+| Domaine | Fonctionnalités |
+|---|---|
+| **📝 CAQDAS** | Codage de segments, hiérarchie de codes, mémos analytiques, matrice de co-occurrence, nuage de mots, analyse thématique |
+| **🤖 IA intégrée** | Suggestions de codes, analyse thématique automatique, résumés, extraction d'entités, traduction (5 langues), chat contextuel |
+| **🎙️ Transcription** | Transcriptions audio/vidéo automatiques (Whisper local ou Deepgram), détection de langue, export |
+| **📄 Sources** | Import PDF, DOCX, TXT, MD, audio, vidéo — extraction de texte automatique |
+| **🤝 Collaboration** | Édition temps réel (Socket.IO), commentaires, curseurs partagés, gestion des membres |
+| **🔗 Interopérabilité** | Export / import REFI-QDA (.qdpx) — compatible NVivo 14+, ATLAS.ti 23+, MAXQDA 2024+ |
+| **📱 Mobile & offline** | PWA installable, brouillons automatiques, notes de terrain hors ligne |
+| **🌍 Multilingue** | Interface FR / EN / ES / PT / AR (RTL natif) |
 
-```text
-Frontend (React 18)  ──▶  Backend (Node.js)  ──▶  PostgreSQL (Neon)
-                              │
-              ┌───────────────┼───────────────┐
-              ▼               ▼               ▼
-        Cloudinary        DeepSeek         Brevo
-        (stockage)          (IA)          (email)
-```
+### 🛡️ IA Vérifiable
 
-### Mode Self-Hosted (Souverain) — 14 services Docker
+**Chaque suggestion IA est marquée et validable.** Vous gardez le contrôle scientifique :
 
-```text
-                  Reverse Proxy (Nginx/Traefik + Let's Encrypt)
-                                    │
-              ┌─────────────────────┼─────────────────────┐
-              ▼                     ▼                     ▼
-          Frontend                Backend            PostgreSQL
-                                    │
-       ┌───────┬───────┬────────────┼────────┬────────┬─────────┐
-       ▼       ▼       ▼            ▼        ▼        ▼         ▼
-     Ollama  Whisper  MinIO       Mailpit  GlitchTip  Ollama-init
-      (IA)   (local) (stockage)   (email)  (monitor)
-```
+- 🤖 Badge **"Suggéré par IA"** sur chaque résultat
+- ✅ **Valider** / ❌ **Rejeter** / ↺ **Réinitialiser** chaque suggestion
+- Provenance indiquée (Ollama local, DeepSeek cloud, règle NER…)
+- **Vous restez l'auteur** de votre analyse
 
 ---
 
-## 🚀 Démarrage Rapide
+## 🚀 Démarrage rapide
 
-### Prérequis
+### Option 1 — SaaS (30 secondes, rien à installer)
 
-- **Node.js** 20+ (backend)
-- **Docker** + **Docker Compose** (self-hosted)
-- **PostgreSQL** 15+ (ou Neon en SaaS)
+1. Rendez-vous sur **[ebenoresearch.com](https://ebenoresearch.com)**
+2. Cliquez sur **S'inscrire**
+3. Créez votre premier projet
 
-### Option 1 — Mode Self-Hosted (recommandé pour les universités)
+**Gratuit** : 1 projet, 50 actions IA/mois · **Pro** : à partir de 13 $/mois
+
+### Option 2 — Self-Hosted (sur votre serveur)
+
+Pour les universités et laboratoires avec exigences RGPD strictes :
 
 ```bash
-git clone https://github.com/jacbene/Ebeno Research Platform-Research-Platform.git
-cd Ebeno Research Platform-Research-Platform
-cp backend/.env.example backend/.env
-nano backend/.env
-docker compose up -d
-docker compose logs -f ollama-init
+git clone https://github.com/jacbene/ebeno-research-enterprise.git
+cd ebeno-research-enterprise
+chmod +x install.sh
+./install.sh
 ```
 
-📘 **Guide complet** : [GUIDE_DEPLOIEMENT_UNIVERSITE.md](./GUIDE_DEPLOIEMENT_UNIVERSITE.md)
-🔧 **Référence technique** : [INSTALL_SELF_HOSTED.md](./INSTALL_SELF_HOSTED.md)
+**Ce que fait le script** :
+- ✅ Génère les secrets (DB, JWT, MinIO, GlitchTip)
+- ✅ Configure Caddy (SSL Let's Encrypt automatique)
+- ✅ Démarre les 14 services Docker (backend, frontend, db, ollama, whisper, minio, mailpit, glitchtip…)
+- ✅ Télécharge le modèle IA local (Llama 3.1)
 
-### Option 2 — Développement local
+**Prérequis** : Docker 24+, Docker Compose 2.20+, 16 GB RAM, 8 cœurs CPU, 60 GB disque.
 
-```bash
-cd backend && npm install && npm run dev
-cd frontend && npm install && npm run dev
-```
+Voir **[docs/INSTALL.md](docs/INSTALL.md)** pour le guide complet.
 
 ---
 
-## 🛠️ Stack Technique
+## 💰 Tarification
 
-| Couche | Technologies |
-| :--- | :--- |
-| **Frontend** | React 18, Vite, TypeScript, TailwindCSS, PWA (Workbox) |
-| **Backend** | Node.js 18 Alpine, Express, Knex, Socket.IO |
-| **Base de données** | PostgreSQL 15+ (Neon en SaaS, ou local) |
-| **IA Texte** | Ollama (llama3.1), DeepSeek, OpenAI |
-| **IA Audio** | Whisper Local (faster-whisper), Deepgram, OpenAI |
-| **Stockage** | MinIO (self-hosted) ou Cloudinary (SaaS) |
-| **Emails** | SMTP Local (Mailpit/Mailu) ou Brevo |
-| **Monitoring** | GlitchTip (self-hosted) ou Sentry |
-| **Tests** | Jest (unit + integration), pg-mem, Playwright |
-| **CI/CD** | Render (SaaS), GitHub Actions |
+| Plan | Prix | Inclus |
+|---|---|---|
+| **Gratuit** | 0 € | 1 projet actif, 50 actions IA/mois |
+| **Pro** | 13 $/mois (ou 130 $/an) | Projets illimités, 2 000 actions IA/mois, export PDF/Word |
+| **Institution (SaaS)** | sur devis | 10 utilisateurs, 10 000 actions IA/mois, facturation centralisée |
+| **Institution (Self-Hosted)** | licence annuelle sur devis | Déploiement sur votre infrastructure, souveraineté totale |
+
+**Garantie satisfait ou remboursé de 14 jours** sur les abonnements Pro et Institution.
 
 ---
 
-## 🧪 Tests & Qualité
+## 🔒 Sécurité & Souveraineté
 
-```bash
-cd backend && npm test
-cd .. && npm run build:backend
-```
+### Modes de déploiement
 
-### Test E2E Docker
+| Mode | Localisation des données | RGPD |
+|---|---|---|
+| **SaaS (cloud)** | Europe (Render, Neon) + fournisseurs IA (DeepSeek, OpenAI) | ✅ Conforme (CCT en place) |
+| **Self-Hosted** | **Votre serveur** — 100 % local si Ollama + MinIO + Whisper activés | ✅ **Souveraineté totale** |
 
-Le test E2E démarre une base PostgreSQL isolée, le backend, le frontend et Chromium :
+### Garanties
 
-```bash
-docker compose -f docker-compose.e2e.yml up --build --abort-on-container-exit --exit-code-from e2e
-docker compose -f docker-compose.e2e.yml down --volumes --remove-orphans
-```
+- ✅ **2FA (TOTP)** disponible sur tous les comptes
+- ✅ **Chiffrement** des données sensibles (bio, institution)
+- ✅ **Droit à l'effacement** (RGPD art. 17) — suppression de compte avec délai de grâce de 30 jours
+- ✅ **Export de données** à tout moment (JSON, `.qdpx`, TXT, PDF)
+- ✅ **Aucune donnée utilisée pour entraîner des modèles**
+- ✅ **Audit externe** : 8/8 vulnérabilités corrigées
 
-La seconde commande supprime les conteneurs et le volume de base de données propres à cette pile de test.
-
-**État actuel :**
-
-- ✅ **Smoke E2E Docker validé** : 6/6 tests Playwright
-- ✅ **Build backend TypeScript** réussi
-- ℹ️ Les compteurs unitaires/intégration doivent être recalculés à chaque exécution
+Voir **[docs/DATA_GOVERNANCE.md](docs/DATA_GOVERNANCE.md)** pour la politique complète.
 
 ---
 
 ## 📚 Documentation
 
-| Document | Public | Description |
-| :--- | :--- | :--- |
-| [INSTALL_SELF_HOSTED.md](./INSTALL_SELF_HOSTED.md) | DSI / DevOps | Guide technique complet (15 sections) |
-| [GUIDE_DEPLOIEMENT_UNIVERSITE.md](./GUIDE_DEPLOIEMENT_UNIVERSITE.md) | Décideurs / VP Recherche | Business case + plan 4 semaines |
-| [docs/AMELIORATIONS_PRODUIT.md](./docs/AMELIORATIONS_PRODUIT.md) | Produit / utilisateurs | Priorités pour une expérience simple, accessible et multi-appareil |
-| [ACCESSIBILITY.md](./ACCESSIBILITY.md) | Équipe dev | Guide WCAG 2.2 AA (audit, règles, tests) |
-| [CHANGELOG.md](./CHANGELOG.md) | Tous | Historique des versions |
-| [RAPPORT_TEST_E2E_DOCKER.md](./RAPPORT_TEST_E2E_DOCKER.md) | Équipe dev | Validation E2E Playwright |
-| [RAPPORT_DE_REPRISE_v2.6.0.md](./RAPPORT_DE_REPRISE_v2.6.0.md) | Équipe dev | Rapport de session |
-| [DATA_GOVERNANCE.md](./DATA_GOVERNANCE.md) | DSI / DPO | Politique de gouvernance des données (RGPD, sauvegardes, rétention) |
-| [MOBILE_GUIDE.md](./MOBILE_GUIDE.md) | Chercheurs terrain | Guide mobile/tablette (PWA, offline, brouillons) |
+Toute la documentation utilisateur est centralisée sur **[docs.ebenoresearch.com](https://docs.ebenoresearch.com)** :
 
----
-
-## 🤝 Support & Contact
-
-- 📧 **Email** : contact@ebenoresearch.com
-- 🐛 **Issues** : [GitHub Issues](https://github.com/jacbene/Ebeno Research Platform-Research-Platform/issues)
-- 🏛️ **Déploiement université** : contactez-nous pour un accompagnement dédié
+| Guide | Contenu |
+|---|---|
+| 🚀 **[Installation](docs/INSTALL.md)** | SaaS et Self-Hosted en détail |
+| 📖 **[Guide utilisateur](docs/USER_GUIDE.md)** | De la création de projet à la publication |
+| ❓ **[FAQ](docs/FAQ.md)** | Questions fréquentes (usage, tarifs, sécurité) |
+| 🔄 **[Mises à jour](docs/UPDATE.md)** | `update.sh`, backup, rollback |
+| 🔒 **[Gouvernance RGPD](docs/DATA_GOVERNANCE.md)** | Politique de traitement des données |
+| 🔗 **[REFI-QDA](docs/REFI-QDA.md)** | Export / import NVivo, ATLAS.ti, MAXQDA |
 
 ---
 
 ## 📄 Licence
 
-**Propriétaire** — Tous droits réservés. Ce logiciel n'est pas open-source. La page Tarifs affiche une licence self-hosted à partir de 1 500 € / an, sur devis. Une autorisation/licence écrite est requise avant toute utilisation institutionnelle ; contactez-nous pour confirmer les conditions contractuelles et de maintenance.
+**Modèle Open Core** — deux dépôts distincts :
+
+| Composant | Licence | Dépôt |
+|---|---|---|
+| **Cœur CAQDAS & IA** | [AGPL-3.0](LICENSE.md) | [ebeno-research-core](https://github.com/jacbene/ebeno-research-core) (public) |
+| **Fonctionnalités Enterprise** | [Propriétaire](LICENSE-ENTERPRISE.md) | `ebeno-research-enterprise` (privé) — sur licence commerciale |
+
+- **Cœur open source** : libre d'utilisation, de modification et de distribution (obligations AGPL).
+- **Enterprise** : paiements, gestion d'organisations, Self-Hosted Docker. Licence annuelle sur devis.
+- **Contributions** : bienvenues sur le dépôt public. Voir [CLA.md](CLA.md).
+
+---
+
+## 🤝 Support & Contact
+
+- 📖 **Documentation** : [docs.ebenoresearch.com](https://docs.ebenoresearch.com)
+- 📧 **Email** : contact@ebenoresearch.com
+- 🐛 **Issues** : [github.com/jacbene/ebeno-research-core/issues](https://github.com/jacbene/ebeno-research-core/issues)
+- 💼 **Contact institutionnel** : devis Self-Hosted, formation, accompagnement
+
+**Délais de réponse** : Free 48h · Pro 24h · Institution 8h ouvrées.
 
 ---
 
 <div align="center">
 
-**Fait avec ❤️ pour la recherche souveraine en Sciences Humaines et Sociales**
+**Conçu par des chercheurs, pour des chercheurs.**
 
 [⬆ Retour en haut](#-ebeno-research-platform)
 
 </div>
+

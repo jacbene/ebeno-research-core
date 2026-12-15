@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ebeno Research Platform | Documentation</title>
-  <meta name="description" content="Documentation officielle d’Ebeno Research Platform : guides, références et ressources pour commencer rapidement.">
+  <meta name="description" content="Documentation utilisateur d'Ebeno Research Platform : installation, guide complet, FAQ, mises à jour, gouvernance RGPD, interopérabilité REFI-QDA.">
   <style>
     :root { color-scheme: light; --ink:#172033; --muted:#61708a; --brand:#2563eb; --brand-dark:#1d4ed8; --surface:#f6f8fc; --card:#ffffff; --line:#e5eaf2; }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:Inter, ui-sans-serif, system-ui, sans-serif; color:var(--ink); background:var(--surface); line-height:1.6; }
+    body { margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color:var(--ink); background:var(--surface); line-height:1.6; }
     a { color:inherit; }
     .wrap { width:min(1120px, calc(100% - 40px)); margin:auto; }
     header { padding:24px 0; background:#fff; border-bottom:1px solid var(--line); }
@@ -28,14 +28,15 @@
     h2 { margin:0 0 12px; font-size:clamp(1.8rem,3vw,2.5rem); letter-spacing:-.03em; }
     .section-lead { color:var(--muted); max-width:680px; margin:0 0 28px; }
     .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
-    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; box-shadow:0 8px 24px rgba(23,32,51,.05); }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; box-shadow:0 8px 24px rgba(23,32,51,.05); display:flex; flex-direction:column; }
     .card h3 { margin:0 0 8px; font-size:1.15rem; }
-    .card p { margin:0 0 18px; color:var(--muted); }
+    .card p { margin:0 0 18px; color:var(--muted); flex:1; }
     .card a { color:var(--brand); font-weight:800; text-decoration:none; }
     .cta { background:var(--ink); color:#fff; border-radius:20px; padding:42px; display:flex; justify-content:space-between; align-items:center; gap:24px; }
     .cta p { color:#c6d0e2; margin:8px 0 0; }
     .cta .button { background:#fff; color:var(--ink); border-color:#fff; white-space:nowrap; }
     footer { padding:28px 0 44px; color:var(--muted); font-size:.92rem; }
+    footer a { color:var(--brand); text-decoration:none; }
     @media (max-width:760px) { .grid { grid-template-columns:1fr; } .cta { display:block; } .cta .button { margin-top:20px; } .hero { padding-top:60px; } }
   </style>
 </head>
@@ -43,18 +44,19 @@
   <header>
     <div class="wrap nav">
       <a class="brand" href="./">Ebeno Research Platform</a>
-      <a href="./viewer.html?file=ROADMAP.md">Voir la feuille de route</a>
+      <a href="./viewer.html?file=INSTALL.md">📦 Installer</a>
     </div>
   </header>
+
   <main>
     <section class="hero">
       <div class="wrap">
-        <div class="eyebrow">Documentation officielle</div>
-        <h1>Commencez avec Ebeno Research Platform.</h1>
-        <p class="lead">Retrouvez au même endroit les informations essentielles, les ressources du projet et les prochaines étapes pour avancer rapidement.</p>
+        <div class="eyebrow">Documentation utilisateur</div>
+        <h1>Bienvenue dans Ebeno Research Platform.</h1>
+        <p class="lead">Tout ce dont vous avez besoin pour installer, utiliser et maîtriser votre plateforme d'analyse qualitative — du premier projet à votre première publication.</p>
         <div class="actions">
-          <a class="button primary" href="#sections">Explorer la documentation</a>
-          <a class="button secondary" href="./viewer.html?file=ROADMAP.md">Commencer par la feuille de route</a>
+          <a class="button primary" href="./viewer.html?file=INSTALL.md">📦 Installer Self-Hosted</a>
+          <a class="button secondary" href="./viewer.html?file=USER_GUIDE.md">📖 Lire le guide utilisateur</a>
         </div>
       </div>
     </section>
@@ -65,36 +67,34 @@
         <p class="section-lead">Choisissez une section pour accéder directement aux informations dont vous avez besoin.</p>
         <div class="grid">
           <article class="card">
-            <h3>Rapport de version</h3>
-            <p>Découvrez les principales informations sur la version 3.3.0 (Open Core & Stabilisation).</p>
-            <!-- Lien absolu vers le rapport sur GitHub -->
-            <a href="./viewer.html?file=RAPPORT_DE_REPRISE.md">Lire le rapport →</a>
+            <h3>🚀 Installation</h3>
+            <p>Installez Ebeno en SaaS en 30 secondes, ou en Self-Hosted en une seule commande sur votre serveur.</p>
+            <a href="./viewer.html?file=INSTALL.md">Guide d'installation →</a>
           </article>
           <article class="card">
-            <h3>Feuille de route technique</h3>
-            <p>Consultez les priorités et les prochaines évolutions prévues.</p>
-            <!-- Lien vers le viewer local -->
-            <a href="./viewer.html?file=ROADMAP.md">Voir la feuille de route →</a>
+            <h3>📖 Guide utilisateur</h3>
+            <p>Le tour complet : créer un projet, coder vos données, analyser avec l'IA, collaborer, exporter.</p>
+            <a href="./viewer.html?file=USER_GUIDE.md">Lire le guide →</a>
           </article>
           <article class="card">
-            <h3>Gouvernance & Naming</h3>
-            <p>Accédez aux informations de nommage officielles et aux repères du projet.</p>
-            <a href="./viewer.html?file=BRAND_NAMING.md">Voir les références →</a>
+            <h3>❓ FAQ</h3>
+            <p>Réponses aux questions fréquentes : tarification, sécurité, conformité RGPD, self-hosted.</p>
+            <a href="./viewer.html?file=FAQ.md">Consulter la FAQ →</a>
           </article>
           <article class="card">
-            <h3>Améliorations produit</h3>
-            <p>Consultez les priorités pour une expérience simple, accessible et adaptée.</p>
-            <a href="./viewer.html?file=AMELIORATIONS_PRODUIT.md">Lire les priorités →</a>
+            <h3>🔄 Mises à jour</h3>
+            <p>Comment mettre à jour votre instance Self-Hosted en une commande, avec backup automatique et rollback.</p>
+            <a href="./viewer.html?file=UPDATE.md">Guide de mise à jour →</a>
           </article>
           <article class="card">
-            <h3>Audit SEO</h3>
-            <p>Découvrez le plan de corrections pour la visibilité organique.</p>
-            <a href="./viewer.html?file=SEO_AUDIT_2026-12.md">Lire l'audit →</a>
+            <h3>🔒 Gouvernance des données</h3>
+            <p>Notre politique RGPD : localisation des données, rétention, droits des utilisateurs, sous-traitants.</p>
+            <a href="./viewer.html?file=DATA_GOVERNANCE.md">Politique RGPD →</a>
           </article>
           <article class="card">
-            <h3>Vision Self-Hosted</h3>
-            <p>Comprendre les 3 niveaux d'autonomie et la stratégie de souveraineté.</p>
-            <a href="./viewer.html?file=self-hosted-future.md">Lire la vision →</a>
+            <h3>🔗 Interopérabilité REFI-QDA</h3>
+            <p>Exportez et importez vos projets vers NVivo, ATLAS.ti ou MAXQDA. Aucun enfermement propriétaire.</p>
+            <a href="./viewer.html?file=REFI-QDA.md">Guide REFI-QDA →</a>
           </article>
         </div>
       </div>
@@ -105,16 +105,18 @@
         <div class="cta">
           <div>
             <h2>Prêt à commencer ?</h2>
-            <p>Ouvrez la présentation du projet, puis avancez vers les ressources qui vous intéressent.</p>
+            <p>Créez votre compte gratuit en 30 secondes, ou installez Ebeno sur votre infrastructure.</p>
           </div>
-          <a class="button" href="https://github.com/jacbene/ebeno-research-core/blob/main/README.md" target="_blank" rel="noopener">Commencer maintenant</a>
+          <a class="button" href="https://ebenoresearch.com/register">Commencer gratuitement</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap">Ebeno Research Platform · Documentation</div>
+    <div class="wrap">
+      Ebeno Research Platform · Documentation · <a href="mailto:contact@ebenoresearch.com">contact@ebenoresearch.com</a>
+    </div>
   </footer>
 </body>
 </html>
