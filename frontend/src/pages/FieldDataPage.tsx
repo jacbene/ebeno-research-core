@@ -49,6 +49,9 @@ import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import { api } from '@/services/api';
+import { useDraft, clearDraftByKey } from '../hooks/useDraft';
+import { ViewFieldNoteModal } from "../components/ViewFieldNoteModal";
+import { EditFieldNoteDialog } from "../components/EditFieldNoteDialog";
 
 interface PendingFieldNote {
   id: string;
@@ -93,8 +96,14 @@ L.Icon.Default.mergeOptions({
   shadowUrl: new URL('leaflet/dist/images/marker-shadow.png', import.meta.url).href
 });
 
-export const FieldDataPage: React.FC = () => {
-  const { projectId } = useParams<{ projectId: string }>();
+// ✅ NOUVEAU : accepte projectId en prop (fallback sur useParams pour la route standalone)
+interface FieldDataPageProps {
+  projectId?: string;
+}
+
+export const FieldDataPage: React.FC<FieldDataPageProps> = ({ projectId: propProjectId }) => {
+  const { projectId: urlProjectId } = useParams<{ projectId: string }>();
+  const projectId = propProjectId || urlProjectId || '';
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [fieldNotes, setFieldNotes] = useState<any[]>([]);
@@ -104,6 +113,8 @@ export const FieldDataPage: React.FC = () => {
   const [syncError, setSyncError] = useState('');
   const [lastSync, setLastSync] = useState<string | null>(null);
   const [showCreateDialog, setShowCreateDialog] = useState(false);
+  const [viewingNote, setViewingNote] = useState<any | null>(null);
+  const [editingNote, setEditingNote] = useState<any | null>(null);
   const [showMap, setShowMap] = useState(false);
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
   const [filters, setFilters] = useState({
@@ -265,6 +276,7 @@ export const FieldDataPage: React.FC = () => {
           ...current.filter(item => item.id !== note.id),
         ]);
         setShowCreateDialog(false);
+        clearDraftByKey(`field-note-new-${projectId}`);
         setSnackbar({
           open: true,
           message: 'Note enregistrée sur cet appareil ; elle sera synchronisée au retour du réseau.',
@@ -285,6 +297,7 @@ export const FieldDataPage: React.FC = () => {
       const response = await api.post('/field-data', note);
       if (!response.data.success) throw new Error(response.data.error || 'La création de la note a échoué.');
       setShowCreateDialog(false);
+      clearDraftByKey(`field-note-new-${projectId}`);
       setSnackbar({ open: true, message: 'Note créée avec succès', severity: 'success' });
       await loadFieldNotes();
     } catch (error) {
@@ -549,7 +562,7 @@ export const FieldDataPage: React.FC = () => {
         </Box>
       ) : showMap ? (
         // Vue carte
-        <FieldDataMap fieldNotes={fieldNotes} />
+        <FieldDataMap fieldNotes={fieldNotes} onViewNote={setViewingNote} />
       ) : (
         // Vue liste
         <Grid container spacing={3}>
@@ -657,14 +670,14 @@ export const FieldDataPage: React.FC = () => {
                   <CardActions sx={{ flexWrap: 'wrap', gap: 0.5 }}>
                     <Button
                       size="small"
-                      onClick={() => navigate(`/field-notes/${note.id}`)}
+                      onClick={() => setViewingNote(note)}
                     >
                       Voir
                     </Button>
                     <Button
                       size="small"
                       startIcon={<Edit />}
-                      onClick={() => navigate(`/field-notes/${note.id}/edit`)}
+                      onClick={() => setEditingNote(note)}
                     >
                       Modifier
                     </Button>
@@ -690,6 +703,8 @@ export const FieldDataPage: React.FC = () => {
         projectId={projectId}
         onCreate={handleCreateFieldNote}
       />
+      <ViewFieldNoteModal open={!!viewingNote} note={viewingNote} onClose={() => setViewingNote(null)} onEdit={() => { setEditingNote(viewingNote); setViewingNote(null); }} />
+      <EditFieldNoteDialog open={!!editingNote} note={editingNote} onClose={() => setEditingNote(null)} onSaved={() => { setEditingNote(null); loadFieldNotes(); }} />
 
       {/* Snackbar */}
       <Snackbar
@@ -714,7 +729,7 @@ export const FieldDataPage: React.FC = () => {
 };
 
 // Composant carte
-const FieldDataMap: React.FC<{ fieldNotes: any[] }> = ({ fieldNotes }) => {
+const FieldDataMap: React.FC<{ fieldNotes: any[]; onViewNote: (n: any) => void }> = ({ fieldNotes, onViewNote }) => {
   const notesWithLocation = fieldNotes.filter(
     note => note.location && note.location.lat && note.location.lng
   );
@@ -778,7 +793,7 @@ const FieldDataMap: React.FC<{ fieldNotes: any[] }> = ({ fieldNotes }) => {
                   size="small"
                   fullWidth
                   sx={{ mt: 1 }}
-                  onClick={() => window.location.href = `/field-notes/${note.id}`}
+                  onClick={() => onViewNote(note)}
                 >
                   Voir les détails
                 </Button>
@@ -799,12 +814,32 @@ const CreateFieldNoteDialog: React.FC<{
   onCreate: (data: any) => void;
 }> = ({ open, onClose, projectId, onCreate }) => {
   const isMobile = useMediaQuery('(max-width:600px)');
-  const [formData, setFormData] = useState({
-    title: '',
-    content: '',
-    type: 'OBSERVATION',
-    location: null as { lat: number; lng: number } | null
-  });
+// ✅ NOUVEAU : brouillon automatique
+interface NoteDraft {
+  title: string;
+  content: string;
+  type: string;
+  location: { lat: number; lng: number } | null;
+}
+const draft = useDraft<NoteDraft>(
+  open ? `field-note-new-${projectId}` : null,
+  { title: '', content: '', type: 'OBSERVATION', location: null },
+  { debounceMs: 800 }
+);
+
+// Shim pour compatibilité avec le code existant (setFormData(prev => ...))
+const formData = draft.value;
+const setFormData = (updater: ((prev: NoteDraft) => NoteDraft) | Partial<NoteDraft>) => {
+  if (typeof updater === 'function') {
+    draft.setValue(updater(draft.value));
+  } else {
+    draft.setValue({ ...draft.value, ...updater });
+  }
+};
+
+// ✅ Ref pour lire la valeur fraîche dans le callback géoloc
+const draftRef = useRef(draft);
+useEffect(() => { draftRef.current = draft; }, [draft]);
 
   const [currentLocation, setCurrentLocation] = useState<{ lat: number; lng: number } | null>(null);
 
@@ -818,15 +853,14 @@ const CreateFieldNoteDialog: React.FC<{
             lng: position.coords.longitude
           });
 
-          if (!formData.location) {
-            setFormData(prev => ({
-              ...prev,
-              location: {
-                lat: position.coords.latitude,
-                lng: position.coords.longitude
-              }
-            }));
-          }
+// ✅ Lire la valeur FRAÎCHE (pas la closure stale)
+const fresh = draftRef.current.value;
+if (!fresh.location) {
+  draftRef.current.setValue({
+    ...fresh,
+    location: { lat: position.coords.latitude, lng: position.coords.longitude }
+  });
+}
         },
         (error) => {
           console.error('Erreur de géolocalisation:', error);
@@ -849,6 +883,11 @@ const CreateFieldNoteDialog: React.FC<{
         <Box sx={{ mt: 2 }}>
           <Grid container spacing={3}>
             <Grid item xs={12}>
+{draft.hasDraft && (
+  <div style={{ fontSize: '11px', color: '#4A6CF7', marginBottom: '8px', padding: '4px 8px', backgroundColor: '#EEF2FF', borderRadius: '4px', display: 'inline-block' }}>
+    💾 Brouillon restauré automatiquement
+  </div>
+)}             
               <TextField
                 label="Titre *"
                 fullWidth

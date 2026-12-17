@@ -40,6 +40,7 @@ import { CooccurrencePanel } from '../components/CooccurrencePanel';
 import { ThematicAnalysisPanel } from '../components/ThematicAnalysisPanel';
 import { BibliographyPanel } from '../components/BibliographyPanel';
 import { SurveyPanel } from '../components/SurveyPanel';
+import FieldDataPage from './FieldDataPage';
 import { PeerReviewPanel } from '../components/PeerReviewPanel';
 import { WritingAssistantPanel } from '../components/WritingAssistantPanel';
 
@@ -221,7 +222,7 @@ const ProjectDetail: React.FC = () => {
   const [trashedTranscriptions, setTrashedTranscriptions] = useState<ContentItem[]>([]);
   const [textDocuments, setTextDocuments] = useState<ContentItem[]>([]);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<'audio' | 'transcriptions' | 'memos' | 'analysis' | 'bibliography' | 'surveys' | 'peer-review' | 'writing' | 'members' | 'documents' | 'activity' | 'trash' | 'presence'>('audio');
+  const [activeTab, setActiveTab] = useState<'audio' | 'transcriptions' | 'memos' | 'analysis' | 'bibliography' | 'surveys' | 'peer-review' | 'writing' | 'members' | 'documents' | 'activity' | 'trash' | 'presence' | 'field-data'>('audio');
   const [analysisData, setAnalysisData] = useState<any>(null);
   const [analysisLoading, setAnalysisLoading] = useState(false);
   const [sortBy, setSortBy] = useState<'name' | 'date' | 'size' | 'type'>('date');
@@ -785,6 +786,7 @@ const handleExportRefiQda = async () => {
     { key: 'analysis', label: t('projectDetail.tabs.analysis') },
     { key: 'bibliography', label: '📚 Bibliographie' },
     { key: 'surveys', label: '📝 Sondages' },
+    { key: 'field-data', label: '🌿 Notes de terrain' },
     { key: 'peer-review', label: '🔍 Relecture par les pairs' },
     { key: 'writing', label: '✍️ Rédaction scientifique' },
     { key: 'members', label: t('projectDetail.tabs.members') },
@@ -1479,6 +1481,12 @@ const handleExportRefiQda = async () => {
         {activeTab === 'surveys' && (
           <Card title="📝 Sondages">
             <SurveyPanel projectId={encodedId} />
+          </Card>
+        )}
+
+        {activeTab === 'field-data' && (
+          <Card title="🌿 Notes de terrain">
+            <FieldDataPage projectId={encodedId} />
           </Card>
         )}
 
