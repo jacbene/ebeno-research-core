@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { api } from '../services/api';
+import { useDraft } from '../hooks/useDraft';
 
 interface SurveyQuestion {
   id?: string;
@@ -64,25 +65,83 @@ interface SurveyAnalysis {
   provider: 'ollama' | 'deepseek';
 }
 
+// ✅ NOUVEAU : types pour les brouillons automatiques
+interface SurveyFormDraft {
+  title: string;
+  description: string;
+  status: 'DRAFT' | 'ACTIVE';
+  questions: SurveyQuestion[];
+  surveyType: 'QUESTIONNAIRE' | 'INTERVIEW';
+  transcriptionId: string;
+}
+
+interface InterviewResponseDraft {
+  participantName: string;
+  interviewAnswers: Record<string, string>;
+}
+
+const INITIAL_SURVEY_FORM: SurveyFormDraft = {
+  title: '',
+  description: '',
+  status: 'ACTIVE',
+  questions: [{ text: '', type: 'TEXT', options: [], required: false }],
+  surveyType: 'QUESTIONNAIRE',
+  transcriptionId: '',
+};
+
+const INITIAL_INTERVIEW_RESPONSE: InterviewResponseDraft = {
+  participantName: '',
+  interviewAnswers: {},
+};
+
+
 export const SurveyPanel: React.FC<{ projectId: string }> = ({ projectId }) => {
   const [surveys, setSurveys] = useState<Survey[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
-  const [status, setStatus] = useState<'DRAFT' | 'ACTIVE'>('ACTIVE');
-  const [questions, setQuestions] = useState<SurveyQuestion[]>([
-    { text: '', type: 'TEXT', options: [], required: false },
-  ]);
-  const [selectedSurveyId, setSelectedSurveyId] = useState<string | null>(null);
-  const [responseQuestions, setResponseQuestions] = useState<ResponseQuestion[]>([]);
-  const [responses, setResponses] = useState<SurveyResponseData[]>([]);
-  const [responsesLoading, setResponsesLoading] = useState(false);
-  const [surveyType, setSurveyType] = useState<'QUESTIONNAIRE' | 'INTERVIEW'>('QUESTIONNAIRE');
-  const [transcriptions, setTranscriptions] = useState<Array<{ id: string; title: string; transcriptText?: string; status: string }>>([]);
-  const [transcriptionId, setTranscriptionId] = useState('');
-  const [participantName, setParticipantName] = useState('');
-  const [interviewAnswers, setInterviewAnswers] = useState<Record<string, string>>({});
+// ✅ NOUVEAU : draft pour le formulaire de création d'enquête
+const surveyDraft = useDraft<SurveyFormDraft>(
+  `survey-form-${projectId}`,
+  INITIAL_SURVEY_FORM,
+  { debounceMs: 1000 }
+);
+const title = surveyDraft.value.title;
+const setTitle = (v: string) => surveyDraft.setValue({ ...surveyDraft.value, title: v });
+const description = surveyDraft.value.description;
+const setDescription = (v: string) => surveyDraft.setValue({ ...surveyDraft.value, description: v });
+const status = surveyDraft.value.status;
+const setStatus = (v: 'DRAFT' | 'ACTIVE') => surveyDraft.setValue({ ...surveyDraft.value, status: v });
+const questions = surveyDraft.value.questions;
+const setQuestions = (updater: SurveyQuestion[] | ((prev: SurveyQuestion[]) => SurveyQuestion[])) => {
+  const next = typeof updater === 'function' ? updater(surveyDraft.value.questions) : updater;
+  surveyDraft.setValue({ ...surveyDraft.value, questions: next });
+};
+const surveyType = surveyDraft.value.surveyType;
+const setSurveyType = (v: 'QUESTIONNAIRE' | 'INTERVIEW') => surveyDraft.setValue({ ...surveyDraft.value, surveyType: v });
+const transcriptionId = surveyDraft.value.transcriptionId;
+const setTranscriptionId = (v: string) => surveyDraft.setValue({ ...surveyDraft.value, transcriptionId: v });
+
+const [selectedSurveyId, setSelectedSurveyId] = useState<string | null>(null);
+const [responseQuestions, setResponseQuestions] = useState<ResponseQuestion[]>([]);
+const [responses, setResponses] = useState<SurveyResponseData[]>([]);
+const [responsesLoading, setResponsesLoading] = useState(false);
+const [transcriptions, setTranscriptions] = useState<Array<{ id: string; title: string; transcriptText?: string; status: string }>>([]);
+
+// ✅ NOUVEAU : draft pour la réponse à un entretien (activé si un sondage est sélectionné)
+const interviewDraft = useDraft<InterviewResponseDraft>(
+  selectedSurveyId ? `interview-response-${selectedSurveyId}` : null,
+  INITIAL_INTERVIEW_RESPONSE,
+  { debounceMs: 1000 }
+);
+const participantName = interviewDraft.value.participantName;
+const setParticipantName = (v: string) => interviewDraft.setValue({ ...interviewDraft.value, participantName: v });
+const interviewAnswers = interviewDraft.value.interviewAnswers;
+const setInterviewAnswers = (
+  updater: Record<string, string> | ((prev: Record<string, string>) => Record<string, string>)
+) => {
+  const next = typeof updater === 'function' ? updater(interviewDraft.value.interviewAnswers) : updater;
+  interviewDraft.setValue({ ...interviewDraft.value, interviewAnswers: next });
+};
   const [analysis, setAnalysis] = useState<SurveyAnalysis | null>(null);
   const [analysisLoading, setAnalysisLoading] = useState(false);
 
@@ -134,6 +193,7 @@ export const SurveyPanel: React.FC<{ projectId: string }> = ({ projectId }) => {
       setQuestions([{ text: '', type: 'TEXT', options: [], required: false }]);
       setSurveyType('QUESTIONNAIRE');
       setTranscriptionId('');
+      surveyDraft.clearDraft();
       await load();
     } catch (err: any) {
       setError(err.response?.data?.error || 'Impossible de créer le sondage.');
@@ -282,6 +342,7 @@ export const SurveyPanel: React.FC<{ projectId: string }> = ({ projectId }) => {
       });
       setParticipantName('');
       setInterviewAnswers({});
+      interviewDraft.clearDraft();
       await openResponses(surveyId);
     } catch (err: any) {
       setError(err.response?.data?.error || 'Impossible d’enregistrer l’entretien.');
