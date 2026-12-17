@@ -60,3 +60,23 @@ backup_*.sql*
 *.before-fix-*
 *.bak
 *.backup
+
+# Private key enterprise
+#license-private-key.pem
+license-private-key.pem
+*.pem
+backups/
+*.sql.gz
+
+# ═══════════════════════════════════════════════════════════
+# SECURITY — Never commit uploads or secrets
+# ═══════════════════════════════════════════════════════════
+backend/uploads/
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+*.sql
+*.sql.gz
+*.bak
