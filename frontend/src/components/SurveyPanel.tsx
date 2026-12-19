@@ -401,7 +401,7 @@ const setInterviewAnswers = (
           </div>
         ))}
 
-        <div style={{ display: 'flex', gap: '8px' }}>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
           <button type="button" onClick={() => setQuestions(current => [...current, { text: '', type: 'TEXT', options: [], required: false }])} style={{ padding: '8px 12px', borderRadius: '6px', border: '1px solid #d1d5db', background: 'white', cursor: 'pointer' }}>Ajouter une question</button>
           <button type="submit" style={{ padding: '8px 12px', borderRadius: '6px', border: 'none', background: '#2563eb', color: 'white', fontWeight: 700, cursor: 'pointer' }}>Créer le sondage</button>
         </div>
@@ -445,10 +445,10 @@ const setInterviewAnswers = (
       </div>
 
       {selectedSurveyId && (
-        <div style={{ padding: '16px', border: '1px solid #e5e7eb', borderRadius: '8px', background: 'white' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
+        <div style={{ padding: '16px', border: '1px solid #e5e7eb', borderRadius: '8px', background: 'white', boxSizing: 'border-box', maxWidth: '100%', minWidth: 0 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '12px', flexWrap: 'wrap' }}>
             <h3 style={{ margin: 0 }}>Réponses collectées</h3>
-            <div style={{ display: 'flex', gap: '8px' }}>
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
               <button type="button" onClick={analyzeResponses} disabled={!responses.length || analysisLoading} style={{ padding: '8px 12px', borderRadius: '6px', border: 'none', background: '#7c3aed', color: 'white', cursor: responses.length && !analysisLoading ? 'pointer' : 'not-allowed' }}>
                 {analysisLoading ? 'Analyse...' : 'Analyser avec l’IA'}
               </button>
@@ -458,7 +458,7 @@ const setInterviewAnswers = (
           </div>
 
           {analysis && (
-            <div style={{ display: 'grid', gap: '10px', marginBottom: '16px', padding: '14px', border: '1px solid #c4b5fd', borderRadius: '8px', background: '#faf5ff' }}>
+            <div style={{ display: 'grid', gap: '10px', marginBottom: '16px', padding: '14px', border: '1px solid #c4b5fd', borderRadius: '8px', background: '#faf5ff', gridTemplateColumns: 'minmax(0, 1fr)', boxSizing: 'border-box' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
                 <h4 style={{ margin: 0, color: '#5b21b6' }}>Analyse assistée par IA</h4>
                 <span style={{ fontSize: '11px', color: '#6b7280' }}>Fournisseur : {analysis.provider === 'ollama' ? 'Ollama local' : 'DeepSeek'}</span>
@@ -492,10 +492,10 @@ const setInterviewAnswers = (
           )}
 
           {surveys.find(survey => survey.id === selectedSurveyId)?.survey_type === 'INTERVIEW' && (
-            <div style={{ display: 'grid', gap: '10px', marginBottom: '16px', padding: '12px', border: '1px solid #bfdbfe', borderRadius: '8px', background: '#eff6ff' }}>
+            <div style={{ display: 'grid', gap: '10px', marginBottom: '16px', padding: '12px', border: '1px solid #bfdbfe', borderRadius: '8px', background: '#eff6ff', gridTemplateColumns: 'minmax(0, 1fr)', boxSizing: 'border-box' }}>
               <h4 style={{ margin: 0 }}>Saisir les réponses d’un entretien</h4>
-              <input placeholder="Nom du participant (optionnel)" value={participantName} onChange={e => setParticipantName(e.target.value)} style={{ padding: '10px', border: '1px solid #d1d5db', borderRadius: '6px' }} />
-              <select value={transcriptionId} onChange={e => setTranscriptionId(e.target.value)} style={{ padding: '10px', border: '1px solid #d1d5db', borderRadius: '6px' }}>
+              <input placeholder="Nom du participant (optionnel)" value={participantName} onChange={e => setParticipantName(e.target.value)} style={{ width: '100%', boxSizing: 'border-box', padding: '10px', border: '1px solid #d1d5db', borderRadius: '6px' }} />
+              <select value={transcriptionId} onChange={e => setTranscriptionId(e.target.value)} style={{ width: '100%', boxSizing: 'border-box', padding: '10px', border: '1px solid #d1d5db', borderRadius: '6px' }}>
                 <option value="">Transcription associée à cet entretien</option>
                 {transcriptions.map(transcription => (
                   <option key={transcription.id} value={transcription.id}>{transcription.title}</option>
@@ -507,14 +507,14 @@ const setInterviewAnswers = (
                   {question.question_type === 'TEXT' ? (
                     <textarea rows={2} value={interviewAnswers[question.id] || ''} onChange={e => setInterviewAnswers(current => ({ ...current, [question.id]: e.target.value }))} style={{ width: '100%', boxSizing: 'border-box', padding: '8px', border: '1px solid #d1d5db', borderRadius: '6px' }} />
                   ) : question.question_type === 'MULTIPLE_CHOICE' ? (
-                    <select value={interviewAnswers[question.id] || ''} onChange={e => setInterviewAnswers(current => ({ ...current, [question.id]: e.target.value }))} style={{ width: '100%', padding: '8px', border: '1px solid #d1d5db', borderRadius: '6px' }}>
+                    <select value={interviewAnswers[question.id] || ''} onChange={e => setInterviewAnswers(current => ({ ...current, [question.id]: e.target.value }))} style={{ width: '100%', boxSizing: 'border-box', padding: '8px', border: '1px solid #d1d5db', borderRadius: '6px' }}>
                       <option value="">Choisir une réponse</option>
                       {question.options.map(option => (
                         <option key={option} value={option}>{option}</option>
                       ))}
                     </select>
                   ) : (
-                    <select value={interviewAnswers[question.id] || ''} onChange={e => setInterviewAnswers(current => ({ ...current, [question.id]: e.target.value }))} style={{ width: '100%', padding: '8px', border: '1px solid #d1d5db', borderRadius: '6px' }}>
+                    <select value={interviewAnswers[question.id] || ''} onChange={e => setInterviewAnswers(current => ({ ...current, [question.id]: e.target.value }))} style={{ width: '100%', boxSizing: 'border-box', padding: '8px', border: '1px solid #d1d5db', borderRadius: '6px' }}>
                       <option value="">Choisir une valeur</option>
                       {[1, 2, 3, 4, 5].map(value => <option key={value} value={String(value)}>{value}</option>)}
                     </select>
@@ -530,7 +530,7 @@ const setInterviewAnswers = (
           ) : responses.length === 0 ? (
             <p style={{ color: '#6b7280' }}>Aucune réponse pour ce sondage.</p>
           ) : (
-            <div style={{ display: 'grid', gap: '12px' }}>
+            <div style={{ display: 'grid', gap: '12px', gridTemplateColumns: 'minmax(0, 1fr)' }}>
               {responseQuestions.map(question => {
                 const values = responses
                   .map(response => String(response.answers[question.id] ?? '').trim())
@@ -539,22 +539,22 @@ const setInterviewAnswers = (
                 values.forEach(value => counts.set(value, (counts.get(value) || 0) + 1));
 
                 return (
-                  <section key={question.id} style={{ padding: '12px', borderRadius: '8px', background: '#f9fafb', border: '1px solid #e5e7eb' }}>
+                  <section key={question.id} style={{ padding: '12px', borderRadius: '8px', background: '#f9fafb', border: '1px solid #e5e7eb', boxSizing: 'border-box' }}>
                     <h4 style={{ margin: '0 0 8px', fontSize: '14px' }}>{question.text}</h4>
                     {question.question_type === 'TEXT' ? (
                       values.length ? (
-                        <ul style={{ margin: 0, paddingLeft: '20px', display: 'grid', gap: '4px', fontSize: '13px' }}>
+                        <ul style={{ margin: 0, paddingLeft: '20px', display: 'grid', gap: '4px', fontSize: '13px', overflowWrap: 'anywhere', gridTemplateColumns: 'minmax(0, 1fr)' }}>
                           {values.map((value, index) => <li key={`${question.id}-${index}`}>{value}</li>)}
                         </ul>
                       ) : <p style={{ margin: 0, color: '#6b7280', fontSize: '12px' }}>Aucune réponse textuelle.</p>
                     ) : (
-                      <div style={{ display: 'grid', gap: '6px' }}>
+                      <div style={{ display: 'grid', gap: '6px', gridTemplateColumns: 'minmax(0, 1fr)' }}>
                         {Array.from(counts.entries()).sort((a, b) => b[1] - a[1]).map(([value, count]) => {
                           const percentage = values.length ? Math.round(count / values.length * 100) : 0;
                           return (
                             <div key={value}>
-                              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', marginBottom: '3px' }}>
-                                <span>{value}</span><strong>{count} ({percentage}%)</strong>
+                              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', marginBottom: '3px', gap: '8px', flexWrap: 'wrap' }}>
+                                <span style={{ overflowWrap: 'anywhere', minWidth: 0 }}>{value}</span><strong>{count} ({percentage}%)</strong>
                               </div>
                               <div style={{ height: '8px', borderRadius: '4px', background: '#e5e7eb', overflow: 'hidden' }}>
                                 <div style={{ width: `${percentage}%`, height: '100%', background: '#2563eb' }} />
