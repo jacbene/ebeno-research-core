@@ -12,6 +12,7 @@ import {
   retryTranscription,
   getTranscriptionProgress,
   attachTranscriptionToProject,
+  updateInterviewMeta,
 } from '../controllers/transcriptionController';
 import { authenticate } from '../middleware/auth';
 
@@ -31,6 +32,7 @@ router.patch('/:id/restore', authenticate, restoreTranscription);
 router.delete('/:id/permanent', authenticate, permanentlyDeleteTranscription);
 router.get('/:id/progress', authenticate, getTranscriptionProgress);
 router.patch('/:id/attach-to-project', authenticate, attachTranscriptionToProject);
+router.patch('/:id/interview-meta', authenticate, updateInterviewMeta);
 
 // Routes génériques (en dernier)
 router.get('/:id', authenticate, getTranscription);

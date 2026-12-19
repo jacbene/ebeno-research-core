@@ -255,7 +255,7 @@ export const getUserTranscriptions = async (req: Request, res: Response) => {
     const userId = (req as any).user?.id;
     if (!userId) return res.status(401).json({ success: false, message: 'Non authentifié' });
 
-    const { projectId, type, status, from, to, page = 1, limit = 10 } = req.query;
+    const { projectId, type, status, from, to, isInterview, page = 1, limit = 10 } = req.query;
     const skip = (Number(page) - 1) * Number(limit);
 
     let fromDate: string | undefined;
@@ -287,6 +287,8 @@ export const getUserTranscriptions = async (req: Request, res: Response) => {
 
     if (type) baseQuery = baseQuery.where({ type });
     if (status) baseQuery = baseQuery.where({ status });
+    if (isInterview === 'true') baseQuery = baseQuery.where({ is_interview: true });
+    if (isInterview === 'false') baseQuery = baseQuery.where({ is_interview: false });
     if (fromDate) baseQuery = baseQuery.where('createdAt', '>=', fromDate);
     if (toDate) baseQuery = baseQuery.where('createdAt', '<=', toDate);
 
@@ -645,6 +647,61 @@ export const getTranscriptionProgress = async (req: Request, res: Response) => {
     });
   } catch (error: any) {
     console.error('Erreur getTranscriptionProgress:', error);
+    return res.status(500).json({ success: false, message: 'Erreur serveur', error: error.message });
+  }
+};
+
+
+// ---------- Mettre a jour les metadonnees d'entretien ----------
+export const updateInterviewMeta = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const userId = (req as any).user?.id;
+    if (!userId) return res.status(401).json({ success: false, message: 'Non authentifie' });
+
+    const transcription = await db('transcriptions').where({ id }).first();
+    if (!transcription) {
+      return res.status(404).json({ success: false, message: 'Transcription non trouvee' });
+    }
+
+    const allowed = await canAccessTranscription(transcription, userId);
+    if (!allowed) {
+      return res.status(403).json({ success: false, message: 'Acces non autorise' });
+    }
+
+    const {
+      is_interview,
+      participant_name,
+      interview_date,
+      interview_duration,
+      interview_location,
+    } = req.body;
+
+    const patch: Record<string, any> = {};
+
+    if (typeof is_interview === 'boolean') patch.is_interview = is_interview;
+    if (participant_name === null || typeof participant_name === 'string') {
+      patch.participant_name = participant_name;
+    }
+    if (interview_date === null || typeof interview_date === 'string') {
+      patch.interview_date = interview_date;
+    }
+    if (interview_duration === null || typeof interview_duration === 'number') {
+      patch.interview_duration = interview_duration;
+    }
+    if (interview_location === null || typeof interview_location === 'string') {
+      patch.interview_location = interview_location;
+    }
+
+    if (Object.keys(patch).length === 0) {
+      return res.status(400).json({ success: false, message: 'Aucun champ a mettre a jour' });
+    }
+
+    await db('transcriptions').where({ id }).update(patch);
+    const updated = await db('transcriptions').where({ id }).first();
+    return res.status(200).json({ success: true, data: updated });
+  } catch (error: any) {
+    console.error('Erreur updateInterviewMeta:', error);
     return res.status(500).json({ success: false, message: 'Erreur serveur', error: error.message });
   }
 };
