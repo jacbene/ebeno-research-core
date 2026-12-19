@@ -350,9 +350,9 @@ const setInterviewAnswers = (
   };
 
   return (
-    <div style={{ display: 'grid', gap: '16px' }}>
+    <div style={{ display: 'grid', gap: '16px', gridTemplateColumns: 'minmax(0, 1fr)' }}>
       {error && <div style={{ color: '#b91c1c', fontSize: '13px' }}>{error}</div>}
-      <form onSubmit={createSurvey} style={{ display: 'grid', gap: '10px', padding: '16px', border: '1px solid #e5e7eb', borderRadius: '8px', background: '#f9fafb' }}>
+      <form onSubmit={createSurvey} style={{ display: 'grid', gap: '10px', padding: '16px', border: '1px solid #e5e7eb', borderRadius: '8px', background: '#f9fafb', gridTemplateColumns: 'minmax(0, 1fr)', boxSizing: 'border-box', maxWidth: '100%', minWidth: 0 }}>
         <h3 style={{ margin: 0 }}>Créer un sondage</h3>
         <input required placeholder="Titre *" value={title} onChange={e => setTitle(e.target.value)} style={{ padding: '10px', border: '1px solid #d1d5db', borderRadius: '6px' }} />
         <textarea placeholder="Description" value={description} onChange={e => setDescription(e.target.value)} rows={2} style={{ padding: '10px', border: '1px solid #d1d5db', borderRadius: '6px' }} />
@@ -365,7 +365,7 @@ const setInterviewAnswers = (
           <option value="INTERVIEW">Entretien oral</option>
         </select>
         {surveyType === 'INTERVIEW' && (
-          <div style={{ display: 'grid', gap: '8px', padding: '10px', border: '1px solid #bfdbfe', borderRadius: '6px', background: '#eff6ff' }}>
+          <div style={{ display: 'grid', gap: '8px', padding: '10px', border: '1px solid #bfdbfe', borderRadius: '6px', background: '#eff6ff', gridTemplateColumns: 'minmax(0, 1fr)', boxSizing: 'border-box' }}>
             <select required value={transcriptionId} onChange={e => setTranscriptionId(e.target.value)} style={{ padding: '10px', border: '1px solid #d1d5db', borderRadius: '6px' }}>
               <option value="">Sélectionner une transcription d’entretien *</option>
               {transcriptions.map(transcription => (
@@ -379,8 +379,8 @@ const setInterviewAnswers = (
         )}
 
         {questions.map((question, index) => (
-          <div key={index} style={{ display: 'grid', gap: '8px', padding: '12px', border: '1px solid #e5e7eb', borderRadius: '8px', background: 'white' }}>
-            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          <div key={index} style={{ display: 'grid', gap: '8px', padding: '12px', border: '1px solid #e5e7eb', borderRadius: '8px', background: 'white', gridTemplateColumns: 'minmax(0, 1fr)', boxSizing: 'border-box' }}>
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', minWidth: 0 }}>
               <input placeholder={`Question ${index + 1}`} value={question.text} onChange={e => updateQuestion(index, { text: e.target.value })} style={{ flex: 1, minWidth: '220px', padding: '10px', border: '1px solid #d1d5db', borderRadius: '6px' }} />
               <select value={question.type} onChange={e => updateQuestion(index, { type: e.target.value as SurveyQuestion['type'], options: e.target.value === 'MULTIPLE_CHOICE' ? (question.options.length ? question.options : ['Option 1', 'Option 2']) : [] })} style={{ padding: '10px', border: '1px solid #d1d5db', borderRadius: '6px' }}>
                 <option value="TEXT">Texte</option>
@@ -412,15 +412,24 @@ const setInterviewAnswers = (
         {loading ? <p>Chargement...</p> : surveys.length === 0 ? <p style={{ color: '#6b7280' }}>Aucun sondage créé.</p> : (
           <div style={{ display: 'grid', gap: '8px' }}>
             {surveys.map(survey => (
-              <article key={survey.id} style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', padding: '12px', border: '1px solid #e5e7eb', borderRadius: '8px' }}>
+              <article key={survey.id} style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', padding: '12px', border: '1px solid #e5e7eb', borderRadius: '8px', flexWrap: 'wrap' }}>
                 <div>
                   <strong>{survey.title}</strong>
                   <div style={{ fontSize: '12px', color: '#6b7280', marginTop: '4px' }}>
                     {survey.status === 'ACTIVE' ? 'Publié' : 'Brouillon'} · {survey.questions?.length || 0} question(s) · {survey.responsesCount || 0} réponse(s)
                   </div>
-                  {survey.status === 'ACTIVE' && <code style={{ fontSize: '11px' }}>{window.location.origin}/survey/{survey.share_link}</code>}
+                  {survey.status === 'ACTIVE' && (
+                    <a
+                      href={`${window.location.origin}/survey/${survey.share_link}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ display: 'inline-block', marginTop: '6px', fontSize: '12px', fontWeight: 500, color: '#2563eb', textDecoration: 'none', border: '1px solid #2563eb', borderRadius: '6px', padding: '4px 10px', background: 'white' }}
+                    >
+                      Ouvrir
+                    </a>
+                  )}
                 </div>
-                <div style={{ display: 'flex', gap: '6px', alignItems: 'start' }}>
+                <div style={{ display: 'flex', gap: '6px', alignItems: 'start', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
                   <button type="button" onClick={() => exportPdf(survey)} style={{ border: '1px solid #d1d5db', borderRadius: '6px', background: 'white', padding: '6px 8px', cursor: 'pointer' }}>PDF</button>
                   <button type="button" onClick={() => printSurvey(survey)} style={{ border: '1px solid #d1d5db', borderRadius: '6px', background: 'white', padding: '6px 8px', cursor: 'pointer' }}>Imprimer</button>
                   <button type="button" onClick={() => openResponses(survey.id)} style={{ border: '1px solid #d1d5db', borderRadius: '6px', background: 'white', padding: '6px 8px', cursor: 'pointer' }}>

@@ -68,12 +68,13 @@ const TemporalEvolutionChart: React.FC<TemporalEvolutionChartProps> = ({
     return point;
   });
 
-  const handleLegendClick = (payload: { dataKey: string }) => {
-    if (payload.dataKey) {
+  const handleLegendClick = (payload: { dataKey?: unknown }) => {
+    const key = typeof payload.dataKey === 'string' ? payload.dataKey : null;
+    if (key) {
       setHiddenSeries(prev =>
-        prev.includes(payload.dataKey as string)
-          ? prev.filter(name => name !== payload.dataKey)
-          : [...prev, payload.dataKey as string]
+        prev.includes(key)
+          ? prev.filter(name => name !== key)
+          : [...prev, key]
       );
     }
   };
