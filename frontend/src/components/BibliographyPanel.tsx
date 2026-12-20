@@ -285,7 +285,7 @@ export const BibliographyPanel: React.FC<Props> = ({ projectId }) => {
               {orcidProfile.works.length > 0 && <div>{orcidProfile.works.length} titre(s) de travaux publics affichés.</div>}
             </div>
           )}
-          <p style={{ margin: 0, fontSize: '11px', color: '#6b7280' }}>Google Scholar est une interface publique susceptible d’être limitée ou bloquée. ORCID utilise le profil public officiel.</p>
+          <p style={{ margin: 0, fontSize: '11px', color: '#6b7280' }}>Recherche académique via Semantic Scholar (fallback OpenAlex). Vérifiez les références avant import. ORCID utilise le profil public officiel.</p>
         </div>
       </section>
 
