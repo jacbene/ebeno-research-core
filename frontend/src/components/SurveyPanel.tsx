@@ -127,7 +127,7 @@ const [responses, setResponses] = useState<SurveyResponseData[]>([]);
 const [responsesLoading, setResponsesLoading] = useState(false);
 const [transcriptions, setTranscriptions] = useState<Array<{ id: string; title: string; transcriptText?: string; status: string }>>([]);
 
-// ✅ NOUVEAU : draft pour la réponse à un entretien (activé si un sondage est sélectionné)
+// ✅ NOUVEAU : draft pour la réponse à un sondage oral (activé si un sondage est sélectionné)
 const interviewDraft = useDraft<InterviewResponseDraft>(
   selectedSurveyId ? `interview-response-${selectedSurveyId}` : null,
   INITIAL_INTERVIEW_RESPONSE,
@@ -282,7 +282,7 @@ const setInterviewAnswers = (
       y += descriptionLines.length * 5 + 4;
     }
     if (survey.survey_type === 'INTERVIEW') {
-      doc.text('Mode : entretien oral', 20, y);
+      doc.text('Mode : sondage oral', 20, y);
       y += 8;
     }
 
@@ -345,7 +345,7 @@ const setInterviewAnswers = (
       interviewDraft.clearDraft();
       await openResponses(surveyId);
     } catch (err: any) {
-      setError(err.response?.data?.error || 'Impossible d’enregistrer l’entretien.');
+      setError(err.response?.data?.error || 'Impossible d’enregistrer les réponses.');
     }
   };
 
@@ -362,12 +362,12 @@ const setInterviewAnswers = (
         </select>
         <select value={surveyType} onChange={e => setSurveyType(e.target.value as 'QUESTIONNAIRE' | 'INTERVIEW')} style={{ padding: '10px', border: '1px solid #d1d5db', borderRadius: '6px' }}>
           <option value="QUESTIONNAIRE">Questionnaire</option>
-          <option value="INTERVIEW">Entretien oral</option>
+          <option value="INTERVIEW">Sondage oral</option>
         </select>
         {surveyType === 'INTERVIEW' && (
           <div style={{ display: 'grid', gap: '8px', padding: '10px', border: '1px solid #bfdbfe', borderRadius: '6px', background: '#eff6ff', gridTemplateColumns: 'minmax(0, 1fr)', boxSizing: 'border-box' }}>
             <select required value={transcriptionId} onChange={e => setTranscriptionId(e.target.value)} style={{ padding: '10px', border: '1px solid #d1d5db', borderRadius: '6px' }}>
-              <option value="">Sélectionner une transcription d’entretien *</option>
+              <option value="">Sélectionner la transcription associée *</option>
               {transcriptions.map(transcription => (
                 <option key={transcription.id} value={transcription.id}>
                   {transcription.title} — {transcription.status}
@@ -493,10 +493,10 @@ const setInterviewAnswers = (
 
           {surveys.find(survey => survey.id === selectedSurveyId)?.survey_type === 'INTERVIEW' && (
             <div style={{ display: 'grid', gap: '10px', marginBottom: '16px', padding: '12px', border: '1px solid #bfdbfe', borderRadius: '8px', background: '#eff6ff', gridTemplateColumns: 'minmax(0, 1fr)', boxSizing: 'border-box' }}>
-              <h4 style={{ margin: 0 }}>Saisir les réponses d’un entretien</h4>
+              <h4 style={{ margin: 0 }}>Saisir les réponses du sondage oral</h4>
               <input placeholder="Nom du participant (optionnel)" value={participantName} onChange={e => setParticipantName(e.target.value)} style={{ width: '100%', boxSizing: 'border-box', padding: '10px', border: '1px solid #d1d5db', borderRadius: '6px' }} />
               <select value={transcriptionId} onChange={e => setTranscriptionId(e.target.value)} style={{ width: '100%', boxSizing: 'border-box', padding: '10px', border: '1px solid #d1d5db', borderRadius: '6px' }}>
-                <option value="">Transcription associée à cet entretien</option>
+                <option value="">Transcription associée à ce sondage</option>
                 {transcriptions.map(transcription => (
                   <option key={transcription.id} value={transcription.id}>{transcription.title}</option>
                 ))}
@@ -521,7 +521,7 @@ const setInterviewAnswers = (
                   )}
                 </div>
               ))}
-              <button type="button" onClick={() => submitInterviewResponse(selectedSurveyId)} disabled={!transcriptionId && !surveys.find(survey => survey.id === selectedSurveyId)?.interview_transcription_id} style={{ justifySelf: 'start', padding: '8px 12px', border: 'none', borderRadius: '6px', background: '#2563eb', color: 'white', cursor: 'pointer' }}>Enregistrer l’entretien</button>
+              <button type="button" onClick={() => submitInterviewResponse(selectedSurveyId)} disabled={!transcriptionId && !surveys.find(survey => survey.id === selectedSurveyId)?.interview_transcription_id} style={{ justifySelf: 'start', padding: '8px 12px', border: 'none', borderRadius: '6px', background: '#2563eb', color: 'white', cursor: 'pointer' }}>Enregistrer les réponses</button>
             </div>
           )}
 
