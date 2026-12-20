@@ -40,7 +40,7 @@ export const listFieldNotes = async (req: Request, res: Response) => {
 export const createFieldNote = async (req: Request, res: Response) => {
   try {
     const userId = (req as any).user?.id;
-    const { projectId, title, content, type, location, deviceId } = req.body;
+    const { projectId, title, content, type, location, deviceId, source_type, source_reference_id } = req.body;
     if (!projectId) return res.status(400).json({ error: 'Projet requis' });
     if (!await canAccessProject(projectId, userId)) return res.status(403).json({ error: 'Accès non autorisé' });
     if (!String(title || '').trim() || !String(content || '').trim()) {
@@ -57,6 +57,8 @@ export const createFieldNote = async (req: Request, res: Response) => {
       project_id: projectId,
       user_id: userId,
       device_id: String(deviceId || '').trim() || null,
+      source_type: source_type === 'INTERVIEW' ? 'INTERVIEW' : null,
+      source_reference_id: source_type === 'INTERVIEW' && source_reference_id ? String(source_reference_id) : null,
       is_synced: true,
       sync_version: 1,
     };
@@ -104,6 +106,12 @@ export const updateFieldNote = async (req: Request, res: Response) => {
       updates.location = req.body.location?.lat !== undefined && req.body.location?.lng !== undefined
         ? JSON.stringify(req.body.location)
         : null;
+    }
+    if (req.body.source_type !== undefined) {
+      updates.source_type = req.body.source_type === 'INTERVIEW' ? 'INTERVIEW' : null;
+    }
+    if (req.body.source_reference_id !== undefined) {
+      updates.source_reference_id = req.body.source_reference_id ? String(req.body.source_reference_id) : null;
     }
 
     await db('field_notes').where({ id: note.id }).update(updates);
