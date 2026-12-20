@@ -40,6 +40,7 @@ import { CooccurrencePanel } from '../components/CooccurrencePanel';
 import { ThematicAnalysisPanel } from '../components/ThematicAnalysisPanel';
 import { BibliographyPanel } from '../components/BibliographyPanel';
 import { SurveyPanel } from '../components/SurveyPanel';
+import InterviewPanel from '../components/InterviewPanel';
 import FieldDataPage from './FieldDataPage';
 import { PeerReviewPanel } from '../components/PeerReviewPanel';
 import { WritingAssistantPanel } from '../components/WritingAssistantPanel';
@@ -222,7 +223,7 @@ const ProjectDetail: React.FC = () => {
   const [trashedTranscriptions, setTrashedTranscriptions] = useState<ContentItem[]>([]);
   const [textDocuments, setTextDocuments] = useState<ContentItem[]>([]);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<'audio' | 'transcriptions' | 'memos' | 'analysis' | 'bibliography' | 'surveys' | 'peer-review' | 'writing' | 'members' | 'documents' | 'activity' | 'trash' | 'presence' | 'field-data'>('audio');
+  const [activeTab, setActiveTab] = useState<'audio' | 'transcriptions' | 'interviews' | 'memos' | 'analysis' | 'bibliography' | 'surveys' | 'peer-review' | 'writing' | 'members' | 'documents' | 'activity' | 'trash' | 'presence' | 'field-data'>('audio');
   const [analysisData, setAnalysisData] = useState<any>(null);
   const [analysisLoading, setAnalysisLoading] = useState(false);
   const [sortBy, setSortBy] = useState<'name' | 'date' | 'size' | 'type'>('date');
@@ -782,6 +783,7 @@ const handleExportRefiQda = async () => {
   const tabs = [
     { key: 'audio', label: t('projectDetail.tabs.audio', { count: transcriptions.length }) },
     { key: 'transcriptions', label: `🎙️ Transcriptions IA (${transcriptions.filter(t => t.status === 'COMPLETED' && t.transcriptText).length})` },
+    { key: 'interviews', label: `🎤 Entretiens (${transcriptions.filter(t => (t as any).is_interview).length})` },
     { key: 'memos', label: t('projectDetail.tabs.memos', { count: memos.length }) },
     { key: 'analysis', label: t('projectDetail.tabs.analysis') },
     { key: 'bibliography', label: '📚 Bibliographie' },
@@ -1282,6 +1284,25 @@ const handleExportRefiQda = async () => {
                 )}
               </div>
             )}
+          </Card>
+        )}
+
+        {activeTab === 'interviews' && (
+          <Card title="🎤 Entretiens">
+            <InterviewPanel
+              transcriptions={transcriptions}
+              onRefresh={fetchProjectData}
+              onOpenTranscription={(t) => {
+                setSelectedDocument({
+                  id: t.id,
+                  name: t.title,
+                  type: 'transcription',
+                  raw: { ...t, _originalId: t.id },
+                  transcriptText: t.transcriptText,
+                });
+                setActiveTab('transcriptions');
+              }}
+            />
           </Card>
         )}
 
