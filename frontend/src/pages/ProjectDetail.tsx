@@ -507,7 +507,17 @@ const [codeRefresh, setCodeRefresh] = useState(0);
     }
   };
 
-  const restoreItem = async (item: any, kind: 'file' | 'transcription') => {
+  const markAsInterview = async (id: string) => {
+  try {
+    await api.patch(`/transcriptions/${id}/interview-meta`, { is_interview: true });
+    await fetchProjectData();
+  } catch (error: any) {
+    console.error('Erreur markAsInterview:', error);
+    toast.addToast({ type: 'error', title: t('common.error'), message: error.response?.data?.message || 'Erreur' });
+  }
+};
+
+const restoreItem = async (item: any, kind: 'file' | 'transcription') => {
     const name = item.fileName || item.title;
     if (!confirm(t('projectDetail.trash.restoreConfirm', { name }))) return;
     setDeletingId(item.id);
@@ -1234,6 +1244,37 @@ const handleExportRefiQda = async () => {
                             }}>
                               ✅ Terminé
                             </span>
+                            {!(trans as any).is_interview ? (
+                              <button
+                                type="button"
+                                onClick={(e) => { e.stopPropagation(); markAsInterview(trans.id); }}
+                                style={{
+                                  padding: '2px 8px',
+                                  borderRadius: '10px',
+                                  fontSize: '10px',
+                                  fontWeight: 'bold',
+                                  border: '1px solid #2563EB',
+                                  background: 'white',
+                                  color: '#2563EB',
+                                  cursor: 'pointer',
+                                }}
+                              >
+                                🎤 Marquer entretien
+                              </button>
+                            ) : (
+                              <span
+                                style={{
+                                  padding: '2px 8px',
+                                  borderRadius: '10px',
+                                  fontSize: '10px',
+                                  fontWeight: 'bold',
+                                  backgroundColor: '#2563EB20',
+                                  color: '#2563EB',
+                                }}
+                              >
+                                🎤 Entretien
+                              </span>
+                            )}
                           </div>
                           <span style={{ fontSize: '12px', color: colors.gray[500] }}>
                             📅 {formatDate(trans.createdAt)}
