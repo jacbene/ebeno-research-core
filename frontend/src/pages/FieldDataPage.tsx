@@ -609,6 +609,15 @@ export const FieldDataPage: React.FC<FieldDataPageProps> = ({ projectId: propPro
                         <Typography variant="caption" color="textSecondary">
                           {new Date(note.createdAt).toLocaleDateString()}
                         </Typography>
+                        {(note as any).source_type === 'INTERVIEW' && (
+                          <Box sx={{ mt: 0.5 }}>
+                            <Chip
+                              label="🎤 Entretien lié"
+                              size="small"
+                              sx={{ bgcolor: '#2563EB20', color: '#2563EB', fontWeight: 'bold' }}
+                            />
+                          </Box>
+                        )}
                       </Box>
                     </Box>
 
@@ -704,7 +713,7 @@ export const FieldDataPage: React.FC<FieldDataPageProps> = ({ projectId: propPro
         onCreate={handleCreateFieldNote}
       />
       <ViewFieldNoteModal open={!!viewingNote} note={viewingNote} onClose={() => setViewingNote(null)} onEdit={() => { setEditingNote(viewingNote); setViewingNote(null); }} />
-      <EditFieldNoteDialog open={!!editingNote} note={editingNote} onClose={() => setEditingNote(null)} onSaved={() => { setEditingNote(null); loadFieldNotes(); }} />
+      <EditFieldNoteDialog open={!!editingNote} note={editingNote} projectId={projectId} onClose={() => setEditingNote(null)} onSaved={() => { setEditingNote(null); loadFieldNotes(); }} />
 
       {/* Snackbar */}
       <Snackbar
