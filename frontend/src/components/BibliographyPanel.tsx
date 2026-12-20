@@ -48,7 +48,7 @@ export const BibliographyPanel: React.FC<Props> = ({ projectId }) => {
   const [zoteroLibraryType, setZoteroLibraryType] = useState<'user' | 'group'>('user');
   const [zoteroLoading, setZoteroLoading] = useState(false);
   const [scholarQuery, setScholarQuery] = useState('');
-  const [scholarResults, setScholarResults] = useState<Array<{ title: string; authors: string[]; year?: number; url?: string; snippet?: string }>>([]);
+  const [scholarResults, setScholarResults] = useState<Array<{ title: string; authors: string[]; year?: number; url?: string; snippet?: string; scholarId?: string; doi?: string | null; journal?: string | null }>>([]);
   const [scholarLoading, setScholarLoading] = useState(false);
   const [orcidId, setOrcidId] = useState('');
   const [orcidProfile, setOrcidProfile] = useState<{ orcidId: string; name?: string; works: string[] } | null>(null);
@@ -186,7 +186,7 @@ export const BibliographyPanel: React.FC<Props> = ({ projectId }) => {
       });
       setScholarResults(res.data.data || []);
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Recherche Google Scholar impossible.');
+      setError(err.response?.data?.message || 'Recherche académique impossible.');
     } finally {
       setScholarLoading(false);
     }
@@ -256,11 +256,11 @@ export const BibliographyPanel: React.FC<Props> = ({ projectId }) => {
       </form>
 
       <section style={{ padding: '16px', border: '1px solid #e5e7eb', borderRadius: '8px', background: 'white' }}>
-        <h3 style={{ margin: '0 0 8px' }}>Google Scholar / ORCID</h3>
+        <h3 style={{ margin: '0 0 8px' }}>Recherche académique / ORCID</h3>
         <div style={{ display: 'grid', gap: '10px' }}>
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-            <input placeholder="Recherche Google Scholar" value={scholarQuery} onChange={e => setScholarQuery(e.target.value)} style={{ flex: 1, minWidth: '220px', padding: '10px', border: '1px solid #d1d5db', borderRadius: '6px' }} />
-            <button type="button" onClick={searchScholar} disabled={scholarLoading || !scholarQuery.trim()} style={{ padding: '10px 12px', border: 'none', borderRadius: '6px', background: '#4285f4', color: 'white', cursor: scholarLoading ? 'wait' : 'pointer' }}>{scholarLoading ? 'Recherche...' : 'Rechercher'}</button>
+            <input placeholder="Recherche académique (Semantic Scholar)" value={scholarQuery} onChange={e => setScholarQuery(e.target.value)} style={{ flex: 1, minWidth: '220px', padding: '10px', border: '1px solid #d1d5db', borderRadius: '6px' }} />
+            <button type="button" onClick={searchScholar} disabled={scholarLoading || !scholarQuery.trim()} style={{ padding: '10px 12px', border: 'none', borderRadius: '6px', background: '#2563eb', color: 'white', cursor: scholarLoading ? 'wait' : 'pointer' }}>{scholarLoading ? 'Recherche...' : 'Rechercher'}</button>
           </div>
           {scholarResults.length > 0 && (
             <div style={{ display: 'grid', gap: '6px' }}>

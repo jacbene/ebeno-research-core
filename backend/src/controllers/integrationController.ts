@@ -37,53 +37,58 @@ class IntegrationController {
       const maxResults = Math.min(Math.max(Number(req.body.maxResults || 10), 1), 20);
       if (!query) return res.status(400).json({ success: false, message: 'Requête requise' });
 
-      const params = new URLSearchParams({
-        q: query,
-        hl: 'fr',
-        as_sdt: '0,5',
-      });
-      const response = await fetch(`https://scholar.google.com/scholar?${params.toString()}`, {
-        headers: {
-          'User-Agent': 'Mozilla/5.0 (compatible; Ebeno Research Platform-Research-Platform/2.5)',
-          Accept: 'text/html',
-        },
-      });
+      // 1. Semantic Scholar (API publique, sans clé)
+      const ssUrl = `https://api.semanticscholar.org/graph/v1/paper/search?query=${encodeURIComponent(query)}&limit=${maxResults}&fields=title,authors,year,externalIds,abstract,url,venue`;
+      let response = await fetch(ssUrl, { headers: { Accept: 'application/json' } });
+
       if (!response.ok) {
-        throw new Error(`Google Scholar HTTP ${response.status}`);
-      }
-      const html = await response.text();
-      const results: any[] = [];
-      const blocks = html.match(/<div class="gs_r gs_or gs_scl">[\s\S]*?<div class="gs_fl[^"]*">[\s\S]*?<\/div>\s*<\/div>/gi) || [];
-      for (const block of blocks.slice(0, maxResults)) {
-        const titleMatch = block.match(/<h3 class="gs_rt[^"]*">[\s\S]*?<a[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/i);
-        const authorsMatch = block.match(/<div class="gs_a">([\s\S]*?)<\/div>/i);
-        const snippetMatch = block.match(/<div class="gs_rs">([\s\S]*?)<\/div>/i);
-        const yearMatch = (authorsMatch?.[1] || '').match(/\b(18|19|20|21)\d{2}\b/);
-        const stripTags = (value: string) => value.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
-        if (!titleMatch) continue;
-        const title = stripTags(titleMatch[2]);
-        const url = titleMatch[1].replace(/&amp;/g, '&');
-        const authorsText = authorsMatch ? stripTags(authorsMatch[1]) : '';
-        results.push({
-          title,
-          url,
-          authors: authorsText ? authorsText.split(' - ')[0].split(',').map((value: string) => value.trim()).filter(Boolean) : [],
-          year: yearMatch ? Number(yearMatch[0]) : null,
-          snippet: snippetMatch ? stripTags(snippetMatch[1]) : '',
+        // 2. Fallback OpenAlex (API publique, sans clé)
+        const oaUrl = `https://api.openalex.org/works?search=${encodeURIComponent(query)}&per-page=${maxResults}`;
+        const fallbackRes = await fetch(oaUrl, { headers: { Accept: 'application/json' } });
+        if (!fallbackRes.ok) {
+          throw new Error(`Semantic Scholar HTTP ${response.status}, OpenAlex HTTP ${fallbackRes.status}`);
+        }
+        const fallbackData: any = await fallbackRes.json();
+        const results = (fallbackData.results || []).map((work: any) => ({
+          title: work.title,
+          authors: (work.authorships || []).map((a: any) => a.author?.display_name).filter(Boolean),
+          year: work.publication_year || null,
+          url: work.doi ? `https://doi.org/${work.doi}` : work.id,
+          snippet: '',
+          scholarId: work.id,
+          doi: work.doi ? work.doi.replace('https://doi.org/', '') : null,
+          journal: work.primary_location?.source?.display_name || null,
+        }));
+        return res.status(200).json({
+          success: true,
+          data: results,
+          warning: 'Résultats via OpenAlex (fallback). Vérifiez les références avant import.',
         });
       }
+
+      const data: any = await response.json();
+      const results = (data.data || []).map((paper: any) => ({
+        title: paper.title,
+        authors: (paper.authors || []).map((a: any) => a.name).filter(Boolean),
+        year: paper.year || null,
+        url: paper.url || (paper.externalIds?.DOI ? `https://doi.org/${paper.externalIds.DOI}` : undefined),
+        snippet: paper.abstract || '',
+        scholarId: paper.paperId,
+        doi: paper.externalIds?.DOI || null,
+        journal: paper.venue || null,
+      }));
 
       return res.status(200).json({
         success: true,
         data: results,
-        warning: 'Résultats issus de la page publique Google Scholar. Vérifiez les références avant import.',
+        warning: 'Résultats via Semantic Scholar. Vérifiez les références avant import.',
       });
     } catch (error: any) {
-      console.error('Google Scholar search error:', error);
+      console.error('Academic search error:', error);
       return res.status(500).json({
         success: false,
-        message: 'Erreur lors de la recherche Google Scholar',
-        error: error.message
+        message: 'Erreur lors de la recherche académique (services externes indisponibles)',
+        error: error.message,
       });
     }
   }
@@ -124,7 +129,7 @@ class IntegrationController {
           issue: null,
           pages: null,
           abstract: reference.snippet || null,
-          doi: null,
+          doi: reference.doi || null,
           isbn: null,
           url: reference.url || null,
           citation_key: reference.scholarId || null,
