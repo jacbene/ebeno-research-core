@@ -463,7 +463,6 @@ export const syncZotero = async (req: Request, res: Response) => {
     const url = new URL(`https://api.zotero.org/${libraryType}s/${encodeURIComponent(libraryId)}/items`);
     url.searchParams.set('format', 'json');
     url.searchParams.set('limit', '100');
-    url.searchParams.set('include', 'data');
 
     const response = await fetch(url, {
       headers: {
@@ -486,12 +485,15 @@ export const syncZotero = async (req: Request, res: Response) => {
     );
 
     const rows: any[] = [];
+    let skippedNotes = 0, skippedAttachments = 0, skippedNoTitle = 0, skippedDuplicates = 0;
     for (const item of items) {
       const data = item.data || item;
-      if (!data.title || ['note', 'attachment'].includes(data.itemType)) continue;
+      if (data.itemType === 'note') { skippedNotes++; continue; }
+      if (data.itemType === 'attachment') { skippedAttachments++; continue; }
+      if (!data.title) { skippedNoTitle++; continue; }
       const title = String(data.title).trim();
       const doi = String(data.DOI || '').trim();
-      if (existingTitles.has(title.toLowerCase()) || (doi && existingDois.has(doi.toLowerCase()))) continue;
+      if (existingTitles.has(title.toLowerCase()) || (doi && existingDois.has(doi.toLowerCase()))) { skippedDuplicates++; continue; }
 
       const creators = Array.isArray(data.creators)
         ? data.creators
@@ -534,7 +536,9 @@ export const syncZotero = async (req: Request, res: Response) => {
     }
 
     if (rows.length) await db('project_references').insert(rows);
-    res.json({ success: true, imported: rows.length, total_seen: items.length });
+    const skipped = { notes: skippedNotes, attachments: skippedAttachments, no_title: skippedNoTitle, duplicates: skippedDuplicates };
+    console.log('[Zotero sync]', { projectId, total_seen: items.length, imported: rows.length, skipped });
+    res.json({ success: true, imported: rows.length, total_seen: items.length, skipped });
   } catch (error: any) {
     console.error('Erreur synchronisation Zotero:', error);
     res.status(502).json({ error: error.message || 'Synchronisation Zotero impossible.' });
