@@ -18,6 +18,7 @@ Ce guide vous accompagne pas à pas dans l'utilisation d'Ebeno : créer un proje
 8. [Exports](#8-exports)
 9. [Travail sur mobile](#9-travail-sur-mobile)
 10. [Paramètres du compte](#10-paramètres-du-compte)
+11. [Outils de collecte et de recherche](#11-outils-de-collecte-et-de-recherche)
 
 ---
 
@@ -393,6 +394,121 @@ Voir [MOBILE_GUIDE.md](../MOBILE_GUIDE.md) pour plus de détails.
 3. Suppression définitive : toutes vos données sont effacées (documents, codes, projets)
 
 > ⚠️ **Action irréversible** après le délai de grâce. Exportez vos données avant.
+
+---
+
+## 11. Outils de collecte et de recherche
+
+Cette section couvre les modules complémentaires de collecte et de gestion documentaire : sondages, entretiens, notes de terrain et bibliographie.
+
+### 11.1 Sondages
+
+L'onglet **📝 Sondages** vous permet de créer deux types d'instruments :
+
+| Type | Usage | Distribution |
+|------|-------|--------------|
+| **Questionnaire** | Questions fermées / échelles, N répondants | Lien public (`ebenoresearch.com/survey/...`) |
+| **Sondage oral** | Questions posées oralement, réponses saisies manuellement depuis une transcription | Interne, lié à une transcription |
+
+**Créer un sondage** :
+1. Dans un projet → onglet **📝 Sondages**
+2. **Créer un sondage** → titre, description, statut (Publié / Brouillon)
+3. Choisir le type : **Questionnaire** ou **Sondage oral**
+4. Ajouter des questions (Texte, Choix multiples, Échelle 1-5)
+5. **Créer le sondage**
+
+**Pour un sondage oral** :
+- Sélectionner la **transcription associée** au moment de la création
+- Saisir les réponses question par question depuis le panneau **Réponses**
+- Le bouton **Enregistrer les réponses** sauvegarde la saisie
+
+**Analyser les réponses** :
+- Panneau **Réponses collectées** → bouton **Analyser avec l'IA**
+- Synthèse : résumé, thèmes récurrents, résultats notables, limites
+- Export **CSV** des réponses
+
+> 💡 **Distinction** : un **sondage oral** n'est pas un entretien. Le sondage oral est un instrument structuré (guide de questions) ; l'entretien est un document qualitatif (voir 11.2).
+
+### 11.2 Entretiens
+
+Un **entretien** est un **document qualitatif codable** — typiquement une transcription d'audio. Il a son propre onglet **🎤 Entretiens**, distinct de Sondages.
+
+**Marquer une transcription comme entretien** :
+1. Onglet **🎙️ Transcriptions IA**
+2. Sur la transcription → bouton **🎤 Marquer entretien**
+3. Badge **🎤 Entretien** affiché, la transcription rejoint l'onglet Entretiens
+
+**Éditer les métadonnées d'un entretien** :
+1. Onglet **🎤 Entretiens**
+2. Sur l'entretien → **Éditer**
+3. Renseigner : **Participant**, **Date**, **Durée** (min), **Lieu**
+4. **Enregistrer**
+
+**Ouvrir un entretien pour le coder** :
+- Depuis l'onglet Entretiens → **Ouvrir le codage** → bascule sur la transcription avec le panneau de codage
+
+**Retirer de la liste** (la transcription reste intacte) :
+- Bouton **Retirer** → le document redevient une transcription normale
+
+> 💡 **Bon à savoir** : un entretien se code et s'annote comme n'importe quel document — les codes, mémos et analyses IA fonctionnent sur les entretiens.
+
+### 11.3 Notes de terrain
+
+L'onglet **🌿 Notes de terrain** est un carnet numérique pour vos observations, réflexions et captures de terrain.
+
+**Créer une note** :
+1. Onglet **🌿 Notes de terrain** → **+ Nouvelle note**
+2. Renseigner : Titre, Contenu, Type (Observation, Réflexion, Photo, Audio, Vidéo, Document, Entretien)
+3. Optionnel : géolocalisation via **Mettre à jour la position**
+4. Enregistrer
+
+**Vues** :
+- **Liste** : toutes les notes du projet
+- **Carte** : les notes géolocalisées, affichées sur OpenStreetMap
+
+**Lier une note à un entretien (cross-linking)** :
+1. Ouvrir une note → **Modifier**
+2. Champ **Entretien lié** → sélectionner un entretien de la liste
+3. Enregistrer → badge **🎤 Entretien lié** visible sur la note
+
+**Hors-ligne** :
+- Les notes créées sans réseau sont stockées localement et synchronisées au retour de connexion
+- Voir section **9. Travail sur mobile** pour les bonnes pratiques terrain
+
+> 💡 **Cross-linking** : lier une note à un entretien crée un lien bidirectionnel exploitable dans les analyses (triangulation notes ↔ entretiens).
+
+### 11.4 Bibliographie
+
+L'onglet **📚 Bibliographie** centralise vos références : ajout manuel, import, recherche en ligne, intégrations.
+
+**Ajouter une référence manuellement** :
+- Formulaire en haut de l'onglet (titre, auteurs, année, type, revue, éditeur, DOI, URL)
+- **Ajouter**
+
+**Importer un fichier** :
+- **BibTeX** (.bib) ou **RIS** (.ris) — glisser-déposer ou sélectionner
+- Les entrées sont ajoutées à la bibliographie du projet (déduplication par titre)
+
+**Recherche académique (Semantic Scholar / OpenAlex)** :
+1. Champ **Recherche académique (Semantic Scholar)** → saisir une requête
+2. **Rechercher** → résultats (titre, auteurs, année, lien source)
+3. **Importer les résultats dans le projet** → sélectionner la/les références à ajouter
+
+> ℹ️ **Source** : Semantic Scholar (API gratuite) avec fallback OpenAlex si rate-limited. Google Scholar n'a pas d'API officielle — le scraping est bloqué par Google, d'où ce remplacement.
+
+**Zotero** :
+1. Sur **zotero.org/settings/keys** → copier votre **userID numérique** ('Your userID for use in API calls') et créer une clé API avec **'Allow library access'** coché
+2. Dans Ebeno → **Intégration Zotero / Mendeley** → renseigner **ID bibliothèque** + **Clé API** + type (utilisateur / groupe)
+3. **Synchroniser Zotero** → les items bibliographiques (articles, livres, thèses…) sont importés
+
+> ⚠️ **Notes et pièces jointes** (PDF seuls) ne sont **pas** importés comme références — seuls les items bibliographiques le sont. Le message post-synchronisation détaille combien d'items ont été ignorés (notes, pièces jointes, sans titre, doublons).
+
+**ORCID** :
+- Champ **ORCID** (format 0000-0002-XXXX-XXXX) → **Consulter** pour afficher le profil public
+- **Lier ORCID** pour associer le compte au projet
+
+**Exporter** :
+- **BibTeX**, **APA**, **Chicago**, **MLA** (bouton par référence ou export groupé)
 
 ---
 
