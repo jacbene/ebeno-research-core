@@ -4,7 +4,7 @@
 
 **L'analyse qualitative augmentée par l'IA — souveraine et interopérable.**
 
-[![Version](https://img.shields.io/badge/version-3.7.0-blue)]()
+[![Version](https://img.shields.io/badge/version-3.8.0-blue)]()
 [![License](https://img.shields.io/badge/license-AGPL--3.0%20%2B%20Enterprise-orange)]()
 [![Self-Hosted](https://img.shields.io/badge/self--hosted-ready-success)]()
 [![PWA](https://img.shields.io/badge/PWA-installable-purple)]()
@@ -53,7 +53,10 @@ Elle combine :
 | **📄 Sources** | Import PDF, DOCX, TXT, MD, audio, vidéo — extraction de texte automatique |
 | **🤝 Collaboration** | Édition temps réel (Socket.IO), commentaires, curseurs partagés, gestion des membres |
 | **🔗 Interopérabilité** | Export / import REFI-QDA (.qdpx) — compatible NVivo 14+, ATLAS.ti 23+, MAXQDA 2024+ |
-| **📱 Mobile & offline** | PWA installable, brouillons automatiques, notes de terrain hors ligne |
+| **📱 Mobile & offline** | PWA installable, brouillons automatiques, notes de terrain hors ligne + géolocalisation, cross-linking vers les entretiens |
+| **🎤 Entretiens** | Documents qualitatifs (transcriptions marquées), métadonnées participant/date/durée/lieu, codage et analyse IA |
+| **📝 Sondages** | Questionnaires (lien public, N répondants) et sondages oraux (liés à une transcription), export CSV, analyse IA |
+| **📚 Bibliographie** | Ajout manuel, import BibTeX/RIS, recherche académique (Semantic Scholar + OpenAlex), intégrations Zotero et ORCID |
 | **🌍 Multilingue** | Interface FR / EN / ES / PT / AR (RTL natif) |
 
 ### 🛡️ IA Vérifiable
