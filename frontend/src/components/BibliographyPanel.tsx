@@ -47,7 +47,7 @@ export const BibliographyPanel: React.FC<Props> = ({ projectId }) => {
   const [zoteroApiKey, setZoteroApiKey] = useState('');
   const [zoteroLibraryType, setZoteroLibraryType] = useState<'user' | 'group'>('user');
   const [zoteroLoading, setZoteroLoading] = useState(false);
-  const [zoteroInfo, setZoteroInfo] = useState<{ type: 'success' | 'info' | 'error'; message: string } | null>(null);
+  const [actionInfo, setActionInfo] = useState<{ type: 'success' | 'info' | 'error'; message: string } | null>(null);
   const [scholarQuery, setScholarQuery] = useState('');
   const [scholarResults, setScholarResults] = useState<Array<{ title: string; authors: string[]; year?: number; url?: string; snippet?: string; scholarId?: string; doi?: string | null; journal?: string | null }>>([]);
   const [scholarLoading, setScholarLoading] = useState(false);
@@ -129,12 +129,13 @@ export const BibliographyPanel: React.FC<Props> = ({ projectId }) => {
     const file = event.target.files?.[0];
     if (!file) return;
     setError('');
+    setActionInfo(null);
     try {
       const content = await file.text();
       const format = file.name.toLowerCase().endsWith('.ris') ? 'RIS' : 'BIBTEX';
       const res = await api.post(`/bibliography/project/${projectId}/import`, { content, format });
       await load();
-      setError(`${res.data.imported} référence(s) importée(s).`);
+      setActionInfo({ type: 'success', message: `${res.data.imported} référence(s) importée(s).` });
     } catch (err: any) {
       setError(err.response?.data?.error || 'Impossible d’importer le fichier.');
     } finally {
@@ -159,7 +160,7 @@ export const BibliographyPanel: React.FC<Props> = ({ projectId }) => {
 
   const syncZotero = async () => {
     setZoteroLoading(true);
-    setZoteroInfo(null);
+    setActionInfo(null);
     setError('');
     try {
       const res = await api.post(`/bibliography/project/${projectId}/zotero`, {
@@ -173,25 +174,25 @@ export const BibliographyPanel: React.FC<Props> = ({ projectId }) => {
       const total = Number(res.data.total_seen || 0);
       const skipped = res.data.skipped || {};
       if (total === 0) {
-        setZoteroInfo({ type: 'info', message: 'Bibliothèque Zotero vide ou inaccessible.' });
+        setActionInfo({ type: 'info', message: 'Bibliothèque Zotero vide ou inaccessible.' });
       } else if (imported === 0) {
         const parts: string[] = [];
         if (skipped.notes) parts.push(`${skipped.notes} note(s)`);
         if (skipped.attachments) parts.push(`${skipped.attachments} pièce(s) jointe(s)`);
         if (skipped.no_title) parts.push(`${skipped.no_title} sans titre`);
         if (skipped.duplicates) parts.push(`${skipped.duplicates} doublon(s)`);
-        setZoteroInfo({
+        setActionInfo({
           type: 'info',
           message: `0 référence importable sur ${total} item(s) Zotero${parts.length ? ' : ' + parts.join(', ') : ''}.`,
         });
       } else {
-        setZoteroInfo({
+        setActionInfo({
           type: 'success',
           message: `${imported} référence(s) importée(s) sur ${total} item(s) Zotero.`,
         });
       }
     } catch (err: any) {
-      setZoteroInfo({ type: 'error', message: err.response?.data?.error || 'Synchronisation Zotero impossible.' });
+      setActionInfo({ type: 'error', message: err.response?.data?.error || 'Synchronisation Zotero impossible.' });
     } finally {
       setZoteroLoading(false);
     }
@@ -217,13 +218,14 @@ export const BibliographyPanel: React.FC<Props> = ({ projectId }) => {
   const importScholarResults = async () => {
     if (!scholarResults.length) return;
     setError('');
+    setActionInfo(null);
     try {
       const res = await api.post('/integrations/google-scholar/import', {
         projectId,
         references: scholarResults,
       });
       await load();
-      setError(`${res.data.data?.length || 0} référence(s) importée(s) depuis les résultats.`);
+      setActionInfo({ type: 'success', message: `${res.data.data?.length || 0} référence(s) importée(s) depuis les résultats.` });
     } catch (err: any) {
       setError(err.response?.data?.message || 'Import impossible.');
     }
@@ -241,10 +243,11 @@ export const BibliographyPanel: React.FC<Props> = ({ projectId }) => {
 
   const linkOrcid = async () => {
     setError('');
+    setActionInfo(null);
     try {
       await api.post('/integrations/orcid/link', { orcidId: orcidId.trim() });
       await lookupOrcid();
-      setError('Compte ORCID lié avec succès.');
+      setActionInfo({ type: 'success', message: 'Compte ORCID lié avec succès.' });
     } catch (err: any) {
       setError(err.response?.data?.message || 'Liaison ORCID impossible.');
     }
@@ -252,6 +255,19 @@ export const BibliographyPanel: React.FC<Props> = ({ projectId }) => {
 
   return (
     <div style={{ display: 'grid', gap: '16px' }}>
+      {actionInfo && (
+        <div style={{
+          marginTop: '8px',
+          padding: '8px 12px',
+          borderRadius: '6px',
+          fontSize: '12px',
+          backgroundColor: actionInfo.type === 'error' ? '#fef2f2' : actionInfo.type === 'success' ? '#f0fdf4' : '#eff6ff',
+          color: actionInfo.type === 'error' ? '#b91c1c' : actionInfo.type === 'success' ? '#166534' : '#1e40af',
+          border: `1px solid ${actionInfo.type === 'error' ? '#fecaca' : actionInfo.type === 'success' ? '#bbf7d0' : '#bfdbfe'}`,
+        }}>
+          {actionInfo.message}
+        </div>
+      )}
       <form onSubmit={createReference} style={{ display: 'grid', gap: '10px', padding: '16px', background: '#f9fafb', borderRadius: '8px', border: '1px solid #e5e7eb' }}>
         <h3 style={{ margin: 0 }}>Ajouter une référence</h3>
         {error && <div style={{ color: '#b91c1c', fontSize: '13px' }}>{error}</div>}
@@ -327,19 +343,6 @@ export const BibliographyPanel: React.FC<Props> = ({ projectId }) => {
         <button type="button" onClick={syncZotero} disabled={zoteroLoading || !zoteroLibraryId.trim() || !zoteroApiKey.trim()} style={{ marginTop: '8px', padding: '8px 12px', border: 'none', borderRadius: '6px', background: '#cc2936', color: 'white', cursor: zoteroLoading ? 'wait' : 'pointer' }}>
           {zoteroLoading ? 'Synchronisation...' : 'Synchroniser Zotero'}
         </button>
-        {zoteroInfo && (
-          <div style={{
-            marginTop: '8px',
-            padding: '8px 12px',
-            borderRadius: '6px',
-            fontSize: '12px',
-            backgroundColor: zoteroInfo.type === 'error' ? '#fef2f2' : zoteroInfo.type === 'success' ? '#f0fdf4' : '#eff6ff',
-            color: zoteroInfo.type === 'error' ? '#b91c1c' : zoteroInfo.type === 'success' ? '#166534' : '#1e40af',
-            border: `1px solid ${zoteroInfo.type === 'error' ? '#fecaca' : zoteroInfo.type === 'success' ? '#bbf7d0' : '#bfdbfe'}`,
-          }}>
-            {zoteroInfo.message}
-          </div>
-        )}
         <p style={{ margin: '8px 0 0', fontSize: '11px', color: '#6b7280' }}>
           UserID = nombre sur <a href="https://www.zotero.org/settings/keys" target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb' }}>zotero.org/settings/keys</a> (« Your userID for use in API calls »). La clé API doit avoir « Allow library access » coché. Seuls les items bibliographiques (articles, livres, thèses…) sont importés — notes et PDF seuls sont ignorés.
         </p>
