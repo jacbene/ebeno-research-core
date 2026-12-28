@@ -1738,7 +1738,7 @@ const handleExportRefiQda = async () => {
                           onClick={(e) => e.stopPropagation()}
                         >
                           <button
-                            onClick={() => setPreviewFile(doc)}
+                            onClick={() => { if (doc.type === 'transcription' || doc.type === 'text') setSelectedDocument(doc); else setPreviewFile(doc); }}
                             title={t('projectDetail.documents.openTooltip', 'Ouvrir le document')}
                             style={{
                               padding: '6px 12px',
