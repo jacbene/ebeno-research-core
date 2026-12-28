@@ -1738,7 +1738,16 @@ const handleExportRefiQda = async () => {
                           onClick={(e) => e.stopPropagation()}
                         >
                           <button
-                            onClick={() => { if (doc.type === 'transcription' || doc.type === 'text') setSelectedDocument(doc); else setPreviewFile(doc); }}
+                            onClick={() => {
+                              if (doc.type === 'transcription' || doc.type === 'text') {
+                                setSelectedDocument(doc);
+                                setTimeout(() => {
+                                  document.getElementById('document-actions-panel')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                }, 150);
+                              } else {
+                                setPreviewFile(doc);
+                              }
+                            }}
                             title={t('projectDetail.documents.openTooltip', 'Ouvrir le document')}
                             style={{
                               padding: '6px 12px',
@@ -1800,6 +1809,7 @@ const handleExportRefiQda = async () => {
             </div>
 
             {selectedDocument && (
+              <div id="document-actions-panel">
               <DocumentActions
                 document={{
                   ...selectedDocument,
@@ -1808,6 +1818,7 @@ const handleExportRefiQda = async () => {
                 projectId={encodedId}
                 onRefresh={fetchProjectData}
               />
+              </div>
             )}
           </Card>
         )}
