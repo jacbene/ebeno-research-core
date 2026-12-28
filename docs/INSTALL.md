@@ -51,27 +51,31 @@ git clone https://github.com/jacbene/ebeno-research-enterprise.git
 cd ebeno-research-enterprise
 chmod +x install.sh
 ./install.sh
+```
+
 Le script vous demande 2 informations :
 
-· Nom de domaine (ex: ebeno.mon-universite.fr) — l'enregistrement DNS doit déjà pointer vers votre serveur
-· Email administrateur (pour SSL Let's Encrypt)
+- **Nom de domaine** (ex : `ebeno.mon-universite.fr`) — l'enregistrement DNS doit déjà pointer vers votre serveur
+- **Email administrateur** (pour SSL Let's Encrypt)
 
 Il génère ensuite automatiquement :
 
-· Les secrets (DB, JWT, MinIO, GlitchTip) — mots de passe forts et uniques
-· Le fichier .env
-· Le Caddyfile (reverse proxy + HTTPS automatique)
-· Lance les 14 services Docker
+- Les secrets (DB, JWT, MinIO, GlitchTip) — mots de passe forts et uniques
+- Le fichier `.env`
+- Le `Caddyfile` (reverse proxy + HTTPS automatique)
+- Lance les 14 services Docker
 
 ⏱️ Le téléchargement du modèle IA (Llama 3.1 ~4.7 Go) prend 5-15 minutes selon votre connexion.
 
-Après installation
+### Après installation
 
-1. Créer votre compte admin — ouvrez https://votre-domaine.fr et cliquez sur S'inscrire
-2. Activer votre licence (si Enterprise) — Panel Admin > 🔑 Licence Enterprise → collez le jeton fourni par Ebeno
-3. Tester — créez un projet, importez un document, essayez le codage
+1. **Créer votre compte admin** — ouvrez `https://votre-domaine.fr` et cliquez sur **S'inscrire**
+2. **Activer votre licence** (si Enterprise) — Panel Admin > 🔑 Licence Enterprise → collez le jeton fourni par Ebeno
+3. **Tester** — créez un projet, importez un document, essayez le codage
 
-Vérification
+### Vérification
+
+```bash
 # Vérifier que tous les services tournent
 docker compose ps
 # Attendu : db, backend, frontend, caddy, ollama, minio, whisper, mailpit, glitchtip-* → "Up" ou "healthy"
@@ -83,40 +87,50 @@ curl https://votre-domaine.fr/api/health
 # Vérifier que MinIO fonctionne
 docker compose logs backend | grep -i minio
 # Attendu : ✅ [minio] Upload OK (après un premier upload)
+```
 
-Mises à jour
+### Mises à jour
+
+```bash
 # Depuis le dossier du projet
 ./update.sh
+```
+
 Le script fait automatiquement :
 
-· ✅ Backup de la base de données
-· ✅ Pull de la dernière version
-· ✅ Rebuild des conteneurs
-· ✅ Health check
-· ✅ Rollback automatique en cas d'échec
+- ✅ Backup de la base de données
+- ✅ Pull de la dernière version
+- ✅ Rebuild des conteneurs
+- ✅ Health check
+- ✅ Rollback automatique en cas d'échec
 
-Voir UPDATE.md pour plus de détails.
+Voir [UPDATE.md](./UPDATE.md) pour plus de détails.
 
-Désactiver Ollama (mode cloud si serveur lent)
+### Désactiver Ollama (mode cloud si serveur lent)
 
-Éditez backend/.env :
+Éditez `backend/.env` :
+
+```env
 OLLAMA_URL=
+```
 
 Puis redémarrez :
 
+```bash
 docker compose restart backend
-Documentation complète
+```
 
-Fichier Contenu
-USER_GUIDE.md Guide complet d'utilisation
-UPDATE.md Mises à jour et rollback
-FAQ.md Questions fréquentes
-REFI-QDA.md Interopérabilité NVivo/ATLAS.ti
+### Documentation complète
 
-Besoin d'aide ?
+| Fichier | Contenu |
+|---|---|
+| [USER_GUIDE.md](./USER_GUIDE.md) | Guide complet d’utilisation |
+| [UPDATE.md](./UPDATE.md) | Mises à jour et rollback |
+| [FAQ.md](./FAQ.md) | Questions fréquentes |
+| [REFI-QDA.md](./REFI-QDA.md) | Interopérabilité NVivo/ATLAS.ti |
 
-· 📧 Email : contact@ebenoresearch.com
-· 🐛 Issues : github.com/jacbene/ebeno-research-core/issues
-· 📖 FAQ : FAQ.md
+### Besoin d'aide ?
 
-
+- 📧 **Email** : contact@ebenoresearch.com
+- 🐛 **Issues** : github.com/jacbene/ebeno-research-core/issues
+- 📖 **FAQ** : [FAQ.md](./FAQ.md)
