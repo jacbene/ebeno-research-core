@@ -43,14 +43,15 @@ Le format de fichier est **`.qdpx`** (un fichier ZIP contenant un XML `project.q
 | **Entités (NER)** | ❌ | Non standard REFI — à exporter séparément en CSV |
 
 ### Structure du .qdpx
+
+```
 projet-ebeno-xxx.qdpx
 ├── project.qde                    (XML conforme REFI-QDA 1.0)
 └── Sources/
-├── transcription-xxx.txt
-├── transcription-yyy.txt
-├── file-xxx.txt
-└── file-yyy.txt
-
+    ├── transcription-xxx.txt
+    ├── transcription-yyy.txt
+    ├── file-xxx.txt
+    └── file-yyy.txt
 ```
 
 ---
@@ -168,7 +169,7 @@ unzip projet.zip project.qde
 cat project.qde | head -50
 ```
 
-Le fichier project.qde doit commencer par :
+Le fichier `project.qde` doit commencer par :
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -182,8 +183,8 @@ Si le fichier est vide ou mal formé → le problème est survenu pendant l'expo
 
 ---
 
-Support
+## Support
 
-· 📧 Email : contact@ebenoresearch.com
-· 🐛 Issues : github.com/jacbene/ebeno-research-core/issues
-· 📖 USER_GUIDE.md — guide complet d'utilisation
+- 📧 **Email** : contact@ebenoresearch.com
+- 🐛 **Issues** : github.com/jacbene/ebeno-research-core/issues
+- 📖 **USER_GUIDE.md** — guide complet d'utilisation
