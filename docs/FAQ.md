@@ -68,7 +68,7 @@ Une action IA est **décomptée uniquement en cas de succès**. En cas d'échec,
 
 ### Mes données sont-elles utilisées pour entraîner l'IA ?
 
-**Non.** Vos données ne sont **jamais** utilisées pour entraîner des modèles. Les appels IA sont éphémères : le texte est envoyé, traité, puis oublié. Voir [DATA_GOVERNANCE.md](../DATA_GOVERNANCE.md) pour la politique complète.
+**Non.** Vos données ne sont **jamais** utilisées pour entraîner des modèles. Les appels IA sont éphémères : le texte est envoyé, traité, puis oublié. Voir [DATA_GOVERNANCE.md](./DATA_GOVERNANCE.md) pour la politique complète.
 
 ### Ebeno est-il conforme au RGPD ?
 
@@ -115,7 +115,7 @@ Vous **restez propriétaire de vos données**. Vous pouvez exporter à tout mome
 - Fonctionne hors ligne (brouillons auto, notes de terrain)
 - Interface adaptée aux petits écrans
 
-Voir [MOBILE_GUIDE.md](../MOBILE_GUIDE.md) pour les bonnes pratiques.
+Voir [MOBILE_GUIDE.md](./MOBILE_GUIDE.md) pour les bonnes pratiques.
 
 ### Puis-je travailler hors ligne ?
 
@@ -148,58 +148,60 @@ Voir [MOBILE_GUIDE.md](../MOBILE_GUIDE.md) pour les bonnes pratiques.
 ### Comment se passe la mise à jour ?
 
 Une seule commande :
+
 ```bash
 ./update.sh
+```
 
 Le script fait automatiquement :
 
-· ✅ Backup de la base de données
-· ✅ Pull de la dernière version
-· ✅ Rebuild des conteneurs
-· ✅ Health check
-· ✅ Rollback automatique en cas d'échec
+- ✅ Backup de la base de données
+- ✅ Pull de la dernière version
+- ✅ Rebuild des conteneurs
+- ✅ Health check
+- ✅ Rollback automatique en cas d'échec
 
-Voir UPDATE.md.
+Voir [UPDATE.md](./UPDATE.md).
 
-Puis-je désactiver l'IA locale (Ollama) ?
+### Puis-je désactiver l'IA locale (Ollama) ?
 
-Oui. Si votre serveur est trop lent, éditez backend/.env :
+Oui. Si votre serveur est trop lent, éditez `backend/.env` :
 
 ```env
 OLLAMA_URL=
 ```
 
-Puis docker compose restart backend. Les services IA basculent sur DeepSeek/OpenAI (cloud).
+Puis `docker compose restart backend`. Les services IA basculent sur DeepSeek/OpenAI (cloud).
 
-Comment sauvegarder mes données ?
+### Comment sauvegarder mes données ?
 
-Le script update.sh crée automatiquement un backup avant chaque mise à jour. Pour un backup manuel :
+Le script `update.sh` crée automatiquement un backup avant chaque mise à jour. Pour un backup manuel :
 
 ```bash
 docker compose exec -T db pg_dump -U ebeno ebeno_db | gzip > backup-$(date +%Y%m%d).sql.gz
 ```
 
-Voir INSTALL.md pour la restauration.
+Voir [INSTALL.md](./INSTALL.md) pour la restauration.
 
 ---
 
-🆘 Support
+## 🆘 Support
 
-Comment contacter le support ?
+### Comment contacter le support ?
 
-· 📧 Email : contact@ebenoresearch.com
-· 🐛 Issues GitHub : github.com/jacbene/ebeno-research-core/issues
-· 📖 Documentation : docs.ebenoresearch.com
+- 📧 **Email** : contact@ebenoresearch.com
+- 🐛 **Issues GitHub** : github.com/jacbene/ebeno-research-core/issues
+- 📖 **Documentation** : docs.ebenoresearch.com
 
 Délais de réponse :
 
-· Plan Free : 48h ouvrées (email)
-· Plan Pro : 24h ouvrées (email)
-· Plan Institution : support prioritaire (8h ouvrées)
+- **Plan Free** : 48h ouvrées (email)
+- **Plan Pro** : 24h ouvrées (email)
+- **Plan Institution** : support prioritaire (8h ouvrées)
 
-Puis-je demander une fonctionnalité ?
+### Puis-je demander une fonctionnalité ?
 
-Oui ! Ouvrez une issue sur GitHub avec le label enhancement. Nous priorisons les demandes selon la fréquence et la valeur pour la communauté.
+Oui ! Ouvrez une issue sur GitHub avec le label `enhancement`. Nous priorisons les demandes selon la fréquence et la valeur pour la communauté.
 
 ---
 
