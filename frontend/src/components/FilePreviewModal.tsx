@@ -613,7 +613,43 @@ const handleRestoreVersion = async (version: number) => {
                 </pre>
               )}
 
-              {preview.type === 'pdf' && preview.signedUrl && (
+              {preview.type === 'pdf' && preview.signedUrl && isMobile && (
+                <div style={{ padding: '16px' }}>
+                  <div style={{ marginBottom: '12px', fontSize: '13px', color: colors.gray[600] }}>
+                    📄 PDF affiché en texte extrait (le rendu PDF n'est pas supporté sur mobile).
+                  </div>
+                  {preview.extractedText && preview.extractedText.trim().length > 0 ? (
+                    <div style={{
+                      maxHeight: '60vh', overflowY: 'auto',
+                      padding: '12px', background: colors.gray[50] || '#fafafa',
+                      borderRadius: '8px', border: `1px solid ${colors.gray[200]}`,
+                      fontFamily: 'monospace', fontSize: '13px', whiteSpace: 'pre-wrap',
+                    }}>
+                      {preview.extractedText}
+                    </div>
+                  ) : (
+                    <div style={{ textAlign: 'center', padding: '40px 20px', color: colors.gray[500] }}>
+                      Aucun texte extrait disponible pour ce PDF.
+                    </div>
+                  )}
+                  <a
+                    href={preview.signedUrl}
+                    download={file.fileName}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: 'inline-block', marginTop: '12px', padding: '8px 16px',
+                      backgroundColor: colors.primary, color: 'white',
+                      borderRadius: '6px', fontWeight: 'bold', fontSize: '13px',
+                      textDecoration: 'none',
+                    }}
+                  >
+                    ⬇️ Ouvrir le PDF dans un nouvel onglet
+                  </a>
+                </div>
+              )}
+
+              {preview.type === 'pdf' && preview.signedUrl && !isMobile && (
                 <iframe
                   src={`${preview.signedUrl}#toolbar=1&view=FitH`}
                   style={{ width: '100%', height: '100%', border: 'none' }}
