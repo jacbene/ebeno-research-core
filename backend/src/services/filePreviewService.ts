@@ -17,6 +17,7 @@ export interface FilePreview {
   signedUrl?: string;    // Pour PDF/img/vidéo/audio
   editable: boolean;     // Peut être édité en ligne ?
   editFormat?: 'html' | 'text'; // Format d'édition
+  extractedText?: string | null; // Texte brut pour codage manuel
   meta: {
     fileName: string;
     mimeType: string;
@@ -28,6 +29,27 @@ export interface FilePreview {
 // ============================================================
 // Génère une URL Cloudinary signée
 // ============================================================
+const tryExtractText = async (file: any): Promise<string | null> => {
+  if (file.extractedText && String(file.extractedText).trim().length > 0) {
+    return file.extractedText;
+  }
+  const mime = file.mimeType || '';
+  const ext = (file.fileName.split('.').pop() || '').toLowerCase();
+  const isPdf = ext === 'pdf' || mime === 'application/pdf';
+  const isDocx = ext === 'docx' || mime.includes('wordprocessingml') || mime.includes('word');
+  if (!isPdf && !isDocx) return null;
+  try {
+    const text = await extractTextFromUrl(file.filePath, mime);
+    if (text && text.trim().length > 0) {
+      await db('project_files').where({ id: file.id }).update({ extractedText: text });
+      return text;
+    }
+  } catch (err: any) {
+    logger.warn(`[preview] extraction failed for ${file.id}: ${err?.message}`);
+  }
+  return null;
+};
+
 const getSignedUrl = (url: string): string => {
   // ✅ Fichiers uploadés en type "upload" → PUBLICS → pas de signature nécessaire.
   // L'ancienne implémentation signait et Cloudinary renvoyait 400.
@@ -142,6 +164,9 @@ export const getFilePreview = async (
     version: file.version || 1,
   };
 
+  // Lazy extraction for PDF/DOCX (manual coding)
+  const extractedText = await tryExtractText(file);
+
   // ─── DOCX / DOC : détection par magic bytes ───────────────
   if (['docx', 'doc'].includes(ext) || mime.includes('word') || mime.includes('wordprocessingml')) {
     const buffer = await downloadBuffer(file.filePath);
@@ -160,6 +185,7 @@ export const getFilePreview = async (
           content: result.value || '<p><em>Document vide</em></p>',
           editable: true,
           editFormat: 'html',
+          extractedText,
           meta: baseMeta,
         };
       } catch (err: any) {
@@ -203,7 +229,7 @@ export const getFilePreview = async (
 
   // ─── PDF ─────────────────────────────────────────────────
   if (ext === 'pdf' || mime === 'application/pdf') {
-    return { type: 'pdf', signedUrl: getSignedUrl(file.filePath), editable: false, meta: baseMeta };
+    return { type: 'pdf', signedUrl: getSignedUrl(file.filePath), editable: false, extractedText, meta: baseMeta };
   }
 
   // ─── Images ──────────────────────────────────────────────

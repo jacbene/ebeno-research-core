@@ -7,6 +7,7 @@ import { api } from '../services/api';
 import { useToast } from '../context/ToastContext';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { breakpoints } from '../styles/breakpoints';
+import { TextCoder } from './TextCoder';
 
 export interface FilePreviewData {
   type: 'html' | 'text' | 'pdf' | 'image' | 'video' | 'audio' | 'unsupported';
@@ -14,6 +15,7 @@ export interface FilePreviewData {
   signedUrl?: string;
   editable: boolean;
   editFormat?: 'html' | 'text';
+  extractedText?: string | null;
   meta: {
     fileName: string;
     mimeType: string;
@@ -669,6 +671,16 @@ const handleRestoreVersion = async (version: number) => {
                   >
                     ⬇️ {t('common.download')}
                   </a>
+                </div>
+              )}
+              {preview.extractedText && preview.extractedText.trim().length > 0 && (
+                <div style={{ marginTop: 24, padding: 16, border: `1px solid ${colors.gray[200]}`, borderRadius: 8, background: colors.gray[50] || '#fafafa' }}>
+                  <h4 style={{ margin: '0 0 12px', fontSize: '15px', color: colors.dark }}>✏️ Codage manuel</h4>
+                  <TextCoder
+                    text={preview.extractedText}
+                    documentId={file.id}
+                    documentType="file"
+                  />
                 </div>
               )}
             </>
