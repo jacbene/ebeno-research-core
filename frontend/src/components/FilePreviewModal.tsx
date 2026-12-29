@@ -83,6 +83,7 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
   const [error, setError] = useState<string | null>(null);
 
   const [isEditing, setIsEditing] = useState(false);
+  const [showCoder, setShowCoder] = useState(false);
   const [editedContent, setEditedContent] = useState('');
   const [saving, setSaving] = useState(false);
 
@@ -675,12 +676,29 @@ const handleRestoreVersion = async (version: number) => {
               )}
               {preview.extractedText && preview.extractedText.trim().length > 0 && (
                 <div style={{ marginTop: 24, padding: 16, border: `1px solid ${colors.gray[200]}`, borderRadius: 8, background: colors.gray[50] || '#fafafa' }}>
-                  <h4 style={{ margin: '0 0 12px', fontSize: '15px', color: colors.dark }}>✏️ Codage manuel</h4>
-                  <TextCoder
-                    text={preview.extractedText}
-                    documentId={file.id}
-                    documentType="file"
-                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowCoder(s => !s)}
+                    aria-expanded={showCoder}
+                    style={{
+                      background: 'transparent', border: 'none', padding: 0, cursor: 'pointer',
+                      display: 'flex', alignItems: 'center', gap: 8,
+                      fontSize: '15px', fontWeight: 'bold', color: colors.dark,
+                      width: '100%', textAlign: 'left',
+                    }}
+                  >
+                    <span>{showCoder ? '▼' : '▶'}</span>
+                    <span>✏️ Codage manuel</span>
+                  </button>
+                  {showCoder && (
+                    <div style={{ marginTop: 12 }}>
+                      <TextCoder
+                        text={preview.extractedText}
+                        documentId={file.id}
+                        documentType="file"
+                      />
+                    </div>
+                  )}
                 </div>
               )}
             </>
