@@ -41,6 +41,7 @@ import { ThematicAnalysisPanel } from '../components/ThematicAnalysisPanel';
 import { BibliographyPanel } from '../components/BibliographyPanel';
 import { SurveyPanel } from '../components/SurveyPanel';
 import InterviewPanel from '../components/InterviewPanel';
+import { TranscriptionReviewModal } from '../components/TranscriptionReviewModal';
 import FieldDataPage from './FieldDataPage';
 import { PeerReviewPanel } from '../components/PeerReviewPanel';
 import { WritingAssistantPanel } from '../components/WritingAssistantPanel';
@@ -98,6 +99,7 @@ interface ContentItem {
   id: string;
   title: string;
   status?: string;
+  review_status?: string | null;
   transcriptText?: string | null;
   content?: string;
   createdAt: number;
@@ -265,6 +267,7 @@ const ProjectDetail: React.FC = () => {
 };
   const [previewFile, setPreviewFile] = useState<any>(null);
   const [selectedDocument, setSelectedDocument] = useState<any>(null);
+  const [reviewingTranscription, setReviewingTranscription] = useState<any>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [filters, setFilters] = useState<Filters>({
     type: 'all',
@@ -1244,6 +1247,20 @@ const handleExportRefiQda = async () => {
                             }}>
                               ✅ Terminé
                             </span>
+                            {(trans as any).review_status === 'PENDING_REVIEW' && (
+                              <>
+                                <span style={{ padding: '2px 8px', borderRadius: '10px', fontSize: '10px', fontWeight: 'bold', backgroundColor: '#F59E0B20', color: '#B45309', border: '1px solid #F59E0B' }}>
+                                  ⏳ À réviser
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={(e) => { e.stopPropagation(); setReviewingTranscription(trans); }}
+                                  style={{ padding: '2px 8px', borderRadius: '10px', fontSize: '10px', fontWeight: 'bold', border: '1px solid #F59E0B', background: 'white', color: '#B45309', cursor: 'pointer' }}
+                                >
+                                  ✏️ Réviser
+                                </button>
+                              </>
+                            )}
                             {!(trans as any).is_interview ? (
                               <button
                                 type="button"
@@ -2088,6 +2105,15 @@ const handleExportRefiQda = async () => {
           }}
           projectId={encodedId}
           onClose={() => setPreviewFile(null)}
+          onSaved={() => fetchProjectData()}
+        />
+      )}
+
+      {reviewingTranscription && (
+        <TranscriptionReviewModal
+          open={true}
+          transcription={reviewingTranscription}
+          onClose={() => setReviewingTranscription(null)}
           onSaved={() => fetchProjectData()}
         />
       )}
