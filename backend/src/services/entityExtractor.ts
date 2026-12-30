@@ -57,7 +57,7 @@ export const extractEntitiesFromText = (text: string): Record<EntityType, string
   entities.Email = emails;
 
   // Téléphones (simplifié)
-  const phoneRegex = /(?:\+?\d{1,3}[-.]?)?\(?\d{2,4}\)?[-.]?\d{3,4}[-.]?\d{3,4}/g;
+  const phoneRegex = /(?:\+?\d{1,3}[-. ]?)?\(?\d{2,4}\)?[-. ]?\d{3,4}[-. ]?\d{3,4}/g;
   const phones = text.match(phoneRegex) || [];
   entities.Phone = phones;
 
