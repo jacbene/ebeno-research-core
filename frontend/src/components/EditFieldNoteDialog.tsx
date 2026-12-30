@@ -9,6 +9,7 @@ import MyLocationIcon from '@mui/icons-material/MyLocation';
 import { api } from '../services/api';
 import { useDraft, clearDraftByKey } from '../hooks/useDraft';
 import type { FieldNote } from './ViewFieldNoteModal';
+import { AnonymizeModal } from './AnonymizeModal';
 
 interface EditFieldNoteDialogProps {
   open: boolean;
@@ -34,6 +35,7 @@ export const EditFieldNoteDialog: React.FC<EditFieldNoteDialogProps> = ({
 }) => {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [anonymizeOpen, setAnonymizeOpen] = useState(false);
   const [interviews, setInterviews] = useState<any[]>([]);
 
   const initialDraft: NoteDraft = note ? {
@@ -108,6 +110,7 @@ export const EditFieldNoteDialog: React.FC<EditFieldNoteDialogProps> = ({
   };
 
   return (
+    <>
     <Dialog open={open && !!note} onClose={handleClose} maxWidth="sm" fullWidth>
       {note && (
         <>
@@ -192,6 +195,14 @@ export const EditFieldNoteDialog: React.FC<EditFieldNoteDialogProps> = ({
             )}
           </DialogContent>
           <DialogActions>
+            <Button
+              variant="outlined"
+              onClick={() => setAnonymizeOpen(true)}
+              disabled={saving || !draft.value.content.trim()}
+              sx={{ mr: 'auto' }}
+            >
+              🎭 Anonymiser
+            </Button>
             <Button onClick={handleClose} disabled={saving}>Annuler</Button>
             <Button
               variant="contained"
@@ -204,5 +215,15 @@ export const EditFieldNoteDialog: React.FC<EditFieldNoteDialogProps> = ({
         </>
       )}
     </Dialog>
+    <AnonymizeModal
+      open={anonymizeOpen}
+      text={draft.value.content}
+      onClose={() => setAnonymizeOpen(false)}
+      onApplied={(anonymized) => {
+        draft.setValue({ ...draft.value, content: anonymized });
+        setAnonymizeOpen(false);
+      }}
+    />
+    </>
   );
 };
