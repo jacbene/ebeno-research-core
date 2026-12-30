@@ -7,6 +7,8 @@ import * as Sentry from '@sentry/node';
 import { validateAllSecrets } from './config/secrets';
 validateAllSecrets();
 
+import { requireLicense } from './middleware/requireLicense';
+
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
@@ -38,6 +40,7 @@ import analysisRoutes from './routes/analysisRoutes';
 import textRoutes from './routes/textRoutes';
 import commentRoutes from './routes/commentRoutes';
 import versionRoutes from './routes/versionRoutes';
+import apiVersionRoutes from './routes/apiVersionRoutes';
 import projectMembersRoutes from './routes/projectMembersRoutes';
 import fileRoutes from './routes/fileRoutes';
 import summaryRoutes from './routes/summaryRoutes';
@@ -60,11 +63,13 @@ import paymentRoutes from './routes/paymentRoutes';
 import bibliographyRoutes from './routes/bibliographyRoutes';
 import surveyRoutes from './routes/surveyRoutes';
 import fieldDataRoutes from './routes/fieldDataRoutes';
+import anonymizeRoutes from './routes/anonymizeRoutes';
 import peerReviewRoutes from './routes/peerReviewRoutes';
 import writingAssistantRoutes from './routes/writingAssistantRoutes';
 import oauthRoutes from './routes/oauthRoutes';
 import integrationRoutes from './routes/integrationRoutes';
 import codingRoutes from './routes/codingRoutes';
+import startbuttonRoutes from './routes/startbuttonRoutes';
 
 // Socket + DB + Services
 import { CollaborationSocketHandler } from './sockets/collaborationSocket';
@@ -207,7 +212,13 @@ app.use(cors({
   maxAge: 86400,
 }));
 
+app.use('/api/webhooks/startbutton', express.raw({ type: 'application/json' }));
+app.use('/api/startbutton', startbuttonRoutes);
 app.use('/api/webhooks', webhookRoutes);
+
+// Routes qui nécessitent une licence
+//app.use('/api/startbutton', requireLicense, startbuttonRoutes);
+app.use('/api/organizations', requireLicense, organizationRoutes);
 
 app.use(express.json({
   verify: (req: any, res, buf) => { req.rawBody = buf.toString(); }
@@ -270,6 +281,7 @@ app.use('/api/texts', textRoutes);
 app.use('/api/comments', commentRoutes);
 app.use('/api/projects', projectMembersRoutes);
 app.use('/api/versions', versionRoutes);
+app.use('/api/version', apiVersionRoutes);
 app.use('/api/projects/:projectId/files', fileRoutes);
 app.use('/api/summaries', summaryRoutes);
 app.use('/api/entities', entityRoutes);
@@ -278,6 +290,7 @@ app.use('/api/codes', codingRoutes);
 app.use('/api/bibliography', bibliographyRoutes);
 app.use('/api/surveys', surveyRoutes);
 app.use('/api/field-data', fieldDataRoutes);
+app.use('/api/anonymize', anonymizeRoutes);
 app.use('/api/peer-reviews', peerReviewRoutes);
 app.use('/api/writing', writingAssistantRoutes);
 app.use('/api/oauth', oauthRoutes);
@@ -417,7 +430,7 @@ try {
 logger.info('⏳ Exécution des migrations...');
 await db.migrate.latest();
 logger.info('✅ Migrations appliquées avec succès');
-   
+    
     logger.info(`⏳ Démarrage du serveur sur le port ${port}...`);
     httpServer.listen(port, '0.0.0.0', () => {
       logger.info(`🚀 Serveur démarré sur le port ${port}`);
