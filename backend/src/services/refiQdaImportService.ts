@@ -104,6 +104,7 @@ export async function importRefiQda(
           title: name,
           fileName: textPath || `${name}.txt`,
           status: 'COMPLETED',
+          review_status: 'VALIDATED',
           transcriptText: text,
           createdAt: new Date(),
           updatedAt: new Date(),

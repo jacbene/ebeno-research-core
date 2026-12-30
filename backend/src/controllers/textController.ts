@@ -88,6 +88,7 @@ export const uploadText = async (req: Request, res: Response) => {
         projectId: projectId || null,
         title: file.originalname,
         status: 'COMPLETED',
+        review_status: 'VALIDATED',
         transcriptText: text,
         audioUrl: secureUrl,
         errorMessage: null,

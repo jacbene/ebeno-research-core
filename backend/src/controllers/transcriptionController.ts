@@ -705,3 +705,50 @@ export const updateInterviewMeta = async (req: Request, res: Response) => {
     return res.status(500).json({ success: false, message: 'Erreur serveur', error: error.message });
   }
 };
+
+
+// ---------- Reviser / valider une transcription ----------
+export const updateTranscriptionReview = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const userId = (req as any).user?.id;
+    if (!userId) return res.status(401).json({ success: false, message: 'Non authentifie' });
+
+    const transcription = await db('transcriptions').where({ id }).first();
+    if (!transcription) {
+      return res.status(404).json({ success: false, message: 'Transcription non trouvee' });
+    }
+
+    const allowed = await canAccessTranscription(transcription, userId);
+    if (!allowed) {
+      return res.status(403).json({ success: false, message: 'Acces non autorise' });
+    }
+
+    const { transcriptText, review_status } = req.body || {};
+    const patch: Record<string, any> = {};
+
+    if (typeof transcriptText === 'string') {
+      patch.transcriptText = transcriptText;
+    }
+    if (review_status === 'VALIDATED') {
+      patch.review_status = 'VALIDATED';
+      patch.validated_at = new Date().toISOString();
+      patch.validated_by = userId;
+    } else if (review_status === 'PENDING_REVIEW') {
+      patch.review_status = 'PENDING_REVIEW';
+      patch.validated_at = null;
+      patch.validated_by = null;
+    }
+
+    if (Object.keys(patch).length === 0) {
+      return res.status(400).json({ success: false, message: 'Aucun champ a mettre a jour' });
+    }
+
+    await db('transcriptions').where({ id }).update(patch);
+    const updated = await db('transcriptions').where({ id }).first();
+    return res.status(200).json({ success: true, data: updated });
+  } catch (error: any) {
+    console.error('Erreur updateTranscriptionReview:', error);
+    return res.status(500).json({ success: false, message: 'Erreur serveur', error: error.message });
+  }
+};

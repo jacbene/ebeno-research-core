@@ -302,6 +302,7 @@ export const uploadAndProcessDeepgram = async (
     projectId: projectId || null,
     title: originalName || 'Transcription sans titre',
     status: TranscriptionStatus.PENDING,
+    review_status: 'PENDING_REVIEW',
     audioUrl, // ✅ Stocke l'URL Cloudinary
     transcriptText: null,
     errorMessage: null,
