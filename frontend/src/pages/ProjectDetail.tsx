@@ -39,6 +39,7 @@ import { ThemeAnalysisPanel } from '../components/ThemeAnalysisPanel';
 import { CooccurrencePanel } from '../components/CooccurrencePanel';
 import { ThematicAnalysisPanel } from '../components/ThematicAnalysisPanel';
 import { BibliographyPanel } from '../components/BibliographyPanel';
+import { GlossaryPanel } from '../components/GlossaryPanel';
 import { SurveyPanel } from '../components/SurveyPanel';
 import InterviewPanel from '../components/InterviewPanel';
 import { TranscriptionReviewModal } from '../components/TranscriptionReviewModal';
@@ -225,7 +226,7 @@ const ProjectDetail: React.FC = () => {
   const [trashedTranscriptions, setTrashedTranscriptions] = useState<ContentItem[]>([]);
   const [textDocuments, setTextDocuments] = useState<ContentItem[]>([]);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<'audio' | 'transcriptions' | 'interviews' | 'memos' | 'analysis' | 'bibliography' | 'surveys' | 'peer-review' | 'writing' | 'members' | 'documents' | 'activity' | 'trash' | 'presence' | 'field-data'>('audio');
+  const [activeTab, setActiveTab] = useState<'audio' | 'transcriptions' | 'interviews' | 'memos' | 'analysis' | 'bibliography' | 'surveys' | 'peer-review' | 'writing' | 'members' | 'documents' | 'activity' | 'trash' | 'presence' | 'field-data' | 'glossary'>('audio');
   const [analysisData, setAnalysisData] = useState<any>(null);
   const [analysisLoading, setAnalysisLoading] = useState(false);
   const [sortBy, setSortBy] = useState<'name' | 'date' | 'size' | 'type'>('date');
@@ -800,6 +801,7 @@ const handleExportRefiQda = async () => {
     { key: 'memos', label: t('projectDetail.tabs.memos', { count: memos.length }) },
     { key: 'analysis', label: t('projectDetail.tabs.analysis') },
     { key: 'bibliography', label: '📚 Bibliographie' },
+    { key: 'glossary', label: '📖 Glossaire' },
     { key: 'surveys', label: '📝 Sondages' },
     { key: 'field-data', label: '🌿 Notes de terrain' },
     { key: 'peer-review', label: '🔍 Relecture par les pairs' },
@@ -1554,6 +1556,12 @@ const handleExportRefiQda = async () => {
         {activeTab === 'bibliography' && (
           <Card title="📚 Bibliographie">
             <BibliographyPanel projectId={encodedId} />
+          </Card>
+        )}
+
+        {activeTab === 'glossary' && (
+          <Card title="📖 Glossaire">
+            <GlossaryPanel projectId={encodedId} />
           </Card>
         )}
 
