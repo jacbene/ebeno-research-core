@@ -91,7 +91,7 @@ export const TranscriptionReviewModal: React.FC<TranscriptionReviewModalProps> =
         <>
           <DialogTitle sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, minWidth: 0 }}>
-              <span>✏️ Reviser la transcription</span>
+              <span>✏️ Réviser la transcription</span>
               {isPendingReview && (
                 <span style={{
                   padding: '2px 8px',
@@ -102,7 +102,7 @@ export const TranscriptionReviewModal: React.FC<TranscriptionReviewModalProps> =
                   color: '#B45309',
                   border: '1px solid #F59E0B',
                 }}>
-                  ⏳ A reviser
+                  ⏳ À réviser
                 </span>
               )}
             </Box>
