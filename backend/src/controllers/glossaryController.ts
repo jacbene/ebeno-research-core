@@ -17,6 +17,11 @@ const normalizeAliases = (aliases: any): string[] | null => {
   return cleaned.length > 0 ? cleaned : null;
 };
 
+const serializeAliases = (aliases: any): string | null => {
+  const arr = normalizeAliases(aliases);
+  return arr ? JSON.stringify(arr) : null;
+};
+
 // ============================================================
 // GET /api/glossary/:projectId
 // ============================================================
@@ -88,7 +93,7 @@ export const createGlossaryEntry = async (req: Request, res: Response) => {
       entity_value: value,
       entity_type: type,
       language: lang,
-      aliases: normalizeAliases(aliases),
+      aliases: serializeAliases(aliases),
       created_by: userId || null,
     });
 
@@ -141,7 +146,7 @@ export const updateGlossaryEntry = async (req: Request, res: Response) => {
       }
     }
     if (req.body.aliases !== undefined) {
-      patch.aliases = normalizeAliases(req.body.aliases);
+      patch.aliases = serializeAliases(req.body.aliases);
     }
 
     await db('project_glossary').where({ id }).update(patch);
@@ -237,7 +242,7 @@ export const bulkImportGlossary = async (req: Request, res: Response) => {
         entity_value: value,
         entity_type: type,
         language: lang,
-        aliases: normalizeAliases(e.aliases),
+        aliases: serializeAliases(e.aliases),
         created_by: userId || null,
       });
       inserted++;
