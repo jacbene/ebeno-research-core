@@ -14,6 +14,7 @@ import {
   attachTranscriptionToProject,
   updateInterviewMeta,
   updateTranscriptionReview,
+  detectTranscriptionSuspects,
 } from '../controllers/transcriptionController';
 import { authenticate } from '../middleware/auth';
 
@@ -21,6 +22,7 @@ const router = Router();
 
 // Upload
 router.post('/upload', authenticate, uploadTranscription);
+router.post('/detect-suspects', authenticate, detectTranscriptionSuspects);
 
 // Liste et corbeille
 router.get('/', authenticate, getUserTranscriptions);

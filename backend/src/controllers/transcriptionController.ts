@@ -5,6 +5,7 @@ import path from 'path';
 import fs from 'fs';
 import { uploadAndProcessDeepgram, processTranscriptionDeepgram } from '../services/deepgramService';
 import { db } from '../db/knex';
+import { detectSuspects } from '../services/oovService';
 import { emitGlobal } from '../socketManager';
 import { logActivity } from '../services/activityService';
 import { checkAndIncrementAiQuota } from '../services/aiQuotaService';
@@ -749,6 +750,41 @@ export const updateTranscriptionReview = async (req: Request, res: Response) => 
     return res.status(200).json({ success: true, data: updated });
   } catch (error: any) {
     console.error('Erreur updateTranscriptionReview:', error);
+    return res.status(500).json({ success: false, message: 'Erreur serveur', error: error.message });
+  }
+};
+
+
+// ---------- Detecter les mots suspects (OOV + suggestions glossaire) ----------
+export const detectTranscriptionSuspects = async (req: Request, res: Response) => {
+  try {
+    const userId = (req as any).user?.id;
+    const { text, projectId } = req.body || {};
+
+    if (!text || typeof text !== 'string') {
+      return res.status(400).json({ success: false, message: 'Champ "text" requis' });
+    }
+    if (text.length > 500000) {
+      return res.status(400).json({ success: false, message: 'Texte trop long (max 500000 caracteres)' });
+    }
+
+    let glossary: any[] = [];
+    if (projectId) {
+      if (!userId) return res.status(401).json({ success: false, message: 'Non authentifie' });
+      const isMember = await isProjectMember(projectId, userId);
+      if (!isMember) return res.status(403).json({ success: false, message: 'Acces non autorise' });
+      glossary = await db('project_glossary').where({ project_id: projectId });
+    }
+
+    const suspects = await detectSuspects(text, glossary);
+
+    return res.status(200).json({
+      success: true,
+      suspects,
+      count: suspects.length,
+    });
+  } catch (error: any) {
+    console.error('Erreur detectTranscriptionSuspects:', error);
     return res.status(500).json({ success: false, message: 'Erreur serveur', error: error.message });
   }
 };
